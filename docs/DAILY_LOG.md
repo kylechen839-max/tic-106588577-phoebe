@@ -1099,3 +1099,19 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 | `_persectorffi_smear_ld045` | 0.45 | 8746.6 → 8228.7 | 8.67 / 12.28 | 85.57 | 0.388 | 0.862 | 0.974 |
 
 - Verified: lower LD helps (Δχ² −591 for 0.35 → 0.25); smearing alone does not (+38). Depth scales unchanged (S65 0.978). J1604 still fails χ²_red < 5, and its W4 excess is nebular (11-15), so it stays low priority.
+
+## 2026-11-29 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2218 NSVS/DASCH retry not possible.
+
+**J1604 continuation (verified χ²; Roche, eccentric, T₁ 14,140 K, ntri 1500, smearing S12/S39, start `_persectorffi_smear_ld025` χ² 6853.6, 100 evals each, 3 in parallel, about 3.3 h; none converged).**
+
+| Fit | LD | q | χ² | χ²_red per-sector / shared | incl | r_sum | k | T₂/T₁ |
+|---|---:|---|---:|---|---:|---:|---:|---:|
+| 11-28 `_smear_ld025` | 0.25 | 0.8 | 6853.6 | 7.22 / 10.68 | 85.87 | 0.384 | 0.796 | 0.972 |
+| `_smear_ld025b` | 0.25 | 0.8 | 6779.0 | 7.14 / 10.57 | 85.60 | 0.385 | 0.806 | 0.971 |
+| `_smear_ld020` | 0.20 | 0.8 | 6463.1 | 6.81 / 10.20 | 84.98 | 0.386 | 0.839 | 0.968 |
+| **`_smear_ld025q`** | 0.25 | **0.603 (free)** | **6299.0** | **6.64** / 9.92 | 85.60 | 0.385 | 0.775 | 0.972 |
+
+- Verified: freeing q helps (Δχ² −480 against the fixed-q continuation over the same evals); q moves 0.8 → 0.60 (the 10-24 pipeline fit had q 0.76). Lower LD still helps (0.20 beats 0.25 by Δχ² −316 at q 0.8). Depth scales unchanged (S65 0.978–0.979).
+- J1604 still fails χ²_red < 5; the in-eclipse shape residuals remain (inferred: a model limitation, not convergence alone). Its W4 excess is nebular (11-15), so this stays low priority.
