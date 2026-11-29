@@ -1113,5 +1113,5 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 | `_smear_ld020` | 0.20 | 0.8 | 6463.1 | 6.81 / 10.20 | 84.98 | 0.386 | 0.839 | 0.968 |
 | **`_smear_ld025q`** | 0.25 | **0.603 (free)** | **6299.0** | **6.64** / 9.92 | 85.60 | 0.385 | 0.775 | 0.972 |
 
-- Verified: freeing q helps (Δχ² −480 against the fixed-q continuation over the same evals); q moves 0.8 → 0.60 (the 10-24 pipeline fit had q 0.76). Lower LD still helps (0.20 beats 0.25 by Δχ² −316 at q 0.8). Depth scales unchanged (S65 0.978–0.979).
+- Verified: freeing q helps (Δχ² −480 against the fixed-q continuation over the same evals); q moves 0.8 → 0.60 (the `_gteff` pipeline fit had q 0.76). The q-free fit is far from converged: best χ² 6832 → 6674 → 6481 → 6320 at evals 25–100. Lower LD still helps (0.20 beats 0.25 by Δχ² −316 at q 0.8). Depth scales unchanged (S65 0.978–0.979).
 - J1604 still fails χ²_red < 5; the in-eclipse shape residuals remain (inferred: a model limitation, not convergence alone). Its W4 excess is nebular (11-15), so this stays low priority.
