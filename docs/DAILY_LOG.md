@@ -1115,3 +1115,18 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 
 - Verified: freeing q helps (Δχ² −480 against the fixed-q continuation over the same evals); q moves 0.8 → 0.60 (the `_gteff` pipeline fit had q 0.76). The q-free fit is far from converged: best χ² 6832 → 6674 → 6481 → 6320 at evals 25–100. Lower LD still helps (0.20 beats 0.25 by Δχ² −316 at q 0.8). Depth scales unchanged (S65 0.978–0.979).
 - J1604 still fails χ²_red < 5; the q-free fit is still descending, so more evals may lower it further. Its W4 excess is nebular (11-15), so this stays low priority.
+
+## 2026-11-30 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2218 NSVS/DASCH retry not possible. GitHub access is now via `gh api` (REST).
+
+**J1604 q-free continuation (verified χ²; Roche, eccentric, T₁ 14,140 K, ntri 1500, smearing S12/S39, q free, start `_persectorffi_smear_ld025q` χ² 6299.0, 100 evals each, 3 in parallel, 3.3 h).**
+
+| Fit | LD | χ² start → evals 50 / 75 / 100 | χ²_red per-sector / shared | q | incl | k | T₂/T₁ |
+|---|---:|---|---|---:|---:|---:|---:|
+| **`_smear_ld015q2`** | 0.15 | 6401.8 → 6171.8 / 6105.0 / **6083.1** | **6.42** / 9.64 | 0.656 | 85.47 | 0.772 | 0.970 |
+| `_smear_ld020q2` | 0.20 | 6262.0 → 6168.3 / 6092.0 / 6092.0 | 6.43 / 9.55 | 0.612 | 85.42 | 0.766 | 0.972 |
+| `_smear_ld025q2` | 0.25 | 6299.0 → 6265.7 / 6155.3 / 6134.3 | 6.47 / 9.65 | 0.566 | 85.38 | 0.775 | 0.974 |
+
+- Verified: the descent has slowed to 0–22 χ² per 25 evals, against ~1300 still needed for χ²_red < 5 (χ² < ~4800). LD 0.15–0.25 now differ by only Δχ² 51, and q trades against LD (0.57–0.66). Depth scales unchanged (S65 0.979).
+- **J1604 parked:** it fails the photon-noise light-curve criterion at χ²_red ≈ 6.4, and its W4 excess is nebular (11-15). Inferred: the remaining in-eclipse shape residuals are a model limitation, not convergence.

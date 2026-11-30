@@ -481,6 +481,7 @@ Visual inspection of the 2′×2′ AllWISE atlas cutouts (`outputs/crossmatch/w
 | J1604 | Roche, eccentric | 7.81 (966 bins) | incl 86.14°, r_sum 0.386, k 0.801, e cos ω 0.062 | final; W4 nebular |
 | J1604 | same + smearing S12/S39, linear LD 0.25 (`_persectorffi_smear_ld025`, 11-28; not converged) | 7.22 (966 bins) | incl 85.87°, r_sum 0.384, k 0.796, e cos ω 0.062 | timing flat (±1 min), so no period error; LD 0.35 / 0.45 give 7.84 / 8.67; in-eclipse shape residuals remain; W4 nebular |
 | J1604 | same, q free (`_persectorffi_smear_ld025q`, 11-29; not converged) | **6.64** (966 bins) | incl 85.60°, r_sum 0.385, k 0.775, q 0.603, e cos ω 0.062 | Δχ² −480 vs fixed q 0.8 over the same 100 evals (6779.0); LD 0.20 at q 0.8: 6.81; still fails; W4 nebular |
+| J1604 | q free, continued, LD 0.15 / 0.20 / 0.25 (`_persectorffi_smear_ld0{15,20,25}q2`, 11-30) | **6.42** / 6.43 / 6.47 (966 bins) | incl 85.47°, r_sum 0.385, k 0.772, q 0.66 (0.61 / 0.57), e cos ω 0.062 | plateau: last 25 evals gain 0–22; < 5 would need χ² < ~4800; parked (W4 nebular) |
 | J1419 | sphere, eccentric, per-eclipse cubic baseline, P 16.6338312 d, LD 0.25 (`_persectorffi_lb3_pc_ld025`, 11-27) | **2.49** (617 bins) | incl 90.05°, r_sum 0.1424, k 0.515, T₂/T₁ 1.004, e cos ω 0.1346, e sin ω 0.037 | **passes < 5** (was 137.3 on 10-28, 7.35 on 11-26); baseline-order dependent; SED unchanged (W4 2.88×, 8.5σ) |
 | J2048+49 | PHOEBE grid, sector consensus | 20.3 (165 dof) | incl 65.7°, T₂/T₁ 0.38 | fails: broad dip at phase 0.54 not fitted; d_phot/d_Gaia 1.93 |
 
