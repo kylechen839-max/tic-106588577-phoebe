@@ -1266,3 +1266,7 @@ Builds on the "J2218 O−C check" on branch `claude/project-thread-5mcxzc` (draf
 - **Verified:** J0739 now passes every light-curve and SED criterion with the photon-noise per-sector errors (χ²_red 1.62 < 5; JHKW1 χ² 1.5; d ratio 1.21; W4 17σ). Its remaining caveat is the extended W4 source (20.4″ vs PSF 15.9″).
 - **Verified:** eclipse times in all 7 sectors (2018–2025) agree within ±0.5 min; no third-body signal of the J2218 kind.
 
+
+### Tier A: TESS sectors available on the AWS mirror (2026-12-01 daily run)
+
+`src/checks/tess_sector_inventory.py` lists each tier-A star's TESS sectors (tess-point), checks the AWS cube, and checks whether the sector is in `ffi/<des>_raw.txt` (`outputs/crossmatch/tierA_tess_sector_inventory.csv`). The five fitted stars (J0739, J1419, J1604, J2218, J2312) already use every mirrored sector. Seven stars have no FFI light curve yet but have cubes on AWS: J2209 (9), J2235 (7), J0459 (4), J1732 (4), J0245 (3), J0332 (3), J2239 (3). J2209 is next because its W4 excess is robust and point-like.

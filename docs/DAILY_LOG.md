@@ -1130,3 +1130,28 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 
 - Verified: the descent has slowed to 0–22 χ² per 25 evals, against ~1300 still needed for χ²_red < 5 (χ² < ~4800). LD 0.15–0.25 now differ by only Δχ² 51, and q trades against LD (0.57–0.66). Depth scales unchanged (S65 0.979).
 - **J1604 parked:** it fails the photon-noise light-curve criterion at χ²_red ≈ 6.4, and its W4 excess is nebular (11-15). Inferred: the remaining in-eclipse shape residuals are a model limitation, not convergence.
+
+## 2026-12-01 (daily cloud run, 08:51 UTC; stopped early by a container restart)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2218 NSVS/DASCH retry not possible. The container restarted about two minutes into the run; per the one-window rule no fits were launched.
+
+**TESS sector inventory for tier A (verified; `src/checks/tess_sector_inventory.py`, tess-point plus an HTTP HEAD on each AWS cube; `outputs/crossmatch/tierA_tess_sector_inventory.csv`).**
+
+| Star | Sectors observed | Cubes on AWS | In raw FFI light curve |
+|---|---:|---:|---:|
+| J0739 | 7 | 7 | 7 |
+| J1419 | 9 | 7 | 7 |
+| J1604 | 6 | 5 | 5 |
+| J2218 | 10 | 8 | 8 |
+| J2312 | 6 | 3 | 3 |
+| J2209 | 13 | 9 | 0 |
+| J2235 | 10 | 7 | 0 |
+| J0459 | 4 | 4 | 0 |
+| J1732 | 4 | 4 | 0 |
+| J0245 | 3 | 3 | 0 |
+| J0332 | 3 | 3 | 0 |
+| J2239 | 6 | 3 | 0 |
+
+- Verified: every AWS cube for the five fitted stars is already in their light curves; the missing sectors are S122+ (not mirrored yet).
+- Seven tier-A stars have no FFI light curve though their cubes exist; J2209 (point-like robust W4) is the next to build.
+- Assumed: J0459's sector "1751" is a tess-point artifact (not a real sector); not yet checked.
