@@ -1155,3 +1155,23 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 - Verified: every AWS cube for the five fitted stars is already in their light curves; the missing sectors are S122+ (not mirrored yet).
 - Seven tier-A stars have no FFI light curve though their cubes exist; J2209 (point-like robust W4) is the next to build.
 - Assumed: J0459's sector "1751" is a tess-point artifact (not a real sector); not yet checked.
+
+## 2026-12-02 (daily cloud run, 08:52 UTC)
+
+**Environment.** Fresh container: rebuilt `.venv-phoebe` and `.venv-tess`. Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS); the AWS TESS mirror works. No new PC results on any branch. J2312 contamination and J2218 NSVS/DASCH work still blocked.
+
+**J2209 FFI light curve (verified).** `fetch_tess_ffi_s3.py`, sectors 16, 17, 24, 56, 57, 76, 77, 83, 84 (66,074 points; S122/S123/S128/S129 not on AWS). P 1.4812141 d. Per-sector depths (primary/secondary): 0.053–0.061 / 0.041–0.047 in 8 sectors; **S17 shows no eclipse** (0.0001; its 2-px aperture sits on a saturated bleed column), so it is dropped (`_raw_noS17.txt`, 64,993 points). QLP's depth was 0.150, so the FFI aperture is far more diluted.
+
+**J2209 per-sector Roche fits (verified χ²; T₁ 3350 K, ntri 400, smearing S16/S24, start `_phoebe_result.json` χ² 25,600; 1258 sector-bins).**
+
+| Fit | evals | χ² | χ²_red per-sector / shared | incl | r_sum | k | T₂/T₁ | q | mean depth scale b |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| `_persectorffi` (q fixed, LD 0.5) | 251 | 9583.1 | 7.75 / 10.93 | 70.92 | 0.647 | 0.995 | 0.932 | 0.9465 | 0.20 |
+| `_persectorffi_q` (q free) | 251 | 9700.9 | 7.85 / 11.04 | 70.66 | 0.645 | 0.988 | 0.933 | 0.823 | 0.21 |
+| **`_persectorffi2`** (continued, q fixed) | +100 | **9527.3** | **7.70** / 10.90 | 70.94 | 0.648 | 0.997 | 0.932 | 0.9465 | 0.20 |
+| `_persectorffi2_q` (continued, q free) | +100 | 9540.2 | 7.72 / 10.93 | 70.92 | 0.647 | 0.995 | 0.932 | 0.9465 | 0.20 |
+| `_persectorffi2_ld030` (LD 0.3) | +100 | 10322.5 | 8.34 / 11.54 | 70.63 | 0.648 | 0.990 | 0.932 | 0.9465 | 0.21 |
+
+- Verified: J2209 fails the photon-noise light-curve criterion (χ²_red 7.70 > 5); the last 25 evals gain 5 χ². Residuals are a symmetric W shape in both eclipses (±10σ), the same in every sector. Lower LD is worse (Δχ² +795 for 0.3), so higher LD is the next test. Relative sector depth scales 0.94–1.06.
+- Verified: the fitted depth scale b ≈ 0.20 means the FFI eclipses are ~5× shallower than the undiluted model. Inferred: ~80% of the aperture flux is from neighbors (Galactic plane, RUWE 43); geometry (incl, r_sum) is degenerate with that dilution, so these parameters are not reliable. The run's `--ld 0.5` fit duplicated the default LD (0.5 below 9000 K) and is not listed.
+- Verified: J0459's sector "1751" is a real AWS cube (`tess-s1751-4-1`, 65 GB, posted 2026-01-28), not a tess-point artifact.

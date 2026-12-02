@@ -1270,3 +1270,16 @@ Builds on the "J2218 O−C check" on branch `claude/project-thread-5mcxzc` (draf
 ### Tier A: TESS sectors available on the AWS mirror (2026-12-01 daily run)
 
 `src/checks/tess_sector_inventory.py` lists each tier-A star's TESS sectors (tess-point), checks the AWS cube, and checks whether the sector is in `ffi/<des>_raw.txt` (`outputs/crossmatch/tierA_tess_sector_inventory.csv`). The five fitted stars (J0739, J1419, J1604, J2218, J2312) already use every mirrored sector. Seven stars have no FFI light curve yet but have cubes on AWS: J2209 (9), J2235 (7), J0459 (4), J1732 (4), J0245 (3), J0332 (3), J2239 (3). J2209 is next because its W4 excess is robust and point-like.
+
+### J2209: FFI per-sector fit (2026-12-02 daily run)
+
+J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 8 good sectors (S17 dropped: aperture on a bleed column). Per-sector Roche fit, T₁ 3350 K:
+
+| Fit | χ² (χ²_red) | incl | r_sum | k | T₂/T₁ | q | depth scale b |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| binned QLP pipeline fit (10-03; sector-scatter errors) | 155.7 (1.03) | 65.40 | 0.604 | 1.048 | 0.924 | 0.947 | n/a |
+| **per-sector FFI, white-noise errors (`_persectorffi2`)** | **9527.3 (7.70)** | 70.94 | 0.648 | 0.997 | 0.932 | 0.9465 fixed | 0.20 |
+| same, q free (`_persectorffi2_q`) | 9540.2 (7.72) | 70.92 | 0.647 | 0.995 | 0.932 | 0.9465 | 0.20 |
+
+- **Verified:** J2209 fails the photon-noise criterion (χ²_red 7.70); W-shaped in-eclipse residuals (±10σ) in every sector.
+- **Inferred:** b ≈ 0.20 means ~80% of the FFI aperture flux is from other stars, so the geometry is degenerate with dilution. Needs the TIC contamination ratio and Gaia neighbors (PC), which also tell whether the crowding reaches the WISE photometry.
