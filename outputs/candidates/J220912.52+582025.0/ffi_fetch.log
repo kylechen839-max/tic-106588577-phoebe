@@ -1,0 +1,67 @@
+J220912.52+582025.0: downloading TESS data (TIC 328749091)
+  sector 16: cut from camera 2 CCD 4
+  sector 17: cut from camera 3 CCD 1
+  sector 24: cut from camera 4 CCD 2
+  sector 56: cut from camera 3 CCD 2
+  sector 57: cut from camera 3 CCD 1
+  sector 76: cut from camera 4 CCD 1
+  sector 77: cut from camera 4 CCD 2
+  sector 83: cut from camera 3 CCD 2
+  sector 84: cut from camera 3 CCD 1
+  sector 122: no cube (stpubdata/tess/public/mast/tess-s0122-2-4-cube.fits)
+  sector 123: no cube (stpubdata/tess/public/mast/tess-s0123-2-3-cube.fits)
+  sector 128: no cube (stpubdata/tess/public/mast/tess-s0128-4-1-cube.fits)
+  sector 129: no cube (stpubdata/tess/public/mast/tess-s0129-4-2-cube.fits)
+  sector 16: 6 px aperture, 1104/1118 cadences kept
+  sector 17: 2 px aperture, 1126/1126 cadences kept
+  sector 24: 4 px aperture, 1224/1224 cadences kept
+  sector 56: 6 px aperture, 11766/11766 cadences kept
+  sector 57: 4 px aperture, 10791/10791 cadences kept
+  sector 76: 5 px aperture, 11413/11413 cadences kept
+  sector 77: 2 px aperture, 7684/7684 cadences kept
+  sector 83: 5 px aperture, 10462/10462 cadences kept
+  sector 84: 4 px aperture, 10555/10555 cadences kept
+  odd/even depth test at P: 0.3 sigma (odd 0.0428, even 0.0435), phase-0.5 dip / primary = 0.69
+  eclipses: {"phase1": 0.0003030391430106638, "phase2": 0.49975319122205475, "depth1": 0.0440313841719191, "depth2": 0.033082956588355694, "halfwidth1": 0.096, "halfwidth2": 0.097, "secondary_detected": true, "continuum_amplitude": 0.017139172050829377, "profile_noise": 0.00025208461164449066}; 162 adaptive bins
+{
+  "designation": "J220912.52+582025.0",
+  "catalog_period": 1.481211858605622,
+  "period": 1.4812140804234097,
+  "t0": 3383.80874195376,
+  "odd_even_sigma": 0.2930952234903942,
+  "odd_depth": 0.04279459461130103,
+  "even_depth": 0.043498265890999664,
+  "phase05_dip_over_primary": 0.6929336783589419,
+  "sectors": [
+    16,
+    17,
+    24,
+    56,
+    57,
+    76,
+    77,
+    83,
+    84
+  ],
+  "authors": [
+    "FFI-S3"
+  ],
+  "n_points": 66074,
+  "n_bins": 162,
+  "oot_flux": 1.004823166623713,
+  "primary_depth": 0.05578096666819343,
+  "secondary_depth": 0.04267353369148119,
+  "raw_rms": 0.010261002088051464,
+  "eclipses": {
+    "phase1": 0.0003030391430106638,
+    "phase2": 0.49975319122205475,
+    "depth1": 0.0440313841719191,
+    "depth2": 0.033082956588355694,
+    "halfwidth1": 0.096,
+    "halfwidth2": 0.097,
+    "secondary_detected": true,
+    "continuum_amplitude": 0.017139172050829377,
+    "profile_noise": 0.00025208461164449066
+  },
+  "ecosw_estimate": -0.0003876863218171376
+}
