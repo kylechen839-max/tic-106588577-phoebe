@@ -1175,3 +1175,25 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 - Verified: J2209 fails the photon-noise light-curve criterion (χ²_red 7.70 > 5); the last 25 evals gain 5 χ². Residuals are a symmetric W shape in both eclipses (±10σ), the same in every sector. Lower LD is worse (Δχ² +795 for 0.3), so higher LD is the next test. Relative sector depth scales 0.94–1.06.
 - Verified: the fitted depth scale b ≈ 0.20 means the FFI eclipses are ~5× shallower than the undiluted model. Inferred: ~80% of the aperture flux is from neighbors (Galactic plane, RUWE 43); geometry (incl, r_sum) is degenerate with that dilution, so these parameters are not reliable. The run's `--ld 0.5` fit duplicated the default LD (0.5 below 9000 K) and is not listed.
 - Verified: J0459's sector "1751" is a real AWS cube (`tess-s1751-4-1`, 65 GB, posted 2026-01-28), not a tess-point artifact.
+
+## 2026-12-03 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2312 contamination and J2218 NSVS/DASCH work still blocked. `candidates_all_in_one.csv` has no TIC contamination ratio for J2209 (J2218's is 0.155).
+
+**J2209 per-sector fits (verified χ²; Roche, T₁ 3350 K, q 0.9465 fixed, start `_persectorffi2` χ² 9527.3; 1258 sector-bins).**
+
+| Fit | evals | χ² | χ²_red per-sector / shared | incl | k | T₂/T₁ | e cos ω / e sin ω | depth scale b |
+|---|---:|---:|---|---:|---:|---:|---|---:|
+| `_persectorffi3_ld060` | 200 | 9246.7 | 7.48 / 10.68 | 71.09 | 0.997 | 0.932 | 0 / 0 | 0.199 |
+| `_persectorffi3_ld070` | 200 | 8970.6 | 7.25 / 10.45 | 71.01 | 1.018 | 0.932 | 0 / 0 | 0.197 |
+| `_persectorffi3_ld085` | 150 | 8305.8 | 6.71 / 9.92 | 71.75 | 1.071 | 0.935 | 0 / 0 | 0.185 |
+| **`_persectorffi3_ld070_ecc`** (partial, stopped at the window limit) | 50 | **6973.4** | **≈ 5.65** | 71.89 | 1.055 | 0.924 | −0.0002 / −0.020 | n/a |
+
+- Verified: higher LD lowers χ² steadily (0.5 → 0.85: 9527 → 8306); a small eccentricity (e sin ω −0.020) lowers it by a further Δχ² −1997 at LD 0.7 after only 50 evals. J2209 is close to the < 5 criterion but does not pass yet.
+- The first eccentric attempt crashed (the start JSON had no ecosw/esinw); restarted from a copy with ecosw 0, esinw 0.01 (`_persectorffi2_eccstart.json`).
+- Depth scale stays 0.19–0.20, so the FFI eclipse remains ~5× diluted (inferred: neighbors in the aperture).
+
+**J2235 FFI light curve and fit (verified).** `fetch_tess_ffi_s3.py`, sectors 16, 56, 57, 76, 77, 83, 84 (63,443 points; S122/S128/S129 not on AWS); isolated star in the stamps; primary depth 0.036–0.039 per sector (QLP 0.037, so no extra dilution); the secondary is 0.1–0.4%.
+- Plain per-sector eccentric sphere fit (T₁ 12,746 K, q 0.8, start pipeline `_v2`, 200 evals): χ² 148,353 → **105,444.5 (χ²_red 107.8**, 999 bins); dominated by out-of-eclipse drifts of ±0.5% within the eclipse windows.
+- Per-sector timing (`persector_timing.py`, ±120 min scan): shifts −16 to +13 min, linear dP −3.2e−5 ± 5.7e−5 d (χ² 4.2 for 7 sectors): no period error.
+- Cubic per-eclipse baselines (`local_eclipse_baseline.py --order 3`, 19,995 of 63,443 points kept; slopes up to +13.8 ppt/d): χ² 46,722 → **14,430.1 (χ²_red 43.5**, 353 bins, 120 evals), but with k 1.89, e cos ω 0.13, e sin ω 0.63: not converged and not physical. J2235 fails the light-curve criterion for now.

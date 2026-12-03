@@ -1283,3 +1283,16 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 
 - **Verified:** J2209 fails the photon-noise criterion (χ²_red 7.70); W-shaped in-eclipse residuals (±10σ) in every sector.
 - **Inferred:** b ≈ 0.20 means ~80% of the FFI aperture flux is from other stars, so the geometry is degenerate with dilution. Needs the TIC contamination ratio and Gaia neighbors (PC), which also tell whether the crowding reaches the WISE photometry.
+
+### J2209 limb darkening and eccentricity; J2235 FFI fit (2026-12-03 daily run)
+
+| Star / fit | χ² (χ²_red) | incl | k | e cos ω / e sin ω | note |
+|---|---:|---:|---:|---|---|
+| J2209 `_persectorffi2` (LD 0.5, circular) | 9527.3 (7.70) | 70.94 | 0.997 | 0 / 0 | 12-02 |
+| J2209 `_persectorffi3_ld085` (LD 0.85, circular) | 8305.8 (6.71) | 71.75 | 1.071 | 0 / 0 | |
+| **J2209 `_persectorffi3_ld070_ecc` (LD 0.7, eccentric; 50 evals, partial)** | **6973.4 (≈ 5.65)** | 71.89 | 1.055 | −0.0002 / −0.020 | still descending |
+| J2235 `_persectorffi` (plain, 7 sectors) | 105,444.5 (107.8) | 63.30 | 1.499 | 0.146 / 0.513 | baseline drifts |
+| J2235 `_persectorffi_lb3` (cubic per-eclipse baselines) | 14,430.1 (43.5) | 70.77 | 1.888 | 0.132 / 0.627 | not converged, unphysical k |
+
+- **Verified:** J2209 nears the photon-noise criterion once LD is raised and a small e sin ω (−0.02) is allowed; its FFI eclipses stay ~5× diluted (depth scale 0.19).
+- **Verified:** J2235's FFI eclipse depth matches QLP (no dilution); its timing is flat; it fails the light-curve criterion so far (χ²_red 43.5).
