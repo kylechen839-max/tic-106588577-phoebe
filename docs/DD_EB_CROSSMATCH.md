@@ -1296,3 +1296,15 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 
 - **Verified:** J2209 nears the photon-noise criterion once LD is raised and a small e sin ω (−0.02) is allowed; its FFI eclipses stay ~5× diluted (depth scale 0.19).
 - **Verified:** J2235's FFI eclipse depth matches QLP (no dilution); its timing is flat; it fails the light-curve criterion so far (χ²_red 43.5).
+
+### J2209 passes the light-curve criterion; J2235 continued (2026-12-04 daily run)
+
+| Star / fit | χ² (χ²_red) | incl | k | e cos ω / e sin ω | note |
+|---|---:|---:|---:|---|---|
+| **J2209 `_persectorffi4_ld085_ecc`** (LD 0.85, 125 evals, partial) | **5662.4 (4.58)** | 72.70 | 0.959 | 0.0003 / −0.025 | passes < 5; still descending |
+| J2209 `_persectorffi4_ld07_ecc` (LD 0.7, 125 evals, partial) | 5759.1 (4.66) | 74.75 | 0.857 | −0.0009 / −0.033 | geometry differs from LD 0.85 |
+| J2235 `_persectorffi_lb3v2` (ntri 400) | 12,564.3 (37.8) | 74.91 | 0.194 | 0.159 / 0.370 | physical, fails |
+| J2235 `_persectorffi_lb3v2_n1500` (ntri 1500, 80 evals) | 9,720.2 (29.3) | 77.08 | 0.331 | 0.140 / 0.511 | T₂/T₁ jumps to 0.68 |
+
+- **Verified:** J2209 passes the photon-noise light-curve criterion with LD 0.85 and a small eccentricity, but the FFI eclipses are ~5× diluted (depth scale 0.19) and LD 0.7 gives a different geometry at Δχ² +97, so its radii are not yet reliable for the SED.
+- **Verified:** J2235 still fails (best χ²_red 29.3); mesh resolution changes its χ² by ~50%.

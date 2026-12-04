@@ -1197,3 +1197,28 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 - Plain per-sector eccentric sphere fit (T₁ 12,746 K, q 0.8, start pipeline `_v2`, 200 evals): χ² 148,353 → **105,444.5 (χ²_red 107.8**, 999 bins); dominated by out-of-eclipse drifts of ±0.5% within the eclipse windows.
 - Per-sector timing (`persector_timing.py`, ±120 min scan): shifts −16 to +13 min, linear dP −3.2e−5 ± 5.7e−5 d (χ² 4.2 for 7 sectors): no period error.
 - Cubic per-eclipse baselines (`local_eclipse_baseline.py --order 3`, 19,995 of 63,443 points kept; slopes up to +13.8 ppt/d): χ² 46,722 → **14,430.1 (χ²_red 43.5**, 353 bins, 120 evals), but with k 1.89, e cos ω 0.13, e sin ω 0.63: not converged and not physical. J2235 fails the light-curve criterion for now.
+
+## 2026-12-04 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2312 contamination and J2218 NSVS/DASCH work still blocked.
+
+**J2209 eccentric continuation (verified χ²; Roche, T₁ 3350 K, q 0.9465, start `_persectorffi3_ld070_ecc_partial` χ² 6973.4; 1258 sector-bins, dof 1235; stopped at the window limit after 125 of 200 evals, both still descending).**
+
+| Fit | start χ² | χ² at eval 75 / 100 / 125 | χ²_red | incl | r_sum | k | T₂/T₁ | e cos ω / e sin ω |
+|---|---:|---|---:|---:|---:|---:|---:|---|
+| **`_persectorffi4_ld085_ecc`** | 6584.0 | 5762.8 / 5670.2 / **5662.4** | **4.58** | 72.70 | 0.646 | 0.959 | 0.919 | 0.0003 / −0.025 |
+| `_persectorffi4_ld07_ecc` | 6973.4 | 6271.2 / 5971.4 / 5759.1 | 4.66 | 74.75 | 0.641 | 0.857 | 0.914 | −0.0009 / −0.033 |
+
+- Verified: J2209 now passes the photon-noise criterion (χ²_red 4.58 < 5), from 7.70 on 12-02, with LD 0.85 and e sin ω −0.025.
+- Caveats: LD 0.85 is higher than expected for 3350 K stars (inferred); LD 0.7 is nearly as good (Δχ² 97) but its geometry differs (incl 74.8 vs 72.7, k 0.86 vs 0.96), so the geometry is not settled. The FFI depth scale stays ~0.19, so dilution is still degenerate with geometry.
+
+**J2235 (verified χ²; sphere, eccentric, T₁ 12,746 K, cubic per-eclipse baselines `_raw_localbase3.txt`, 353 sector-bins).**
+
+| Fit | ntri | evals | χ² start → end | χ²_red | incl | k | T₂/T₁ | e cos ω / e sin ω |
+|---|---:|---:|---|---:|---:|---:|---:|---|
+| `_persectorffi_lb3v2` (start pipeline `_v2`, q 0.8) | 400 | 200 | 20,625.0 → 12,564.3 | 37.8 | 74.91 | 0.194 | 0.320 | 0.159 / 0.370 |
+| `_persectorffi_lb3v2_q` (q free → 0.83) | 400 | 200 | 20,625.0 → 14,493.7 | 43.8 | 74.87 | 0.171 | 0.311 | 0.160 / 0.360 |
+| `_persectorffi_lb3v2_n1500` (start `_lb3v2`) | 1500 | 80 | 19,598.7 → 9,720.2 | 29.3 | 77.08 | 0.331 | 0.677 | 0.140 / 0.511 |
+
+- Verified: the `_v2` start gives physical parameters (k 0.19, e ≈ 0.40) at χ²_red 37.8, better than 12-03's unphysical 43.5. The same parameters give χ² 12,564 at ntri 400 but 19,599 at ntri 1500, so mesh noise matters for this star; the ntri-1500 fit improves χ² but drifts to T₂/T₁ 0.68, e ≈ 0.53.
+- Residuals are dominated by ±10σ structure out of eclipse in the coarse adaptive bins, the same in all sectors (inferred: baseline/mesh systematics). J2235 fails the light-curve criterion so far.
