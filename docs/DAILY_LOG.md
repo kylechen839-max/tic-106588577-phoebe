@@ -1222,3 +1222,26 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 
 - Verified: the `_v2` start gives physical parameters (k 0.19, e ≈ 0.40) at χ²_red 37.8, better than 12-03's unphysical 43.5. The same parameters give χ² 12,564 at ntri 400 but 19,599 at ntri 1500, so mesh noise matters for this star; the ntri-1500 fit improves χ² but drifts to T₂/T₁ 0.68, e ≈ 0.53.
 - Residuals are dominated by ±10σ structure out of eclipse in the coarse adaptive bins, the same in all sectors (inferred: baseline/mesh systematics). J2235 fails the light-curve criterion so far.
+
+## 2026-12-05 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2312 contamination and J2218 NSVS/DASCH work still blocked.
+
+**J2209 eccentric continuation (verified χ²; Roche, T₁ 3350 K, q 0.9465, 1258 sector-bins, dof 1235; stopped at the window limit after 125 of 150 evals).**
+
+| Fit | start χ² | χ² at eval 50 / 100 / 125 | χ²_red | incl | r_sum | k | T₂/T₁ | e sin ω |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| **`_persectorffi5_ld07_ecc`** | 5759.1 | 5581.9 / 5446.4 / **5407.6** | **4.38** | 75.36 | 0.638 | 0.839 | 0.915 | −0.033 |
+| `_persectorffi5_ld085_ecc` | 5662.4 | 5582.7 / 5579.5 / 5579.5 | 4.52 | 72.90 | 0.646 | 0.955 | 0.918 | −0.026 |
+
+- Verified: both LD values pass χ²_red < 5; LD 0.7 is now better by Δχ² 172 and still descending, LD 0.85 has flattened. The geometry (incl, k) still depends on LD, so J2209's radii are not settled.
+
+**J2235 near-eclipse fit (verified χ²; sphere, eccentric, T₁ 12,746 K, ntri 1500).** New baseline file with narrower windows (cubic per-eclipse baselines, ±0.04 phase, half-widths 0.015; 9,955 of 63,443 points; 167 sector-bins, dof 148; S16 has no window bins left).
+
+| Fit | evals | χ² start → end | χ²_red | incl | r_sum | k | T₂/T₁ | e cos ω / e sin ω |
+|---|---:|---|---:|---:|---:|---:|---:|---|
+| `_persectorffi_lb3n_n1500` (start `_lb3v2`) | 120 | 11,924.4 → 848.1 | 5.73 | 73.46 | 0.216 | 0.233 | 0.654 | 0.157 / 0.490 |
+| **`_persectorffi_lb3n_n1500b`** (continued) | 100 | 848.1 → **496.8** | **3.36** | 74.90 | 0.214 | 0.347 | 0.706 | 0.146 / 0.500 |
+
+- Verified: the primary eclipse is fit within about ±3σ in all six sectors; χ²_red 3.36 < 5.
+- Not a clean pass: the model has almost no secondary at phase 0.58–0.59, where the data show a 0.1–0.4% dip (residuals to −10σ), and T₂/T₁ (0.71) is far from the pipeline's 0.31. χ² is not comparable to 12-04's (different windows and bins).
