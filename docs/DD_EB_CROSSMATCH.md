@@ -1319,3 +1319,13 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 
 - **Verified:** J2209 passes the photon-noise criterion at both LD values; its geometry is not yet unique and its FFI eclipses are ~5× diluted.
 - **Verified:** J2235's primary eclipse fits at χ²_red 3.36 in the narrow windows, but the shallow secondary is not reproduced, so its light-curve check is provisional.
+
+### J2209 converging, J2235 parked, J0459 FFI fit (2026-12-06 daily run)
+
+| Star / fit | χ² (χ²_red) | incl | k | T₂/T₁ | q | note |
+|---|---:|---:|---:|---:|---:|---|
+| **J2209 `_persectorffi6_ld07_ecc`** (LD 0.7, e sin ω −0.033) | **5377.7 (4.35)** | 75.59 | 0.839 | 0.915 | 0.9465 | passes; nearly converged |
+| J2235 `_persectorffi_lb3n_v2` (pipeline orbit start) | 1554.9 (10.51) | 80.53 | 0.424 | 0.430 | 0.8 | worse than 12-05 (3.36); secondary missed |
+| J0459 `_persectorffi` (4 FFI sectors, q free) | 6917.8 (8.46) | 66.26 | 0.739 | 0.473 | 0.890 | fails; still descending |
+
+- **Verified:** J0459's TESS sector 1751 is real January 2026 data, shallower (depth scale 0.78) than its other sectors.

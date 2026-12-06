@@ -1245,3 +1245,21 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 
 - Verified: the primary eclipse is fit within about ±3σ in all six sectors; χ²_red 3.36 < 5.
 - Not a clean pass: the model has almost no secondary at phase 0.58–0.59, where the data show a 0.1–0.4% dip (residuals to −10σ), and T₂/T₁ (0.71) is far from the pipeline's 0.31. χ² is not comparable to 12-04's (different windows and bins).
+
+## 2026-12-06 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2312 contamination and J2218 NSVS/DASCH work still blocked.
+
+**J2209 LD 0.7 eccentric continuation (verified χ²; start χ² 5407.6; stopped at the window limit after 100 of 150 evals).** χ² 5399.1 / 5396.0 / **5377.7** at evals 50 / 75 / 100 → **χ²_red 4.35** (dof 1235); incl 75.59, r_sum 0.638, k 0.839, T₂/T₁ 0.915, e cos ω 0.0005, e sin ω −0.033. The geometry moved by < 0.25° in incl and < 0.001 in k since 12-05, so this is close to converged.
+
+**J2235 with the pipeline orbit (verified χ²; ntri 1500, narrow-window data `_raw_localbase3n`, 167 sector-bins, 150 evals each).**
+
+| Start | χ² start → end | χ²_red | incl | k | T₂/T₁ | e cos ω / e sin ω |
+|---|---|---:|---:|---:|---:|---|
+| pipeline `_v2` | 17,103.7 → 1554.9 | 10.51 | 80.53 | 0.424 | 0.430 | 0.150 / 0.543 |
+| hybrid (12-05 best, with `_v2` orbit, k, T₂/T₁) | 18,565.1 → 3200.3 | 21.62 | 76.44 | 0.126 | 0.565 | 0.152 / 0.490 |
+| 12-05 best `_persectorffi_lb3n_n1500b` | — | 3.36 | 74.90 | 0.347 | 0.706 | 0.146 / 0.500 |
+
+- Verified: neither restart reproduces the 0.1–0.4% dip at phase 0.58–0.59 (residuals down to −13σ), and both are worse than 12-05's best. J2235 is parked; its light-curve check stays provisional (primary only).
+
+**J0459 FFI light curve (verified).** `fetch_tess_ffi_s3.py`, sectors 43, 44 (10-min), 71 and 1751 (200-s); 18,518 points. Sector "1751" is real data (TJD 4055.8–4062.5, January 2026, 6.7 days), not an artifact; its primary is shallower (0.046 against 0.061–0.063). Per-sector Roche fit (T₁ 13,966 K Gaia, q free, start `_phoebe_result_gteff`, 832 sector-bins, 150 evals): χ² 26,908.0 → **6917.8 (χ²_red 8.46**, shared 10.56); q 0.890, incl 66.26, r_sum 0.514, k 0.739, T₂/T₁ 0.473; depth scales S43/S44 1.077, S71 1.063, S1751 0.783. Fails so far; still descending (−24 χ² over the last 25 evals).
