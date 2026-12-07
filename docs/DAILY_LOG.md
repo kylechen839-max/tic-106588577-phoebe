@@ -1263,3 +1263,24 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 - Verified: neither restart reproduces the 0.1–0.4% dip at phase 0.58–0.59 (residuals down to −13σ), and both are worse than 12-05's best. J2235 is parked; its light-curve check stays provisional (primary only).
 
 **J0459 FFI light curve (verified).** `fetch_tess_ffi_s3.py`, sectors 43, 44 (10-min), 71 and 1751 (200-s); 18,518 points. Sector "1751" is real data (TJD 4055.8–4062.5, January 2026, 6.7 days), not an artifact; its primary is shallower (0.046 against 0.061–0.063). Per-sector Roche fit (T₁ 13,966 K Gaia, q free, start `_phoebe_result_gteff`, 832 sector-bins, 150 evals): χ² 26,908.0 → **6917.8 (χ²_red 8.46**, shared 10.56); q 0.890, incl 66.26, r_sum 0.514, k 0.739, T₂/T₁ 0.473; depth scales S43/S44 1.077, S71 1.063, S1751 0.783. Fails so far; still descending (−24 χ² over the last 25 evals).
+
+## 2026-12-07 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2312 contamination and J2218 NSVS/DASCH work still blocked.
+
+**J2209: timing and SED with the adopted fit (verified).** `_persectorffi6_ld07_ecc_final.json` (from the 12-06 partial, χ² 5377.7, χ²_red 4.35).
+- Per-sector timing (`persector_timing.py --ld 0.7`): S16 −3.9, S24 −2.3, S56 −1.4, S57 −0.3, S76/S77/S83/S84 +0.7 to +0.8 min; linear dP +2.8e−6 ± 2.2e−7 d (χ² 14.5 for 8 sectors). The period error is 0.24 s, negligible for the model.
+- SED (`persector_sed.py`, q 0.9465): R1 1.67, R2 1.40 R☉, T₂ 3064 K; JHKW1 χ² 6.3; W2 0.94×, W3 1.22× (6.6σ), **W4 2.65× (7.3σ)**; photometric distance 173 pc (no Gaia distance). Pipeline values were W4 2.63× (7.2σ), so the excess is unchanged.
+
+**J0459 per-sector fits (verified χ²; Roche, T₁ 13,966 K, q free, 832 sector-bins, dof ≈ 816).**
+
+| Fit | evals | χ² | χ²_red | q | incl | k | T₂/T₁ | e sin ω |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `_persectorffi2` (circular) | 150 | 6219.6 | 7.60 | 0.899 | 66.00 | 0.761 | 0.490 | 0 |
+| `_persectorffi2_ld025` (circular, LD 0.25) | 150 | 6090.8 | 7.45 | 0.895 | 65.89 | 0.743 | 0.483 | 0 |
+| **`_persectorffi2_ecc`** (partial) | 125 | **3725.4** | **≈ 4.57** | 0.896 | 66.47 | 0.746 | 0.476 | −0.015 |
+| `_persectorffi3_ecc_ld025` (partial) | 50 | 4317.9 | ≈ 5.29 | 0.918 | 66.25 | 0.753 | 0.484 | −0.012 |
+
+- Verified: a small eccentricity (e sin ω −0.015) cuts χ² by ~40% (6220 → 3725), so J0459 now passes χ²_red < 5; it was still descending when stopped at the window limit.
+
+**J1732 FFI light curve and first fit (verified).** `fetch_tess_ffi_s3.py`, sectors 12, 39, 66, 93 (26,066 points). Primary/secondary depths 0.126–0.137 / 0.071–0.077 (QLP 0.153 / 0.083, so ~13% more diluted). Eccentric Roche per-sector fit (T₁ 9800 K, q free, start pipeline result, 760 sector-bins): χ² 27,069.5 → 19,019.5 (χ²_red ≈ 25.6) after 75 of 100 evals, stopped at the window limit; q 0.32, incl 75.65, k 0.718, T₂/T₁ 0.812. Fails so far.

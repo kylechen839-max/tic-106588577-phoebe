@@ -1329,3 +1329,14 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 | J0459 `_persectorffi` (4 FFI sectors, q free) | 6917.8 (8.46) | 66.26 | 0.739 | 0.473 | 0.890 | fails; still descending |
 
 - **Verified:** J0459's TESS sector 1751 is real January 2026 data, shallower (depth scale 0.78) than its other sectors.
+
+### J2209 timing and SED; J0459 passes; J1732 started (2026-12-07 daily run)
+
+| Star / fit | χ² (χ²_red) | q | incl | k | T₂/T₁ | SED / note |
+|---|---:|---:|---:|---:|---:|---|
+| **J2209 `_persectorffi6_ld07_ecc_final`** | 5377.7 (4.35) | 0.9465 | 75.59 | 0.839 | 0.915 | JHKW1 χ² 6.3, **W4 2.65× (7.3σ)**; timing flat (dP 0.24 s) |
+| **J0459 `_persectorffi2_ecc`** (partial, 125 evals) | **3725.4 (≈ 4.57)** | 0.896 | 66.47 | 0.746 | 0.476 | passes; SED not yet redone |
+| J1732 `_persectorffi` (partial, 75 evals) | 19,019.5 (≈ 25.6) | 0.317 | 75.65 | 0.718 | 0.812 | fails so far |
+
+- **Verified:** J2209's W4 excess is unchanged with the per-sector radii (2.65× vs 2.63×); its light-curve modeling is done, with the FFI dilution (depth scale 0.19) as the open caveat.
+- **Verified:** J0459 passes the photon-noise light-curve criterion once a small eccentricity is allowed.
