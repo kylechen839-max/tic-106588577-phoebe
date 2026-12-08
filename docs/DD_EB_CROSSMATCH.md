@@ -1340,3 +1340,11 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 
 - **Verified:** J2209's W4 excess is unchanged with the per-sector radii (2.65× vs 2.63×); its light-curve modeling is done, with the FFI dilution (depth scale 0.19) as the open caveat.
 - **Verified:** J0459 passes the photon-noise light-curve criterion once a small eccentricity is allowed.
+
+### J0459 passes; J1732 plateau; J0245 period correction (2026-12-08 daily run)
+
+| Star / fit | χ² (χ²_red) | note |
+|---|---:|---|
+| **J0459 `_persectorffi3_ecc`** | **3689.1 (4.52)** | passes; converged; timing and SED next |
+| J1732 `_persectorffi2` | 18,344.4 (24.66) | fails; plateau |
+| J0245 `_persectorffi_p2` (P 6.8635826 d) | 910,585 (1858) | QLP period 3.9e−4 d too long (verified by eclipse timing); geometry needs a fresh fit |

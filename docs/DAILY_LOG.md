@@ -1284,3 +1284,18 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 - Verified: a small eccentricity (e sin ω −0.015) cuts χ² by ~40% (6220 → 3725), so J0459 now passes χ²_red < 5; it was still descending when stopped at the window limit.
 
 **J1732 FFI light curve and first fit (verified).** `fetch_tess_ffi_s3.py`, sectors 12, 39, 66, 93 (26,066 points). Primary/secondary depths 0.126–0.137 / 0.071–0.077 (QLP 0.153 / 0.083, so ~13% more diluted). Eccentric Roche per-sector fit (T₁ 9800 K, q free, start pipeline result, 760 sector-bins): χ² 27,069.5 → 19,019.5 (χ²_red ≈ 25.6) after 75 of 100 evals, stopped at the window limit; q 0.32, incl 75.65, k 0.718, T₂/T₁ 0.812. Fails so far.
+
+## 2026-12-08 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2312 contamination and J2218 NSVS/DASCH work still blocked.
+
+**Fits (verified χ²).**
+
+| Star / fit | evals | χ² start → end | χ²_red | key parameters | verdict |
+|---|---:|---|---:|---|---|
+| **J0459 `_persectorffi3_ecc`** (start 12-07 partial) | 150 | 3725.4 → **3689.1** | **4.52** | depth scales S43/S44 1.078, S71 1.065, S1751 0.779 | passes; converged |
+| J1732 `_persectorffi2` (start 12-07 partial) | 150 | 19,019.5 → 18,344.4 | 24.66 | q 0.32; depth scale S93 0.942 | fails; plateau |
+| J0245 `_persectorffi` (candidate period 6.863976 d) | 150 | → 951,497 | 1938 | sectors misaligned in phase | period wrong |
+| J0245 `_persectorffi_p2` (`--period 6.8635826`) | 100 | 1,031,507 → 910,585 | 1858 | sectors aligned; eclipse shape wrong | bad start geometry |
+
+**J0245 FFI light curve and period (verified).** `fetch_tess_ffi_s3.py`, sectors 18, 58, 85 (22,694 points); primary 0.647–0.664 deep, secondary 0.150–0.158. Eclipse-by-eclipse parabola timing of 12 primaries (S18 ×4, S58 ×4, S85 ×4): linear fit P = 6.8635826 d, T0 2906.02067, residuals within ±2 min. The candidate (QLP) ephemeris period 6.863976 d is 3.9e−4 d too long, which drifts the S18 and S85 eclipses by ~±1.5 h from S58 in the per-sector fitter. Even at the right period, the pipeline geometry (sphere, incl 90°) misfits the wide, deep eclipses by ±100σ, so J0245 needs a fresh fit.
