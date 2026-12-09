@@ -1299,3 +1299,26 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 | J0245 `_persectorffi_p2` (`--period 6.8635826`) | 100 | 1,031,507 → 910,585 | 1858 | sectors aligned; eclipse shape wrong | bad start geometry |
 
 **J0245 FFI light curve and period (verified).** `fetch_tess_ffi_s3.py`, sectors 18, 58, 85 (22,694 points); primary 0.647–0.664 deep, secondary 0.150–0.158. Eclipse-by-eclipse parabola timing of 12 primaries (S18 ×4, S58 ×4, S85 ×4): linear fit P = 6.8635826 d, T0 2906.02067, residuals within ±2 min. The candidate (QLP) ephemeris period 6.863976 d is 3.9e−4 d too long, which drifts the S18 and S85 eclipses by ~±1.5 h from S58 in the per-sector fitter. Even at the right period, the pipeline geometry (sphere, incl 90°) misfits the wide, deep eclipses by ±100σ, so J0245 needs a fresh fit.
+
+## 2026-12-09 (daily cloud run, 08:51 UTC)
+
+**Environment.** Every archive host still returns 000 (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH/starglass, skydot/NSVS). No new PC results on any branch. J2312 contamination and J2218 NSVS/DASCH work still blocked.
+
+**J0459 timing and SED with `_persectorffi3_ecc` (verified).**
+- Per-sector timing: S43 −1.0, S44 −1.9, S71 +0.6, S1751 +3.0 min; linear dP +1.7e−6 ± 4.0e−7 d (χ² 28.4 for 4 sectors): period error 0.14 s, negligible.
+- SED (`persector_sed.py`, q 0.897, assumed MS M1 5.39 M☉): R1 2.74, R2 2.04 R☉, T₂ 6655 K; JHKW1 χ² 18.2; d_phot/d_Gaia 494.6/458.0 = 1.08; W2 1.06×, W3 1.19× (5.8σ), **W4 3.29× (8.9σ)**. All flags pass.
+
+**Fits (verified χ²).**
+
+| Star / fit | evals | χ² start → end | χ²_red | key parameters | verdict |
+|---|---:|---|---:|---|---|
+| J1732 `_persectorffi_lb3` (cubic per-eclipse baselines, ±0.15 phase; S12 lost) | 150 | 160,348 → 52,722 | 151 | q 0.06 | worse |
+| J1732 `_persectorffi3_ld025` (plain data, LD 0.25; partial) | 75 | → 17,951.1 | ≈ 24.1 | q 0.32, incl 76.1 | slight gain over 24.7 |
+| J1732 `_persectorffi3_ld06` (LD 0.6; partial) | 75 | → 19,123.8 | ≈ 25.7 | q 0.26 | worse |
+| J0245 `_persectorffi_p2roche` (Roche, q free) | 150 | 415,716 → 104,042 | 213 | q 2.76, incl 87.7, k 0.88 | big gain, unphysical q |
+| **J0245 `_persectorffi_p2roche2`** (+ eccentric) | 150 | 104,042 → **61,022** | **125.3** | q 2.80, incl 87.6, k 0.82, T₂/T₁ 0.51, e sin ω −0.040 | still fails; q > 1 |
+| J0245 `_persectorffi_p2fresh` (sphere, incl 86, r_sum 0.30 start) | 150 | 1,491,281 → 1,101,393 | 2248 | k 0.16 | worse |
+
+- Verified: J0459 passes every light-curve and SED check (χ²_red 4.52; W4 3.29×, 8.9σ; d ratio 1.08).
+- J1732 stays at χ²_red ≈ 24 (fails).
+- J0245: Roche + eccentric is the right direction (χ²_red 1858 → 125) but q > 1 and a 2.6-h dt0 mean the solution is not yet physical (inferred: the primary/secondary roles are swapped).

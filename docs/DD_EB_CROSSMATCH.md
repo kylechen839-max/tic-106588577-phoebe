@@ -1348,3 +1348,13 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 | **J0459 `_persectorffi3_ecc`** | **3689.1 (4.52)** | passes; converged; timing and SED next |
 | J1732 `_persectorffi2` | 18,344.4 (24.66) | fails; plateau |
 | J0245 `_persectorffi_p2` (P 6.8635826 d) | 910,585 (1858) | QLP period 3.9e−4 d too long (verified by eclipse timing); geometry needs a fresh fit |
+
+### J0459 passes all checks; J1732 and J0245 still fail (2026-12-09 daily run)
+
+| Star / fit | χ² (χ²_red) | SED / note |
+|---|---:|---|
+| **J0459 `_persectorffi3_ecc`** | 3689.1 (4.52) | JHKW1 χ² 18.2, d ratio 1.08, **W4 3.29× (8.9σ)**; timing flat (dP 0.14 s) |
+| J1732 `_persectorffi3_ld025` (partial) | 17,951.1 (≈ 24.1) | fails; plateau |
+| J0245 `_persectorffi_p2roche2` | 61,022.4 (125.3) | fails; q 2.80 unphysical |
+
+- **Verified:** J0459 joins J0739, J2218, J1419 and J2209 as passing the photon-noise light-curve and SED criteria (W4 model-dependent against structured background, 11-15).
