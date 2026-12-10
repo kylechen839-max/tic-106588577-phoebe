@@ -97,7 +97,7 @@ Everything under `outputs/` is gitignored. Selected results are force-added (`gi
   - zsh errors on unmatched globs; use `find`.
   - PHOEBE rejects short model labels such as "m" and "x".
 
-## Daily next steps (rewritten by each daily cloud run; last: 2026-12-09)
+## Daily next steps (rewritten by each daily cloud run; last: 2026-12-09; carried over unchanged on 2026-12-10, a run cut off before any work)
 
 Cloud runs: if `.venv-phoebe` is missing, run `python3.11 -m venv .venv-phoebe && .venv-phoebe/bin/pip install phoebe==2.4.22 emcee corner scipy matplotlib numpy pandas tabulate`, then `.venv-phoebe/bin/python src/pipeline/build_tess_passband.py`. `.venv-tess` needs `astrocut s3fs tess-point` for the AWS route. **One usage window per day** (Kyle, 2026-10-05): plan fits to finish within ~4.5 h. Do not relaunch after a container restart or once the limit resets; checkpoint and stop. Poll fits by PID (`kill -0`), never with `pgrep -f` on a pattern your own wait loop contains. **Never `git add` `ffi_cutouts/` or `lk_pipeline/cutouts/`** (50 MB FITS each), nor `outputs/j2312_contamination/native/` (67 MB tiles). **χ² is only comparable at the same `--ntri` and `--q`**: J2312 per-sector fits use `--q 0.6 --ntri 1500 --no-smear`; `--ntri 400` changes χ² by ~37%.
 

@@ -1322,3 +1322,9 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 - Verified: J0459 passes every light-curve and SED check (χ²_red 4.52; W4 3.29×, 8.9σ; d ratio 1.08).
 - J1732 stays at χ²_red ≈ 24 (fails).
 - J0245: Roche + eccentric is the right direction (χ²_red 1858 → 125) but q > 1 and a 2.6-h dt0 mean the solution is not yet physical (inferred: the primary/secondary roles are swapped).
+
+## 2026-12-10 (daily cloud run, 08:51 UTC) — no work ran
+
+- The run's first turn was cut off by an API error at 08:51:33 UTC, seconds after firing. The session resumed at 15:03 UTC, past the one-window limit (08:51 + 4.5 h = 13:21 UTC), so per the ONE WINDOW rule nothing was launched.
+- No fits, no new results. The 2026-12-09 "Daily next steps" carry over unchanged (J0245 inverted-q Roche restart; build J0332 and J2239 FFI light curves; J1732 and J2235 parked).
+- Archive hosts were not re-tested this run.
