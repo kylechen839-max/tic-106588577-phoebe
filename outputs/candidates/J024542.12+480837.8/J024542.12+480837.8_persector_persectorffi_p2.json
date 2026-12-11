@@ -1,0 +1,61 @@
+{
+ "designation": "J024542.12+480837.8",
+ "teff1": 8664.0,
+ "params": [
+  "incl",
+  "dt0",
+  "rsum",
+  "k",
+  "teffratio"
+ ],
+ "v": [
+  88.85497612104052,
+  0.009347891106851879,
+  0.5694047879729554,
+  0.8135760810405794,
+  0.6382774224862326
+ ],
+ "l3": 0.0,
+ "ld_func": "linear",
+ "ld": null,
+ "ld1": null,
+ "ld2": null,
+ "scale_prior": null,
+ "smeared_sectors": [
+  18
+ ],
+ "mean_depth_scale_b": 1.0421589041244836,
+ "start_from": "outputs/candidates/J024542.12+480837.8/J024542.12+480837.8_phoebe_result.json",
+ "n_sector_bins": 501,
+ "sectors": [
+  18,
+  58,
+  85
+ ],
+ "chi2_start_per_sector": 1031506.8761410641,
+ "chi2_start_common": 1052485.8840596043,
+ "chi2_per_sector": 910584.7659197027,
+ "dof_per_sector": 490,
+ "chi2_red_per_sector": 1858.3362569789851,
+ "chi2_common_same_model": 930993.4409562605,
+ "chi2_red_common_same_model": 1884.602107198908,
+ "sector_affine": {
+  "18": {
+   "a": -0.010915976249686567,
+   "b": 1.0294680743030509,
+   "depth_scale": 0.9878225577968897
+  },
+  "58": {
+   "a": -0.03146697758679556,
+   "b": 1.0491343207105759,
+   "depth_scale": 1.0066932370471395
+  },
+  "85": {
+   "a": -0.04043995305746851,
+   "b": 1.0478743173598244,
+   "depth_scale": 1.0054842051559711
+  }
+ },
+ "evals": 121,
+ "runtime_s": 621.1004228591919
+}
