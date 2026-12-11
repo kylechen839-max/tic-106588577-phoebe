@@ -1328,3 +1328,21 @@ A tertiary of the size the 25-yr orbit implies changes the W4 excess by < 2% and
 - The run's first turn was cut off by an API error at 08:51:33 UTC, seconds after firing. The session resumed at 15:03 UTC, past the one-window limit (08:51 + 4.5 h = 13:21 UTC), so per the ONE WINDOW rule nothing was launched.
 - No fits, no new results. The 2026-12-09 "Daily next steps" carry over unchanged (J0245 inverted-q Roche restart; build J0332 and J2239 FFI light curves; J1732 and J2235 parked).
 - Archive hosts were not re-tested this run.
+
+## 2026-12-11 (daily cloud run, 08:51 UTC)
+
+Archive hosts (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH) still blocked (proxy 403); AWS TESS works. No J2312 PC results; J2218 needs DASCH/NSVS (blocked).
+
+| Fit | Evals | χ² start → end | χ²_red | Result |
+|---|---:|---|---:|---|
+| J0245 `_persectorffi_qinvA` (q 0.36, k 0.82) | 150 | 1,068,364 → 92,910 | 190.8 | q back to 1.16; worse than 125.3 |
+| J0245 `_persectorffi_qinvB` (q 0.36, k 1.0) | 100 | 1,155,360 → 211,861 | 435.0 | worse |
+| J0332 `_persectorffi` (pipeline start, incl 66) | 138 | 105,801 → 49,278 | 109.3 | stuck grazing |
+| J0332 `_persectorffi_freshA/B/C` (incl 86/88/89) | 100–115 | 151,820 / 165,082 / 138,499 → 19,803 / 13,984 / 6040 | 43.9 / 31.0 / **13.39** | C best; dark secondary |
+| J0332 `_freshC2` (continue C) | 50 | 6040.2 → 6039.1 | 13.39 | converged |
+| J2239 `_persectorffi` (from `_noirr2`) | 150 | 111,413 → 7791 | 16.61 | |
+| J2239 `_persectorffi2` (continue) | 50 | 7791 → 4302 | **9.17** | still improving |
+
+- Verified: J0332 and J2239 FFI light curves built (`fetch_tess_ffi_s3.py`, 3 sectors each).
+- Verified: inverting J0245's q does not help; q > 1 persists.
+- Neither J0332 nor J2239 passes χ²_red < 5 yet. J0332's fit is unphysical (T₂/T₁ ≈ 0.05; inferred to be compensating for the unmodeled out-of-eclipse asymmetry).

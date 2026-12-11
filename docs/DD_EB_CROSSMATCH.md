@@ -1358,3 +1358,18 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 | J0245 `_persectorffi_p2roche2` | 61,022.4 (125.3) | fails; q 2.80 unphysical |
 
 - **Verified:** J0459 joins J0739, J2218, J1419 and J2209 as passing the photon-noise light-curve and SED criteria (W4 model-dependent against structured background, 11-15).
+
+### J0332 and J2239 FFI fits; J0245 inverted-q restarts (2026-12-11 daily run)
+
+| Star / fit | χ² (χ²_red) | Key parameters / note |
+|---|---:|---|
+| J0245 `_persectorffi_qinvA` (q start 0.36) | 92,910.2 (190.8) | q returns to 1.16; worse than `_p2roche2` (125.3) |
+| J0245 `_persectorffi_qinvB` (q 0.36, k 1.0) | 211,860.5 (435.0) | q 0.15; worse |
+| J0332 `_persectorffi` (from grazing pipeline result) | 49,278.2 (109.3) | incl 66; V-shaped model vs flat-bottomed data |
+| **J0332 `_persectorffi_freshC`** | 6040.2 (**13.39**) | incl 89.4, k 0.16, q 0.057, T₂/T₁ 0.02–0.05 (dark secondary; not physical as fitted); fails |
+| J2239 `_persectorffi` | 7791.3 (16.61) | from `_noirr2`, 150 evals |
+| **J2239 `_persectorffi2`** | 4302.4 (**9.17**) | incl 76.7, k 1.35, T₂/T₁ 0.60, q 1.16; still improving; fails < 5 so far |
+
+- **Verified:** both new FFI light curves have 3 sectors (J0332 S18/S59/S86, 22,325 points; J2239 S16/S17/S24, 3,468 points). J0332's eclipses are both flat-bottomed (primary 0.07, secondary 0.025).
+- **Verified:** the J0245 q > 1 solution is not a start artifact: a q 0.36 start drifts back above 1.
+- **Inferred:** J0332's best fit uses a nearly dark, irradiated companion to make the secondary eclipse; an unmodeled out-of-eclipse asymmetry (spot or O'Connell effect) likely drives that. Neither star has a passing light-curve model yet.
