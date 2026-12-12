@@ -1346,3 +1346,21 @@ Archive hosts (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH) still block
 - Verified: J0332 and J2239 FFI light curves built (`fetch_tess_ffi_s3.py`, 3 sectors each).
 - Verified: inverting J0245's q does not help; q > 1 persists.
 - Neither J0332 nor J2239 passes χ²_red < 5 yet. J0332's fit is unphysical (T₂/T₁ ≈ 0.05; inferred to be compensating for the unmodeled out-of-eclipse asymmetry).
+
+## 2026-12-12 (daily cloud run, 08:51 UTC)
+
+Archive hosts (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH) still blocked (proxy 403). `/mnt/project-files/J2312` has no new PC contamination results. J2218 tasks need DASCH/NSVS (blocked).
+
+| Fit | Evals | χ² start → end | χ²_red | Result |
+|---|---:|---|---:|---|
+| J2239 `_persectorffi3` (continue `_persectorffi2`) | 150 | 4302.4 → 3419.9 | **7.29** | converged |
+| J2239 `_persectorffi4` (continue) | 50 | 3419.9 → 3419.9 | 7.29 | no gain |
+| J2239 `_persectorffi_albs` (alb₂ free) | 137 | 34,677 → 3614.5 | 7.72 | no better |
+| J0332 `_persectorffi_noirr` (from `_freshC`) | 120 | 91,568 → 59,992 | 133.0 | far worse |
+| J0332 `_persectorffi_albs` (from `_freshC`) | 101 | 19,581 → 5955.4 | **13.23** | alb₂ 0.99 |
+| J0332 `_persectorffi_kbigE` (k 6, T₁ 17,028) | 100 | 342,657 → 24,279 | 53.8 | |
+| J0332 `_persectorffi_kbigF` / `_kbigF2` (k 6, T₁ 10,465) | 100 + 50 | 437,114 → 20,674 → 17,354 | 38.5 | still improving |
+
+- First kbig launch crashed (KeyError 'pred': start model invalid at q 0.5, rsum 0.40, likely Roche overflow); relaunched at q 1.0, rsum 0.38.
+- Verified: J2239 converged at χ²_red 7.29 (fails < 5). J0332 best 13.23 needs maximal reflection off a dark companion.
+- J0245 parked (best 125.3).

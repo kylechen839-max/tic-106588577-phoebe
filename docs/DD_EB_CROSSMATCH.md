@@ -1373,3 +1373,18 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 - **Verified:** both new FFI light curves have 3 sectors (J0332 S18/S59/S86, 22,325 points; J2239 S16/S17/S24, 3,468 points). J0332's eclipses are both flat-bottomed (primary 0.07, secondary 0.025).
 - **Verified:** the J0245 q > 1 solution is not a start artifact: a q 0.36 start drifts back above 1.
 - **Inferred:** J0332's best fit uses a nearly dark, irradiated companion to make the secondary eclipse; an unmodeled out-of-eclipse asymmetry (spot or O'Connell effect) likely drives that. Neither star has a passing light-curve model yet.
+
+### J2239 converges at 7.3; J0332 geometry tests; J0245 parked (2026-12-12 daily run)
+
+| Star / fit | χ² (χ²_red) | Key parameters / note |
+|---|---:|---|
+| **J2239 `_persectorffi3`** | 3419.9 (**7.29**) | incl 77.7, k 1.40, T₂/T₁ 0.59, q 1.12, e sin ω −0.086; converged (`_persectorffi4` +0) |
+| J2239 `_persectorffi_albs` | 3614.5 (7.72) | alb₂ 0.99; no better |
+| **J0332 `_persectorffi_albs`** | 5955.4 (**13.23**) | alb₂ 0.99, T₂/T₁ 0.05, k 0.17, q 0.06 (dark irradiated companion) |
+| J0332 `_persectorffi_noirr` | 59,992.4 (133.0) | reflection off: far worse |
+| J0332 `_persectorffi_kbigF2` (small hot star, k ≈ 6, T₁ 10,465 K) | 17,353.8 (38.5) | still improving when stopped |
+| J0332 `_persectorffi_kbigE` (same, T₁ 17,028 K) | 24,279.4 (53.8) | |
+
+- **Verified:** neither J2239 nor J0332 reaches χ²_red < 5. J2239 has converged at 7.29.
+- **Verified:** J0332's best family needs reflection (χ²_red 13.2 with, 133 without).
+- **Inferred:** both stars show out-of-eclipse asymmetries that a spot-free model can't fit, which likely sets their floors. J0245 is parked at 125.3.
