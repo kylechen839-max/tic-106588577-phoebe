@@ -1364,3 +1364,19 @@ Archive hosts (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH) still block
 - First kbig launch crashed (KeyError 'pred': start model invalid at q 0.5, rsum 0.40, likely Roche overflow); relaunched at q 1.0, rsum 0.38.
 - Verified: J2239 converged at χ²_red 7.29 (fails < 5). J0332 best 13.23 needs maximal reflection off a dark companion.
 - J0245 parked (best 125.3).
+
+## 2026-12-13 (daily cloud run, 08:51 UTC)
+
+Archive hosts still blocked (proxy 403); no new J2312 PC results.
+
+| Fit / check | Evals | χ² start → end | χ²_red | Result |
+|---|---:|---|---:|---|
+| J0332 `_persectorffi_kbigF3` (continue `_kbigF2`) | 150 | 17,354 → 15,114 | 33.5 | |
+| J0332 `_persectorffi_kbigF_albs` | 125 | → 16,366 | 36.4 | no better |
+| J0332 `_persectorffi_kbigF4` (continue) | 120 | 15,114 → 14,902 | 33.0 | plateau |
+| J0332 `_persectorffi_kbigG` (k 4 start) | 110 | → 17,779 | 39.4 | worse |
+| J2239 timing (`persector_timing.py --distortion roche --q 1.1233`) | | | | shifts −2.7 to +2.1 min; flat |
+| J2239 SED (`persector_sed.py`, `_persectorffi3`) | | | | W4 1.75× (4.8σ) fails; d ratio 0.46 fails; JHKW1 χ² 9.1 |
+
+- Verified: J2239's W4 excess drops below 5σ with the fitted radii; J0332 parked (best 13.23, unphysical).
+- Tier-A FFI modeling is finished; the remaining work needs archive access or Kyle's PC.

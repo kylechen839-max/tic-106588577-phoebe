@@ -1388,3 +1388,17 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 - **Verified:** neither J2239 nor J0332 reaches χ²_red < 5. J2239 has converged at 7.29.
 - **Verified:** J0332's best family needs reflection (χ²_red 13.2 with, 133 without).
 - **Inferred:** both stars show out-of-eclipse asymmetries that a spot-free model can't fit, which likely sets their floors. J0245 is parked at 125.3.
+
+### J2239 SED weakens below 5σ; J0332 parked (2026-12-13 daily run)
+
+| Star / check | Result |
+|---|---|
+| J2239 timing (`_timing_persectorffi3`) | shifts +2.1 / −1.1 / −2.7 min (S16/S17/S24), dP −3.3e−5 ± 2.2e−5 d; flat |
+| **J2239 SED (`_persectorffi3_sed`)** | JHKW1 χ² 9.1; d_phot/d_Gaia **0.46 (fails)**; **W4 1.75× (4.8σ, fails ≥ 5σ)**; W3 0.85× |
+| J0332 `_persectorffi_kbigF4` (small hot star + giant) | χ² 14,901.5 (χ²_red 33.0); k 5.95, q 1.50; plateau |
+| J0332 `_persectorffi_kbigG` (k ≈ 4 start) | χ² 17,778.8 (39.4) |
+| J0332 best overall `_persectorffi_albs` | χ²_red 13.23 (dark irradiated companion; not physical) |
+
+- **Verified:** J2239's W4 excess against the fitted two-star photosphere is 1.75× at 4.8σ, below the 5σ survival cut; the pipeline value was 1.89×. Its distance check also fails (0.46).
+- **Inferred:** with no compact W4 peak after nebula modeling (11-15) and now < 5σ, J2239 is the weakest tier-A candidate; demoting it is Kyle's decision.
+- J0332 is parked at χ²_red 13.2 (no physical solution < 5 in either geometry family).
