@@ -1380,3 +1380,11 @@ Archive hosts still blocked (proxy 403); no new J2312 PC results.
 
 - Verified: J2239's W4 excess drops below 5σ with the fitted radii; J0332 parked (best 13.23, unphysical).
 - Tier-A FFI modeling is finished; the remaining work needs archive access or Kyle's PC.
+
+## 2026-12-14 (daily cloud run, 08:51 UTC)
+
+Archive hosts still blocked (proxy 403); no new J2312 PC results; no reply from Kyle on J2239's tier.
+
+- emcee 16×10 started from the adopted J2209 (`_persectorffi6_ld07_ecc_final`, start χ² 5377.7, χ²_red 4.35) and J0459 (`_persectorffi3_ecc`, start χ² 3685.8, χ²_red 4.52) fits, 08:54 UTC.
+- Both reached step 5 of 10 (acceptance 0.34 and 0.33) and were stopped at 12:54 UTC, the window limit. Step 5 took about 4 h, so eccentric Roche evals here run ~3× slower than J0739's chain (2.3 h for 10 steps). The 5-step chains are checkpointed in `*_chainpart_*_mcmc.npz` and resume with the same tag.
+- No new χ² results; posteriors are not yet usable (5 steps, no burn-in).
