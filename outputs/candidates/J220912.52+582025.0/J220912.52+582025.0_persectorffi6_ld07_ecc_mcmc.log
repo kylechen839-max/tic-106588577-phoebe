@@ -3,4 +3,4 @@ Connection to online passbands at https://tables.phoebe-project.org could not be
   start: chi2 per-sector 5377.7, common 9477.0 (1258 bins)
   done: chi2 per-sector 5377.7 (red 4.35), common 9477.0 (red 7.59); depth scales S16 0.992, S24 0.938, S56 1.060, S57 1.013, S76 1.047, S77 0.970, S83 0.974, S84 1.007
   params {'incl': np.float64(75.58889), 'dt0': np.float64(0.00043), 'rsum': np.float64(0.63824), 'k': np.float64(0.83886), 'teffratio': np.float64(0.91464), 'ecosw': np.float64(0.00046), 'esinw': np.float64(-0.0328)}; mean b 0.157
-  emcee step 5/10, acc 0.34
+  emcee: resuming from J220912.52+582025.0_persector_chainpart_persectorffi6_ld07_ecc_mcmc.npz (5 saved steps)
