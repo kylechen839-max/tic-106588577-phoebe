@@ -1402,3 +1402,19 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 - **Verified:** J2239's W4 excess against the fitted two-star photosphere is 1.75× at 4.8σ, below the 5σ survival cut; the pipeline value was 1.89×. Its distance check also fails (0.46).
 - **Inferred:** with no compact W4 peak after nebula modeling (11-15) and now < 5σ, J2239 is the weakest tier-A candidate; demoting it is Kyle's decision.
 - J0332 is parked at χ²_red 13.2 (no physical solution < 5 in either geometry family).
+
+### J2209 and J0459 emcee (2026-12-14/15 daily runs)
+
+16 walkers × 10 steps, resumed from the 5-step checkpoint; short chains, so the errors are indicative.
+
+| Parameter | J2209 `_persectorffi6_ld07_ecc_mcmc` | J0459 `_persectorffi3_ecc_mcmc` |
+|---|---|---|
+| χ² scale / acceptance | 4.35 / 0.34 | 4.52 / 0.29 |
+| incl (°) | 75.60 +0.04 / −0.01 | 66.49 +0.09 / −0.02 |
+| r_sum | 0.6384 +0.0008 / −0.0006 | 0.5162 +0.0003 / −0.0002 |
+| k | 0.837 ± 0.003 | 0.746 ± 0.002 |
+| T₂/T₁ | 0.915 ± 0.002 | 0.475 ± 0.003 |
+| e sin ω | −0.033 ± 0.001 | −0.015 ± 0.001 |
+| q | 0.9465 (fixed) | 0.895 +0.004 / −0.008 |
+
+- **Verified:** both posteriors sit on the adopted optima, so the SED inputs (radii) used for the W4 checks are stable at the < 1% level.

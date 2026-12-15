@@ -8,3 +8,5 @@
   done: chi2 per-sector 5377.7 (red 4.35), common 9477.0 (red 7.59); depth scales S16 0.992, S24 0.938, S56 1.060, S57 1.013, S76 1.047, S77 0.970, S83 0.974, S84 1.007
   params {'incl': np.float64(75.58889), 'dt0': np.float64(0.00043), 'rsum': np.float64(0.63824), 'k': np.float64(0.83886), 'teffratio': np.float64(0.91464), 'ecosw': np.float64(0.00046), 'esinw': np.float64(-0.0328)}; mean b 0.157
   emcee: resuming from J220912.52+582025.0_persector_chainpart_persectorffi6_ld07_ecc_mcmc.npz (5 saved steps)
+  emcee step 5/5, acc 0.34
+  emcee 16x10 (chi2 scale 4.35, acc 0.34): incl 75.6 +0.037 -0.013; dt0 0.0003679 +7e-05 -8.3e-05; rsum 0.6384 +0.00082 -0.0006; k 0.837 +0.0026 -0.0028; teffratio 0.9148 +0.0023 -0.0015; ecosw 0.0004568 +0.00012 -0.00018; esinw -0.03256 +0.001 -0.0014; depth_scale_S16 0.9922 +0.00025 -0.00026; depth_scale_S24 0.9379 +0.00023 -0.00016; depth_scale_S56 1.06 +0.0001 -0.00024; depth_scale_S57 1.013 +8.6e-05 -0.00027; depth_scale_S76 1.047 +0.00017 -0.00011; depth_scale_S77 0.9697 +0.00018 -0.00019; depth_scale_S83 0.974 +0.00024 -0.00023; depth_scale_S84 1.007 +0.00015 -0.00022

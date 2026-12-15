@@ -1388,3 +1388,12 @@ Archive hosts still blocked (proxy 403); no new J2312 PC results; no reply from 
 - emcee 16×10 started from the adopted J2209 (`_persectorffi6_ld07_ecc_final`, start χ² 5377.7, χ²_red 4.35) and J0459 (`_persectorffi3_ecc`, start χ² 3685.8, χ²_red 4.52) fits, 08:54 UTC.
 - Both reached step 5 of 10 (acceptance 0.34 and 0.33) and were stopped at 12:54 UTC, the window limit. Step 5 was checkpointed at 11:56 (J0459) and 12:16 (J2209), about 3.0–3.4 h in, so eccentric Roche evals here run ~3× slower than J0739's chain (2.3 h for 10 steps). The 5-step chains are checkpointed in `*_chainpart_*_mcmc.npz` and resume with the same tag.
 - No new χ² results; posteriors are not yet usable (5 steps, no burn-in).
+
+## 2026-12-15 (daily cloud run, 08:51 UTC)
+
+Archive hosts still blocked (proxy 403); no new J2312 PC results; no reply from Kyle on J2239's tier.
+
+- Resumed J2209 and J0459 emcee from the 5-step checkpoints; both finished 10 steps at 11:36 UTC (about 2.6 h for 5 steps today).
+- J2209: χ² scale 4.35, acceptance 0.34; incl 75.60 +0.04/−0.01, k 0.837 ± 0.003, T₂/T₁ 0.915 ± 0.002.
+- J0459: χ² scale 4.52, acceptance 0.29; incl 66.49 +0.09/−0.02, k 0.746 ± 0.002, T₂/T₁ 0.475 ± 0.003, q 0.895 +0.004/−0.008.
+- All five passing tier-A stars (J0739, J2218, J1419, J2209, J0459) now have emcee errors. No offline tier-A work remains; next steps need Kyle or archive access.
