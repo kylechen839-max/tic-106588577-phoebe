@@ -1397,3 +1397,8 @@ Archive hosts still blocked (proxy 403); no new J2312 PC results; no reply from 
 - J2209: χ² scale 4.35, acceptance 0.34; incl 75.60 +0.04/−0.01, k 0.837 ± 0.003, T₂/T₁ 0.915 ± 0.002.
 - J0459: χ² scale 4.52, acceptance 0.29; incl 66.49 +0.09/−0.02, k 0.746 ± 0.002, T₂/T₁ 0.475 ± 0.003, q 0.895 +0.004/−0.008.
 - All five passing tier-A stars (J0739, J2218, J1419, J2209, J0459) now have emcee errors. No offline tier-A work remains; next steps need Kyle or archive access.
+
+## 2026-12-16 (daily cloud run, 08:51 UTC) — host check only
+
+- Archive hosts (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH) still blocked (proxy 403). No new J2312 PC results; no reply from Kyle on J2239's tier or on pausing the routine.
+- No fits launched: every remaining task needs archive access or Kyle's PC. "Daily next steps" unchanged.
