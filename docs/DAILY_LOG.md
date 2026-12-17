@@ -1402,3 +1402,7 @@ Archive hosts still blocked (proxy 403); no new J2312 PC results; no reply from 
 
 - Archive hosts (CDS XMatch, VizieR, MAST, SkyView, IRSA, Gaia, DASCH) still blocked (proxy 403). No new J2312 PC results; no reply from Kyle on J2239's tier or on pausing the routine.
 - No fits launched: every remaining task needs archive access or Kyle's PC. "Daily next steps" unchanged.
+
+## 2026-12-17 (daily cloud run, 08:51 UTC) — host check only
+
+- Archive hosts still blocked (proxy 403); no new J2312 PC results; no new commits on other branches; no reply from Kyle. No fits launched.
