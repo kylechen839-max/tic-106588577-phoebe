@@ -1,0 +1,10 @@
+=== J173224.94-364153.9 per-sector dilution fit: sectors [12, 39, 66, 93], 760 sector-bins, 1484 model phases, Teff1=9800, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {12: 30.0, 39: 10.0, 66: 3.3, 93: 3.3}, smeared [12, 39], ld linear None (primary None, secondary None), sector dt (min) [], start outputs/candidates/J173224.94-364153.9/J173224.94-364153.9_persector_persectorffi_partial.json
+  start: chi2 per-sector 19037.2, common 23172.5 (760 bins)
+  eval 25: best chi2 18653.2
+  eval 50: best chi2 18505.2
+  eval 75: best chi2 18397.0
+  eval 100: best chi2 18397.0
+  eval 125: best chi2 18344.4
+  eval 150: best chi2 18344.4
+  done: chi2 per-sector 18344.4 (red 24.66), common 22528.2 (red 30.04); depth scales S12 1.023, S39 1.026, S66 1.009, S93 0.942
+  params {'incl': np.float64(76.04478), 'dt0': np.float64(-0.00753), 'rsum': np.float64(0.44918), 'k': np.float64(0.68284), 'teffratio': np.float64(0.81098), 'ecosw': np.float64(-0.00153), 'esinw': np.float64(0.02242), 'q': np.float64(0.32551)}; mean b 0.697

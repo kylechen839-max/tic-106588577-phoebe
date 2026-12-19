@@ -1,0 +1,11 @@
+Connection to online passbands at https://tables.phoebe-project.org could not be established.  Check your internet connection or try again later (can manually call phoebe.list_online_passbands(refresh=True) to retry).  If the problem persists and you're using a Mac, you may need to update openssl (see https://phoebe-project.org/help/faq). Original error from urlopen: URLError <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+Traceback (most recent call last):
+  File "/home/claude/tic-106588577-phoebe/src/pipeline/fit_per_sector_dilution.py", line 387, in <module>
+    main()
+  File "/home/claude/tic-106588577-phoebe/src/pipeline/fit_per_sector_dilution.py", line 205, in main
+    v0 = np.array([d[n] for n in free], float)
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tic-106588577-phoebe/src/pipeline/fit_per_sector_dilution.py", line 205, in <listcomp>
+    v0 = np.array([d[n] for n in free], float)
+                   ~^^^
+KeyError: 'ecosw'

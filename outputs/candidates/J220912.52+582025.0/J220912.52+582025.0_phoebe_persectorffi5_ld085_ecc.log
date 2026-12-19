@@ -1,0 +1,7 @@
+=== J220912.52+582025.0 per-sector dilution fit: sectors [16, 24, 56, 57, 76, 77, 83, 84], 1258 sector-bins, 1878 model phases, Teff1=3350, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw'], cadence (min) {16: 30.0, 24: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16, 24], ld linear 0.85 (primary None, secondary None), sector dt (min) [], start outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_persector_persectorffi4_ld085_ecc_partial.json
+  start: chi2 per-sector 5662.4, common 9760.1 (1258 bins)
+  eval 25: best chi2 5661.4
+  eval 50: best chi2 5582.7
+  eval 75: best chi2 5579.5
+  eval 100: best chi2 5579.5
+  eval 125: best chi2 5579.5

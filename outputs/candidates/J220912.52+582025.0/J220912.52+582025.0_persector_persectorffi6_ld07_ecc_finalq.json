@@ -1,0 +1,29 @@
+{
+ "designation": "J220912.52+582025.0",
+ "params": [
+  "incl",
+  "dt0",
+  "rsum",
+  "k",
+  "teffratio",
+  "ecosw",
+  "esinw",
+  "q"
+ ],
+ "v": [
+  75.58889482516878,
+  0.00043032253729068364,
+  0.6382376305674956,
+  0.8388584277671263,
+  0.9146393013499454,
+  0.00046112317775416086,
+  -0.03280070212852213,
+  0.9465
+ ],
+ "chi2_per_sector": 5377.739401095091,
+ "evals_partial": 100,
+ "ld": "0.7",
+ "q": 0.9465,
+ "teff1": 3350.0,
+ "note": "from _persectorffi6_ld07_ecc_partial (stopped at window limit; treated as converged)"
+}
