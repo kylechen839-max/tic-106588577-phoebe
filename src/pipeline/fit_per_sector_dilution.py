@@ -177,6 +177,9 @@ def main():
                          "(positive = that sector's eclipses later); repeatable")
     ap.add_argument("--walkers", type=int, default=0, help="emcee walkers after the optimisation (0 = no emcee)")
     ap.add_argument("--steps", type=int, default=0, help="emcee steps per walker")
+    ap.add_argument("--procs", type=int, default=1, help="processes for emcee (forked, one model per process)")
+    ap.add_argument("--init-chain", default=None,
+                    help="a _persector_chain*.npy whose last walker positions start emcee (same free parameters and walkers)")
     args = ap.parse_args()
 
     name = args.designation
@@ -314,6 +317,14 @@ def main():
         run_mcmc(args, name, cdir, free, v, c_ps, res, bins, model_pred, log)
 
 
+_LNP = None
+
+
+def _call_lnp(v):
+    """Picklable wrapper: forked emcee workers inherit _LNP (a closure over the PHOEBE bundle)."""
+    return _LNP(v)
+
+
 def run_mcmc(args, name, cdir, free, v_best, chi2_best, res, bins, model_pred, log):
     """emcee around the optimum. The chi2 is divided by max(1, chi2_red) so the posterior width
     reflects the actual misfit, as in run_phoebe_candidate.py. Depth scales are stored as blobs."""
@@ -339,6 +350,11 @@ def run_mcmc(args, name, cdir, free, v_best, chi2_best, res, bins, model_pred, l
     rng = np.random.default_rng(3)
     step = np.array([0.2 * STEP[p] for p in free])
     p0 = v_best + step * rng.normal(size=(args.walkers, len(free)))
+    if args.init_chain:
+        p0 = np.load(args.init_chain)[-1]
+        if p0.shape != (args.walkers, len(free)):
+            raise SystemExit(f"--init-chain has shape {p0.shape}, need {(args.walkers, len(free))}")
+        log(f"  emcee: starting from the last positions of {args.init_chain}")
     # checkpoint the chain every 5 steps; a container restart (10-23) lost three chains at step 20/60.
     # On a rerun with the same tag, the walkers restart from the last saved positions and the
     # saved steps are kept (prepended) in the final chain.
@@ -351,7 +367,13 @@ def run_mcmc(args, name, cdir, free, v_best, chi2_best, res, bins, model_pred, l
         log(f"  emcee: resuming from {ck.name} ({len(prev_chain)} saved steps)")
     nsteps = args.steps - (0 if prev_chain is None else len(prev_chain))
     t = time.time()
-    sampler = emcee.EnsembleSampler(args.walkers, len(free), lnp)
+    pool = None
+    if args.procs > 1:
+        global _LNP
+        _LNP = lnp
+        import multiprocessing as mp
+        pool = mp.get_context("fork").Pool(args.procs)
+    sampler = emcee.EnsembleSampler(args.walkers, len(free), _call_lnp if pool else lnp, pool=pool)
     for i, _ in enumerate(sampler.sample(p0, iterations=max(nsteps, 0))):
         if (i + 1) % 5 == 0:
             log(f"  emcee step {i + 1}/{nsteps}, acc {np.mean(sampler.acceptance_fraction):.2f}")
@@ -359,6 +381,9 @@ def run_mcmc(args, name, cdir, free, v_best, chi2_best, res, bins, model_pred, l
             if prev_chain is not None:
                 ch, bl = np.concatenate([prev_chain, ch]), np.concatenate([prev_blobs, bl])
             np.savez(ck, chain=ch, blobs=bl)
+    if pool:
+        pool.close()
+        pool.join()
     if nsteps > 0:
         full_chain, full_blobs = sampler.get_chain(), sampler.get_blobs()
         if prev_chain is not None:
