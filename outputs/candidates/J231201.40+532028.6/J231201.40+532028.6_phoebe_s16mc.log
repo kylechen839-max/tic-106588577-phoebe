@@ -11,3 +11,10 @@
   emcee step 30/70, acc 0.12
   emcee step 35/70, acc 0.12
   emcee step 40/70, acc 0.12
+  emcee step 45/70, acc 0.11
+  emcee step 50/70, acc 0.11
+  emcee step 55/70, acc 0.10
+  emcee step 60/70, acc 0.11
+  emcee step 65/70, acc 0.10
+  emcee step 70/70, acc 0.10
+  emcee 16x70 (chi2 scale 7.15, acc 0.10): incl 82.9 +0.059 -0.044; dt0 -0.006222 +0.00017 -0.00013; rsum 0.2867 +0.00044 -0.00049; k 0.5602 +0.0028 -0.0021; teffratio 0.9364 +0.00095 -0.0015; ecosw -0.002609 +0.00017 -6.6e-05; esinw 0.0007686 +0.0015 -0.001; q 0.5995 +0.0038 -0.0042; depth_scale_S16 0.9963 +0.00038 -0.00058; depth_scale_S17 1.006 +0.00015 -0.00012; depth_scale_S57 0.9981 +0.00043 -0.00027

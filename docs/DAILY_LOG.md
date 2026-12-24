@@ -1430,3 +1430,26 @@ Archive hosts still blocked (proxy 403); no new J2312 PC results; no reply from 
 ## 2026-12-23 (daily cloud run, 08:51 UTC) — host check only
 
 - Archive hosts still blocked (proxy 403); no new J2312 PC results; no new commits on other branches; no reply from Kyle. No fits launched.
+
+## 2026-12-24 (daily cloud run, 08:51–13:10 UTC)
+
+**Environment.** MAST, IRSA, Gaia, DASCH, VizieR, CDS XMatch, SkyView and NSVS (skydot) are still blocked (proxy 403). No new J2312 results from Kyle's PC. `/mnt/project-files/paper/` is new (12-24): the material from Michi's Paper3 draft, which uses J2312 and notes that its error ranges come from a 16×10 chain and need a longer one.
+
+**J2312: longer emcee on the adopted fit** (`_s16mc`, 16 × 70, 35 burn-in, χ² scale 7.15). The fitter gained `--procs` (parallel emcee) and `--init-chain`. The start reproduces `_s16fit` exactly (χ² 4538.9). Command, with D = `outputs/candidates/J231201.40+532028.6` and N the designation:
+
+`fit_per_sector_dilution.py --designation $N --raw $D/ffi/${N}_raw.txt --start-from $D/${N}_persector_s16fit.json --teff 9932 --q 0.6 --ntri 1500 --distortion roche --eccentric --fit-q --no-smear --period 6.8494934 --ld-func quadratic --ld 0.10,0.30 --sector-dt 16=-4.0 --maxfev 1 --walkers 16 --steps 70 --procs 4 --init-chain $D/${N}_persector_chain_mcldq.npy --tag _s16mc`
+
+| Parameter | 16×70 (`_s16mc`) | 16×10 (`_mcldq`) |
+|---|---|---|
+| q | 0.600 ± 0.004 | 0.598 ± 0.007 |
+| incl (deg) | 82.90 +0.06/−0.04 | 82.91 +0.03/−0.06 |
+| k = R₂/R₁ | 0.560 +0.003/−0.002 | 0.561 +0.004/−0.003 |
+| T₂/T₁ | 0.936 +0.001/−0.002 | 0.936 +0.002/−0.004 |
+| r_sum | 0.2867 +0.0004/−0.0005 | 0.2867 ± 0.0003 |
+| e cos ω | −0.0026 +0.0002/−0.0001 | −0.0026 ± 0.0001 |
+| e sin ω | 0.0008 +0.0015/−0.0010 | 0.0012 +0.0010/−0.0017 |
+
+- **Verified:** the medians did not move; all agree within 1σ, and the two halves of the chain agree.
+- **Not converged:** acceptance fell from 0.20 to 0.10, τ is about 6–8 steps (so 70 steps is ~9 τ, against the usual 50), and two of 16 walkers moved only once or twice. The error bars are not publication-grade.
+- Inferred, untested: mesh noise in the PHOEBE χ² may be trapping walkers. That is the next check.
+- Assumed, not fitted: T₁ 9932 K, l3 = 0, quadratic LD (0.10, 0.30), S16 offset −4 min. The errors exclude these.

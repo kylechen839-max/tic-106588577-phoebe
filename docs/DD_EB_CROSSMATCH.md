@@ -1418,3 +1418,9 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 | q | 0.9465 (fixed) | 0.895 +0.004 / −0.008 |
 
 - **Verified:** both posteriors sit on the adopted optima, so the SED inputs (radii) used for the W4 checks are stable at the < 1% level.
+
+### J2312 longer emcee (12-24)
+
+| Star | Run | χ² (χ²_red) | Result | Status |
+|---|---|---|---|---|
+| J2312 | emcee 16×70 on `_s16fit` (`_s16mc`) | 4538.9 (7.15) | q 0.600 ± 0.004, incl 82.90 +0.06/−0.04, k 0.560 +0.003/−0.002, T₂/T₁ 0.936 | medians match 16×10; not converged (acceptance 0.10) |

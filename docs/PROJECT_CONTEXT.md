@@ -97,7 +97,7 @@ Everything under `outputs/` is gitignored. Selected results are force-added (`gi
   - zsh errors on unmatched globs; use `find`.
   - PHOEBE rejects short model labels such as "m" and "x".
 
-## Daily next steps (rewritten by each daily cloud run; last: 2026-12-15; unchanged 2026-12-16 to 12-23, nothing offline left)
+## Daily next steps (rewritten by each daily cloud run; last: 2026-12-24)
 
 Cloud runs: if `.venv-phoebe` is missing, run `python3.11 -m venv .venv-phoebe && .venv-phoebe/bin/pip install phoebe==2.4.22 emcee corner scipy matplotlib numpy pandas tabulate`, then `.venv-phoebe/bin/python src/pipeline/build_tess_passband.py`. `.venv-tess` needs `astrocut s3fs tess-point` for the AWS route. **One usage window per day** (Kyle, 2026-10-05): plan fits to finish within ~4.5 h. Do not relaunch after a container restart or once the limit resets; checkpoint and stop. Poll fits by PID (`kill -0`), never with `pgrep -f` on a pattern your own wait loop contains. **Never `git add` `ffi_cutouts/` or `lk_pipeline/cutouts/`** (50 MB FITS each), nor `outputs/j2312_contamination/native/` (67 MB tiles). **χ² is only comparable at the same `--ntri` and `--q`**: J2312 per-sector fits use `--q 0.6 --ntri 1500 --no-smear`; `--ntri 400` changes χ² by ~37%.
 
@@ -122,6 +122,9 @@ Cloud runs: if `.venv-phoebe` is missing, run `python3.11 -m venv .venv-phoebe &
      (b) time S122/S129 when they appear (2027);
      (c) optional: a longer emcee (16×30) if Kyle wants quotable errors.
 2. **J2312: offline light-curve work is done.** Report (11-23) covers method B (8.5σ) and the getsf-style separation (9.1–11.7σ). The best fit is `_s16fit` (χ²_red 7.15, q 0.598). W4 after nebula modeling is 11.6–12.5 mJy (2.7–2.9×, 8.3–9.3σ), but the source is slightly extended and sits on a N–S nebular ridge (`j2312_ridge_figure.png`). WISE cannot go further; this needs JWST/MIRI or a WISE HiRes coadd, which only the PC can make (IRSA ICORE).
+   Done 12-24: emcee 16×70 on the adopted fit (`_s16mc`, 4 processes, 3.7 min/step) for the Paper3 draft: q 0.600 ±0.004, incl 82.90 +0.06/−0.04, k 0.560 +0.003/−0.002, T₂/T₁ 0.936 ±0.001. Medians match the 16×10 chain, but it is **not converged** (acceptance 0.10, τ ≥ 7 steps, two walkers moved ≤ 2 times). Next:
+   (a) measure the χ² jitter from the mesh (`--ntri 1500`): evaluate the fit at ~10 tiny inclination offsets. If it is ≳ 7 in χ² (1 after scaling by 7.15), it explains the stuck walkers and errors need a finer mesh or a noise term;
+   (b) otherwise extend the same chain: rerun the command in the 12-24 daily-log entry with `--steps 140` (resumes from `_persector_chainpart_s16mc.npz`).
 3. **J0739:** the largest robust excess (5.2×, 17σ) at 396 pc, but extended (~13″ ≈ 5,000 AU). Check for a resolved companion or galaxy in the W4 beam (Gaia/Pan-STARRS on the PC). Done 11-22: per-sector FFI fit on 7 sectors (FFI in `outputs/candidates/J073937.23-363011.8/ffi/`; never `git add` its `ffi_cutouts/`), full reflection **χ² 3644.1 (χ²_red 3.01)**, incl 86.84, k 0.471, T₂/T₁ 0.476, q 0.282 (`_persectorffi`, 150 evals). Next:
    Done 11-23: Gaia T₁ 13,856 K fits far better (**`_persectorffi_gteff` χ² 2125.6, χ²_red 1.76**; 12,470 K: 2934.2); timing flat within ±0.5 min over 7 sectors; SED with per-sector radii (`src/checks/persector_sed.py`): W4 5.38× (17.3σ), JHKW1 χ² 1.5, d ratio 1.21. J0739 now passes every fit/SED criterion; the open issue is the extended W4 source. Next:
    Converged 11-23: `_persectorffi_gteff2` χ² 1956.9 (χ²_red 1.62), q 0.303.
