@@ -185,6 +185,8 @@ def main():
                     help="only evaluate N random models in a box around the start values and save each one's model flux "
                          "in every sector bin (<des>_persector_design<tag>.npz, rewritten after each model), for a "
                          "response-surface error estimate that averages over mesh noise (src/checks/response_surface.py)")
+    ap.add_argument("--design-points", default=None, metavar="FILE.npy:START:STRIDE",
+                    help="like --design, but evaluate the parameter rows FILE[START::STRIDE]")
     ap.add_argument("--init-chain", default=None,
                     help="a _persector_chain*.npy whose last walker positions start emcee (same free parameters and walkers)")
     args = ap.parse_args()
@@ -298,16 +300,22 @@ def main():
         log(f"  scan {par} +-{hw} ({npt} points, ntri {args.ntri}): chi2 {c.min():.1f}-{c.max():.1f}, "
             f"rms about parabola {rms:.2f}")
         return
-    if args.design:
-        nd, seed, box = args.design.split(":")
-        hw = {k: float(x) for k, x in (y.split("=") for y in box.split(","))}
-        if set(hw) != set(free):
-            raise SystemExit(f"--design needs a half-width for each of {free}")
-        h = np.array([hw[p] for p in free])
-        rng = np.random.default_rng(int(seed))
+    if args.design or args.design_points:
+        if args.design_points:
+            pf, start, stride = args.design_points.rsplit(":", 2)
+            pts = np.load(pf)
+            h = np.ptp(pts, axis=0) / 2
+            pts = pts[int(start)::int(stride)]
+            nd = len(pts)
+        else:
+            nd, seed, box = args.design.split(":")
+            hw = {k: float(x) for k, x in (y.split("=") for y in box.split(","))}
+            if set(hw) != set(free):
+                raise SystemExit(f"--design needs a half-width for each of {free}")
+            h = np.array([hw[p] for p in free])
+            pts = v0 + h * np.random.default_rng(int(seed)).uniform(-1, 1, (int(nd), len(h)))
         V, F, C = [], [], []
-        for i in range(int(nd)):
-            v = v0 + h * rng.uniform(-1, 1, len(h))
+        for i, v in enumerate(pts):
             pred = model_pred(v)
             V.append(v); F.append(np.concatenate([pred(s) for s in bins])); C.append(affine_chi2(pred, bins)[0])
             np.savez(cdir / f"{name}_persector_design{args.tag}.npz", free=free, v0=v0, halfwidth=h, v=V, model=F, chi2=C,

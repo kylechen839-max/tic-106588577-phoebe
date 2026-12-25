@@ -44,8 +44,9 @@ def main():
     out, files = sys.argv[1], sys.argv[2:]
     zs = [dict(np.load(f)) for f in files]
     z = zs[0]
-    v0, h, free = z["v0"], z["halfwidth"], [str(p) for p in z["free"]]
+    free = [str(p) for p in z["free"]]
     V, F, C = (np.concatenate([q[k] for q in zs]) for k in ("v", "model", "chi2"))
+    v0, h = 0.5 * (V.max(0) + V.min(0)), 0.5 * np.ptp(V, axis=0)   # centre and half-range of all models
     u = (V - v0) / h
     n, p, nb = len(u), len(h), F.shape[1]
     dof = nb - p - 2 * len(np.unique(z["sector"]))
@@ -68,7 +69,7 @@ def main():
         print(f"{lab}: {n} models, surrogate chi2 min {c:.1f} (red {c / dof:.2f}); per-bin model noise / data error "
               f"median {np.median(noise):.2f}; actual - surrogate chi2 mean {np.mean(C - cs):.1f}, rms {np.std(C - cs):.1f}")
         for i, q in enumerate(free):
-            print(f"  {q:9s} {val[i]:.5f} +- {err[i]:.5f} (jackknife {ejk[i]:.5f}), {x[i]:+.2f} half-widths from start"
+            print(f"  {q:9s} {val[i]:.5f} +- {err[i]:.5f} (jackknife {ejk[i]:.5f}), {x[i]:+.2f} half-ranges from center"
                   + ("  OUTSIDE BOX" if abs(x[i]) > 1 else ""))
         result[lab] = {"v": val.tolist(), "err": err.tolist(), "err_jackknife": ejk.tolist(), "u": x.tolist(),
                        "chi2": c, "chi2_red": c / dof, "corr": (cov / np.outer(d, d)).tolist(),
