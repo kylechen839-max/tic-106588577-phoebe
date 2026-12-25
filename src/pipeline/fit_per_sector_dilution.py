@@ -178,6 +178,13 @@ def main():
     ap.add_argument("--walkers", type=int, default=0, help="emcee walkers after the optimisation (0 = no emcee)")
     ap.add_argument("--steps", type=int, default=0, help="emcee steps per walker")
     ap.add_argument("--procs", type=int, default=1, help="processes for emcee (forked, one model per process)")
+    ap.add_argument("--scan", default=None, metavar="PARAM:HALFWIDTH:N",
+                    help="only scan chi2 along one parameter around the start values, and report the rms about a "
+                         "parabola (mesh noise); no fit, writes <des>_persector_scan<tag>.json")
+    ap.add_argument("--design", default=None, metavar="N:SEED:PAR=HALFWIDTH,...",
+                    help="only evaluate N random models in a box around the start values and save each one's model flux "
+                         "in every sector bin (<des>_persector_design<tag>.npz, rewritten after each model), for a "
+                         "response-surface error estimate that averages over mesh noise (src/checks/response_surface.py)")
     ap.add_argument("--init-chain", default=None,
                     help="a _persector_chain*.npy whose last walker positions start emcee (same free parameters and walkers)")
     args = ap.parse_args()
@@ -280,6 +287,35 @@ def main():
                  "params": dict(zip(free, map(float, best["v"])))}, indent=1))
         return c
 
+    if args.scan:
+        par, hw, npt = args.scan.split(":")
+        x = np.linspace(-float(hw), float(hw), int(npt))
+        c = np.array([affine_chi2(model_pred(v0 + dx * np.eye(len(v0))[free.index(par)]), bins,
+                                  scale_prior=args.scale_prior)[0] for dx in x])
+        rms = float(np.sqrt(np.sum((c - np.polyval(np.polyfit(x, c, 2), x)) ** 2) / (len(x) - 3)))
+        out = {"param": par, "ntri": args.ntri, "dx": x.tolist(), "chi2": c.tolist(), "rms_about_parabola": rms}
+        (cdir / f"{name}_persector_scan{args.tag}.json").write_text(json.dumps(out, indent=1))
+        log(f"  scan {par} +-{hw} ({npt} points, ntri {args.ntri}): chi2 {c.min():.1f}-{c.max():.1f}, "
+            f"rms about parabola {rms:.2f}")
+        return
+    if args.design:
+        nd, seed, box = args.design.split(":")
+        hw = {k: float(x) for k, x in (y.split("=") for y in box.split(","))}
+        if set(hw) != set(free):
+            raise SystemExit(f"--design needs a half-width for each of {free}")
+        h = np.array([hw[p] for p in free])
+        rng = np.random.default_rng(int(seed))
+        V, F, C = [], [], []
+        for i in range(int(nd)):
+            v = v0 + h * rng.uniform(-1, 1, len(h))
+            pred = model_pred(v)
+            V.append(v); F.append(np.concatenate([pred(s) for s in bins])); C.append(affine_chi2(pred, bins)[0])
+            np.savez(cdir / f"{name}_persector_design{args.tag}.npz", free=free, v0=v0, halfwidth=h, v=V, model=F, chi2=C,
+                     sector=np.concatenate([np.full(len(bins[s][0]), s) for s in bins]),
+                     flux=np.concatenate([bins[s][1] for s in bins]), err=np.concatenate([bins[s][2] for s in bins]),
+                     phase=np.concatenate([bins[s][0] for s in bins]), ntri=args.ntri)
+            log(f"  design {i + 1}/{nd}: chi2 {C[-1]:.1f}")
+        return
     t_start = time.time()
     c0 = objective(v0)
     pred0 = best["pred"]
