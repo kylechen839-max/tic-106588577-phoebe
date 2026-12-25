@@ -1424,3 +1424,11 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 | Star | Run | χ² (χ²_red) | Result | Status |
 |---|---|---|---|---|
 | J2312 | emcee 16×70 on `_s16fit` (`_s16mc`) | 4538.9 (7.15) | q 0.600 ± 0.004, incl 82.90 +0.06/−0.04, k 0.560 +0.003/−0.002, T₂/T₁ 0.936 | medians match 16×10; not converged (acceptance 0.10) |
+
+### J2312 response surface at a fine mesh (12-25; replaces the 12-24 row)
+
+| Star | Run | χ² at ntri 5000 | Result | Status |
+|---|---|---|---|---|
+| J2312 | 156 models + 4 checks, ntri 5000 (`_response_surface_n5000`) | 4582.6–4609.4 along the new valley; `_s16fit` 4736.4 | incl 82.05 +0.41/−0.30, k 0.525 +0.016/−0.012, q 0.459 +0.037/−0.034, r_sum 0.2914 +0.0024/−0.0032, T₂/T₁ 0.936 ± 0.001 | interim: low-inclination side not bounded; SED not redone |
+
+The 12-24 and earlier J2312 emcee errors (ntri 1500) are invalid: mesh noise of 40–61 in χ² trapped the walkers.

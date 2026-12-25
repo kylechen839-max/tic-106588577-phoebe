@@ -1453,3 +1453,43 @@ Archive hosts still blocked (proxy 403); no new J2312 PC results; no reply from 
 - **Not converged:** acceptance fell from 0.20 to 0.10, τ is about 6–8 steps (so 70 steps is ~9 τ, against the usual 50), and two of 16 walkers moved only once or twice. The error bars are not publication-grade.
 - Inferred, untested: mesh noise in the PHOEBE χ² may be trapping walkers. That is the next check.
 - Assumed, not fitted: T₁ 9932 K, l3 = 0, quadratic LD (0.10, 0.30), S16 offset −4 min. The errors exclude these.
+
+## 2026-12-25 (daily cloud run, 08:51–13:20 UTC)
+
+**Environment.** Archive hosts still blocked (proxy 403); no new J2312 PC results; no new commits on other branches; no reply from Kyle.
+
+**J2312: mesh noise trapped the emcee walkers, and the error bars were far too small.** χ² along one parameter (21 points, rms about a parabola; `src/checks/j2312_mesh_noise.sh`):
+
+| Scan | ntri 1500 | ntri 5000 |
+|---|---|---|
+| incl ± 0.05° | 40.2 | 2.7 |
+| r_sum ± 0.0005 | 61.4 | 7.6 |
+
+One posterior σ is 7.15 in these units, so at ntri 1500 the noise dominates. `_s16fit` was itself a lucky low point (χ² 4538.9, with neighbors 5e-3° away up to 63 higher).
+
+**Method.** 156 random models at ntri 5000 (60 in a box around `_s16fit`, 96 along the valley the first 60 pointed to). The flux in each of the 649 sector bins is regressed on the 8 parameters, which averages out the noise, and the surface is then sampled within the range where models exist.
+
+| Parameter | 12-24 emcee, ntri 1500 | 12-25 surface, quadratic | 12-25 surface, linear |
+|---|---|---|---|
+| incl (deg) | 82.90 +0.06/−0.04 | 82.05 +0.41/−0.30 | 82.07 +0.37/−0.29 |
+| k = R₂/R₁ | 0.560 +0.003/−0.002 | 0.525 +0.016/−0.012 | 0.525 +0.014/−0.011 |
+| q | 0.600 ± 0.004 | 0.459 +0.037/−0.034 | 0.455 +0.043/−0.035 |
+| r_sum | 0.2867 +0.0004/−0.0005 | 0.2914 +0.0024/−0.0032 | 0.2912 +0.0021/−0.0027 |
+| T₂/T₁ | 0.936 +0.001/−0.002 | 0.936 ± 0.001 | 0.936 ± 0.001 |
+| e cos ω | −0.0026 +0.0002/−0.0001 | −0.0025 +0.0001/−0.0002 | −0.0024 ± 0.0001 |
+| e sin ω | 0.0008 +0.0015/−0.0010 | 0.0024 +0.0018/−0.0020 | 0.0023 +0.0017/−0.0020 |
+
+**Check with real PHOEBE models (ntri 5000):**
+
+| Model | incl | q | χ² |
+|---|---|---|---|
+| `_s16fit` | 82.90 | 0.603 | 4736.4 |
+| Linear optimum | 81.90 | 0.425 | 4601.5 |
+| Halfway to `_s16fit` | 82.40 | 0.514 | 4609.4 |
+| Quarter of the way | 82.15 | 0.470 | 4593.5 |
+| Quadratic optimum (outside the sampled range) | 81.18 | 0.404 | 4582.6 |
+
+- **Verified:** all four predicted models beat `_s16fit` by 127–154 in χ² at the same mesh. incl and r_sum are strongly degenerate (correlation −0.98).
+- **Not settled:** the best real model lies outside the sampled range, so the low-inclination side is not bounded and the final errors could be larger. The surface chains are ~30 τ long (usual target 50).
+- χ²_red stays ~7.2, so systematics still dominate; T₁ 9932 K, l3 = 0, LD (0.10, 0.30) and the S16 offset −4 min remain fixed assumptions.
+- The J2312 SED was not redone with the new radii. Other stars' emcee errors may have the same problem (untested).
