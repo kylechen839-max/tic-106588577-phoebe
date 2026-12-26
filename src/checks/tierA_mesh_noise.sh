@@ -1,10 +1,11 @@
 #!/bin/bash
 # chi2 jitter from the PHOEBE mesh for the five passing tier-A stars: scan inclination +-0.1 deg (21 points) around
-# each adopted fit, with that fit's own settings. usage: tierA_mesh_noise.sh [NTRI for all; default: each fit's own]
+# each adopted fit, with that fit's own settings. usage: [ONLY=regex of designations] tierA_mesh_noise.sh [NTRI for all; default: each fit's own]
 cd "$(dirname "$0")/../.." || exit 1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 run() { # designation native_ntri raw start options...
   local N=$1 n=${NT:-$2} D=outputs/candidates/$1 raw=$3 st=$4; shift 4
+  [[ $N =~ ${ONLY:-.} ]] || return 0
   .venv-phoebe/bin/python src/pipeline/fit_per_sector_dilution.py --designation $N --raw $D/ffi/${N}_$raw.txt \
     --start-from $D/${N}_persector_$st.json --ntri $n --scan incl:0.1:21 --tag _meshscan_n$n "$@" 2>&1 \
     | grep -E "^  scan|Traceback|Error:" | sed "s/^/$N /"
