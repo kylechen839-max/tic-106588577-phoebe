@@ -1432,3 +1432,13 @@ J2209 = J220912.52+582025.0 (point-like robust W4, 2.5×). FFI light curve from 
 | J2312 | 156 models + 4 checks, ntri 5000 (`_response_surface_n5000`) | 4582.6–4609.4 along the new valley; `_s16fit` 4736.4 | incl 82.05 +0.41/−0.30, k 0.525 +0.016/−0.012, q 0.459 +0.037/−0.034, r_sum 0.2914 +0.0024/−0.0032, T₂/T₁ 0.936 ± 0.001 | interim: low-inclination side not bounded; SED not redone |
 
 The 12-24 and earlier J2312 emcee errors (ntri 1500) are invalid: mesh noise of 40–61 in χ² trapped the walkers.
+
+### Fine-mesh refits (12-26; replace the 12-25 row and the 16×10 emcee errors)
+
+| Star | Run | χ² (same mesh: old → new) | Result | W4 excess | Status |
+|---|---|---|---|---|---|
+| J2312 | 323 models, ntri 5000 (`_response_surface_n5000_mc`) | 4736.4 → 4572.0 | incl 81.66 +0.58/−0.64, k 0.524 +0.020/−0.019, q 0.413 +0.052/−0.053, r_sum 0.2944 +0.0052/−0.0045, T₂/T₁ 0.937 ± 0.002 | unchanged | **final** (T₁, l3, LD fixed) |
+| J0739 | 88 models, ntri 1500 (`_response_surface_n1500`) | 1834.6 → 1523.4 (best sampled point) | incl 84.32 ± 0.30, k 0.463 ± 0.007, q 0.260 ± 0.008 | 5.39× (17.3σ) | interim |
+| J2218 | 99 models, ntri 1500 (`_response_surface_n1500`) | 4055.5 → 3947.5 (ntri 5000) | incl 77.96 ± 0.51, k 0.377 ± 0.009, q 0.406 ± 0.038, albedo 0.402 ± 0.009 | 30.9× (13.8σ) | interim |
+| J0459, J2209 | scans only | – | χ² jitter 45 and 12 (χ²_red 4.5, 4.4) | – | emcee errors invalid; refit pending |
+| J1419 | scans only | – | χ² varies 1413–1519 over ntri 1500–5000 | – | refit at ntri 5000 pending |

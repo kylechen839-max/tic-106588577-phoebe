@@ -1493,3 +1493,56 @@ One posterior σ is 7.15 in these units, so at ntri 1500 the noise dominates. `_
 - **Not settled:** the best real model lies outside the sampled range, so the low-inclination side is not bounded and the final errors could be larger. The surface chains are ~30 τ long (usual target 50).
 - χ²_red stays ~7.2, so systematics still dominate; T₁ 9932 K, l3 = 0, LD (0.10, 0.30) and the S16 offset −4 min remain fixed assumptions.
 - The J2312 SED was not redone with the new radii. Other stars' emcee errors may have the same problem (untested).
+
+## 2026-12-26 (daily cloud run, 08:51–13:22 UTC)
+
+**Environment.** Archive hosts still blocked (proxy 403; CDS XMatch no response); no new J2312 PC results; no new commits on other branches; no reply from Kyle.
+
+**J2312: the light-curve fit is now converged.** 167 more models at ntri 5000 with incl 80.2–82.3 along the valley, 323 in all. The posterior on the quadratic surface (32 walkers × 16,000 steps, ~75 τ after burn-in) no longer touches the edge of the sampled range (≤ 4% of samples within 10% of any edge).
+
+| Parameter | 12-25 interim | **12-26 final (quadratic)** | 12-26 linear |
+|---|---|---|---|
+| incl (deg) | 82.05 +0.41/−0.30 | **81.66 +0.58/−0.64** | 81.70 +0.57/−0.55 |
+| k = R₂/R₁ | 0.525 +0.016/−0.012 | **0.524 +0.020/−0.019** | 0.522 +0.020/−0.019 |
+| q | 0.459 +0.037/−0.034 | **0.413 +0.052/−0.053** | 0.417 +0.055/−0.052 |
+| r_sum | 0.2914 +0.0024/−0.0032 | **0.2944 +0.0052/−0.0045** | 0.2942 +0.0044/−0.0045 |
+| T₂/T₁ | 0.936 ± 0.001 | **0.937 ± 0.002** | 0.937 ± 0.002 |
+| e cos ω | −0.0025 +0.0001/−0.0002 | **−0.0023 ± 0.0002** | −0.0024 ± 0.0002 |
+| e sin ω | 0.0024 +0.0018/−0.0020 | **0.0038 +0.0025/−0.0027** | 0.0035 ± 0.0024 |
+
+- **Verified with real models (ntri 5000):** posterior medians χ² 4572.0 (the lowest of any real model so far), surface optimum 4582.2, `_s16fit` 4736.4.
+- **SED with the new radii** (`persector_sed.py`, surface optimum: R₁ 4.47, R₂ 2.30 R☉, assumed main-sequence M₁ 2.50 M☉): JHKW1 χ² 1.7, d_phot/d_Gaia 0.95, catalog W4 3.55× (12.6σ), W3 1.23× (6.8σ). With the `_s16fit` radii the same script gives W4 3.55×, so the excess does not depend on the refit. The nebula-modeled value (2.7–2.9×) is the one to quote.
+- Still assumed: T₁ 9932 K, l3 = 0, LD (0.10, 0.30), S16 offset −4 min. χ²_red stays 7.2, so systematics dominate.
+
+**Mesh-noise scans of the five passing tier-A stars** (`src/checks/tierA_mesh_noise.sh`; incl ± 0.1°, 21 points, each fit's own settings). The jitter matters when the rms is above χ²_red.
+
+| Star | ntri | rms about a parabola | χ²_red | Verdict |
+|---|---|---|---|---|
+| J0459 | 400 | 45.2 | 4.52 | errors invalid |
+| J2218 | 400 / 1500 | 19.0 / 36.9 | 2.78 | errors invalid |
+| J2209 | 400 | 11.8 | 4.35 | errors invalid |
+| J0739 | 400 | 0.08 | 1.62 | smooth, but χ² slopes 13 per 0.1°: not at the optimum |
+| J1419 | 400 / 1500 | 0.40 / 0.05 | 2.49 | smooth, but χ² depends on ntri: 4604.8 (400), 1519.1 (1500), 1422.5 (2000), 1456.9 (2500), 1413.1 (3000), 1430.6 (5000) |
+
+- Not explained: the J1419 scan at ntri 1500 gives 1519.1 at the adopted parameters, but the 11-27 fit recorded 1483.6. The other four reproduce their recorded χ² exactly.
+
+**J0739: the adopted fit was not at the minimum (interim).** Three rounds of models (67 at ntri 400, 53 + 35 at ntri 1500).
+
+| | `_gteff2` / emcee 11-24 | 12-26 surface, ntri 1500 (88 models) |
+|---|---|---|
+| incl (deg) | 86.61 +0.06/−0.07 | 84.32 ± 0.30 |
+| k | 0.481 +0.005/−0.003 | 0.463 ± 0.007 |
+| q | 0.302 +0.009/−0.007 | 0.260 ± 0.008 |
+| r_sum | 0.4995 ± 0.0005 | 0.5037 ± 0.0011 |
+| T₂/T₁ | 0.455 ± 0.004 | 0.457 ± 0.001 |
+
+- Errors are the larger of the covariance and jackknife errors; the surface was not sampled with emcee (stopped at the window end).
+- **Verified with real models, ntri 1500:** `_gteff2` 1834.6; best sampled point 1523.4 (incl 84.54, k 0.469, q 0.267); the previous round's two predicted optima 1586.7 and 1588.4. At ntri 5000, `_gteff2` 1818.6 and an earlier point at incl 85.8 1633.7.
+- SED: W4 5.39× (17.3σ), d ratio 1.23, unchanged from 5.38× and 1.22.
+
+**J2218: the adopted fit holds, with larger errors (interim).** 99 models at ntri 1500, quadratic surface: incl 77.96 ± 0.51 (adopted 77.87), k 0.377 ± 0.009 (0.370), q 0.406 ± 0.038 (0.396), r_sum 0.4533 ± 0.0032 (0.4524), T₂/T₁ 0.711 ± 0.001 (0.710), albedo 0.402 ± 0.009 (0.410).
+
+- **Verified at ntri 5000:** surface optimum χ² 3947.5, adopted 4055.5. W4 30.9× (13.8σ), unchanged.
+- The linear surface runs far outside the box, so it is not usable; k sits at 0.92 of the box half-width, so the range needs widening. The S16/S17 timing was not redone.
+
+J0459, J2209 and J1419 were scanned only, not refit.

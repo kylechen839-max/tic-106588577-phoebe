@@ -1,9 +1,10 @@
 """Posterior on the quadratic response surface, restricted to the sampled parameter range (it is not extrapolated).
-usage: response_surface_sample.py OUT.json design1.npz ..."""
-import json, sys
+usage: [SCALE=chi2_red, default 7.2 for J2312] [STEPS=4000] response_surface_sample.py OUT.json design1.npz ..."""
+import json, os, sys
 import emcee, numpy as np
 from response_surface import features, affine_resid
 
+SCALE = float(os.environ.get("SCALE", 7.2))
 zs = [dict(np.load(f)) for f in sys.argv[2:]]
 z = zs[0]; free = [str(p) for p in z["free"]]
 V, F = (np.concatenate([q[k] for q in zs]) for k in ("v", "model"))
@@ -17,14 +18,14 @@ for lab, quad in (("linear", False), ("quadratic", True)):
     B = np.linalg.lstsq(features(u, quad), F, rcond=None)[0]
     chi2 = lambda x: float(np.sum(affine_resid((features(x[None], quad) @ B)[0], z) ** 2))
     def lnp(x):
-        return -0.5 * chi2(x) / 7.2 if np.all(abs(x) < 1) and (x - mu) @ Ci @ (x - mu) < lim else -np.inf
+        return -0.5 * chi2(x) / SCALE if np.all(abs(x) < 1) and (x - mu) @ Ci @ (x - mu) < lim else -np.inf
     best = np.argsort([chi2(x) for x in u])[:32]
-    s = emcee.EnsembleSampler(32, u.shape[1], lnp); s.run_mcmc(u[best], 4000)
+    s = emcee.EnsembleSampler(32, u.shape[1], lnp); s.run_mcmc(u[best], int(os.environ.get("STEPS", 4000)))
     ch = s.get_chain(discard=1000, flat=True)
     tau = s.get_autocorr_time(quiet=True).max()
     p = np.percentile(c + h * ch, [16, 50, 84], axis=0)
     hi = [float(np.mean(abs(ch[:, i]) > 0.9)) for i in range(len(h))]
-    print(f"{lab}: acceptance {s.acceptance_fraction.mean():.2f}, tau {tau:.0f} steps, min chi2 {-2 * 7.2 * s.get_log_prob().max():.1f}")
+    print(f"{lab}: acceptance {s.acceptance_fraction.mean():.2f}, tau {tau:.0f} steps, min chi2 {-2 * SCALE * s.get_log_prob().max():.1f}")
     for i, q in enumerate(free):
         print(f"  {q:9s} {p[1, i]:.5f} +{p[2, i] - p[1, i]:.5f} -{p[1, i] - p[0, i]:.5f}  sampled {V[:, i].min():.5f}..{V[:, i].max():.5f}, near edge {hi[i]:.2f}")
     out[lab] = {"percentiles_16_50_84": dict(zip(free, p.T.tolist())), "near_edge_fraction": dict(zip(free, hi)), "tau": float(tau),
