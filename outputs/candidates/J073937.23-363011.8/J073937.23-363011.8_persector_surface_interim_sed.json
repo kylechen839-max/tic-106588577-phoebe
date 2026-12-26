@@ -1,0 +1,31 @@
+{
+ "fit": "J073937.23-363011.8_persector_surface_interim.json",
+ "T1": 13856.0,
+ "m1": 5.293063697923568,
+ "q": 0.25989583500322094,
+ "sma_rsun": 7.675655997339299,
+ "R1": 2.6429893952011714,
+ "R2": 1.2229852310532117,
+ "T2": 6338.13300691868,
+ "binary_photosphere_chi2_JHKW1": 1.377417683993484,
+ "photometric_distance_pc": 485.1594569385456,
+ "gaia_distance_pc": 395.5941,
+ "distance_ratio_phot_over_gaia": 1.226407211175661,
+ "excess_vs_binary_photosphere": {
+  "W2": {
+   "ratio": 0.9448456187147909,
+   "sigma": -2.112624095276034
+  },
+  "W3": {
+   "ratio": 1.0406191039954582,
+   "sigma": 1.412672886854128
+  },
+  "W4": {
+   "ratio": 5.388167092430826,
+   "sigma": 17.337890068854225
+  }
+ },
+ "pass_photosphere": true,
+ "pass_distance": true,
+ "pass_excess_survives": true
+}

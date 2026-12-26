@@ -1,0 +1,11 @@
+Connection to online passbands at https://tables.phoebe-project.org could not be established.  Check your internet connection or try again later (can manually call phoebe.list_online_passbands(refresh=True) to retry).  If the problem persists and you're using a Mac, you may need to update openssl (see https://phoebe-project.org/help/faq). Original error from urlopen: URLError <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+=== J220912.52+582025.0 per-sector dilution fit: sectors [16, 24, 56, 57, 76, 77, 83, 84], 1258 sector-bins, 1878 model phases, Teff1=3350, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio'], cadence (min) {16: 30.0, 24: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16, 24], ld linear 0.85 (primary None, secondary None), sector dt (min) [], start outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_persector_persectorffi2.json
+  start: chi2 per-sector 9487.9, common 13599.1 (1258 bins)
+  eval 25: best chi2 8831.4
+  eval 50: best chi2 8362.1
+  eval 75: best chi2 8312.1
+  eval 100: best chi2 8306.4
+  eval 125: best chi2 8306.2
+  eval 150: best chi2 8305.8
+  done: chi2 per-sector 8305.8 (red 6.71), common 12406.7 (red 9.92); depth scales S16 0.991, S24 0.938, S56 1.060, S57 1.013, S76 1.047, S77 0.970, S83 0.974, S84 1.007
+  params {'incl': np.float64(71.74864), 'dt0': np.float64(0.00039), 'rsum': np.float64(0.64515), 'k': np.float64(1.07107), 'teffratio': np.float64(0.93457)}; mean b 0.185

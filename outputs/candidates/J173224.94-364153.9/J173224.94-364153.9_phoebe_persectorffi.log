@@ -1,0 +1,5 @@
+=== J173224.94-364153.9 per-sector dilution fit: sectors [12, 39, 66, 93], 760 sector-bins, 1484 model phases, Teff1=9800, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {12: 30.0, 39: 10.0, 66: 3.3, 93: 3.3}, smeared [12, 39], ld linear None (primary None, secondary None), sector dt (min) [], start outputs/candidates/J173224.94-364153.9/J173224.94-364153.9_phoebe_result.json
+  start: chi2 per-sector 27069.5, common 32002.3 (760 bins)
+  eval 25: best chi2 22593.2
+  eval 50: best chi2 20033.1
+  eval 75: best chi2 19019.5

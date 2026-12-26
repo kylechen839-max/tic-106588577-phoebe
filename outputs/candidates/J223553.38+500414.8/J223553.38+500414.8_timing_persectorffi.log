@@ -1,0 +1,11 @@
+Connection to online passbands at https://tables.phoebe-project.org could not be established.  Check your internet connection or try again later (can manually call phoebe.list_online_passbands(refresh=True) to retry).  If the problem persists and you're using a Mac, you may need to update openssl (see https://phoebe-project.org/help/faq). Original error from urlopen: URLError <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+J223553.38+500414.8: per-sector timing scan, model from outputs/candidates/J223553.38+500414.8/J223553.38+500414.8_persector_persectorffi.json
+  S16: chi2 1813.7 -> 1807.5 at dt +8.70 min (1sig -4.3..+21.1); primary 161.9 -> 147.3; secondary 59.2 -> 58.7; ingress/egress mean resid -1.60/-1.09 -> -1.98/-0.78
+  S56: chi2 12538.4 -> 12537.0 at dt +1.40 min (1sig -9.6..+12.9); primary 1860.5 -> 1849.0; secondary 396.8 -> 396.1; ingress/egress mean resid -8.42/-1.85 -> -8.60/-1.70
+  S57: chi2 10973.3 -> 10956.1 at dt +3.20 min (1sig -3.6..+10.0); primary 1684.3 -> 1638.3; secondary 287.2 -> 285.8; ingress/egress mean resid -4.53/+0.20 -> -5.15/+0.76
+  S76: chi2 7897.5 -> 7746.3 at dt +13.40 min (1sig +5.3..+21.1); primary 2473.0 -> 2334.7; secondary 41.2 -> 41.3; ingress/egress mean resid -4.05/-11.30 -> -5.93/-9.34
+  S77: chi2 48500.3 -> 48478.7 at dt +2.60 min (1sig -8.3..+13.5); primary 3375.4 -> 3289.5; secondary 811.8 -> 809.5; ingress/egress mean resid -5.08/-9.81 -> -5.60/-9.30
+  S83: chi2 13464.1 -> 13312.6 at dt -16.10 min (1sig -29.0..-2.9); primary 2436.8 -> 2459.1; secondary 304.0 -> 304.0; ingress/egress mean resid -9.65/+4.41 -> -7.46/+2.39
+  S84: chi2 10262.6 -> 10247.0 at dt -6.50 min (1sig -21.3..+7.5); primary 1049.8 -> 1090.9; secondary 478.9 -> 481.1; ingress/egress mean resid -5.65/-0.21 -> -5.04/-0.70
+  linear fit to shifts: dT0 +2.08 min, dP -3.185e-05 +/- 5.7e-05 d (chi2 4.2 for 7 sectors)
+  wrote /home/claude/tic-106588577-phoebe/outputs/candidates/J223553.38+500414.8/J223553.38+500414.8_timing_persectorffi.json

@@ -1,0 +1,63 @@
+{
+ "designation": "J024542.12+480837.8",
+ "teff1": 8664.0,
+ "params": [
+  "incl",
+  "dt0",
+  "rsum",
+  "k",
+  "teffratio",
+  "q"
+ ],
+ "v": [
+  87.74229417150845,
+  0.012985554797597686,
+  0.4581271451858845,
+  0.8760943208475346,
+  0.528295337659342,
+  2.758222613584318
+ ],
+ "l3": 0.0,
+ "ld_func": "linear",
+ "ld": null,
+ "ld1": null,
+ "ld2": null,
+ "scale_prior": null,
+ "smeared_sectors": [
+  18
+ ],
+ "mean_depth_scale_b": 0.9350167228406349,
+ "start_from": "outputs/candidates/J024542.12+480837.8/J024542.12+480837.8_persector_persectorffi_p2.json",
+ "n_sector_bins": 501,
+ "sectors": [
+  18,
+  58,
+  85
+ ],
+ "chi2_start_per_sector": 415716.0674641463,
+ "chi2_start_common": 437517.31233986863,
+ "chi2_per_sector": 104042.44959374254,
+ "dof_per_sector": 489,
+ "chi2_red_per_sector": 212.76574559047555,
+ "chi2_common_same_model": 126385.47583678621,
+ "chi2_red_common_same_model": 256.3599915553473,
+ "sector_affine": {
+  "18": {
+   "a": 0.10129992264351086,
+   "b": 0.9310439049344472,
+   "depth_scale": 0.9957510728855009
+  },
+  "58": {
+   "a": 0.08938085675303688,
+   "b": 0.9402188743032579,
+   "depth_scale": 1.005563698846817
+  },
+  "85": {
+   "a": 0.08506764684215821,
+   "b": 0.933787389284199,
+   "depth_scale": 0.9986852282676816
+  }
+ },
+ "evals": 151,
+ "runtime_s": 2279.6615331172943
+}

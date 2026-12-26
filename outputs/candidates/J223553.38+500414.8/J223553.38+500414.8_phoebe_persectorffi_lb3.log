@@ -1,0 +1,8 @@
+=== J223553.38+500414.8 per-sector dilution fit: sectors [16, 56, 57, 76, 77, 83, 84], 353 sector-bins, 449 model phases, Teff1=12746, l3=0.0, scale prior None, sphere, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw'], cadence (min) {16: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16], ld linear None (primary None, secondary None), sector dt (min) [], start outputs/candidates/J223553.38+500414.8/J223553.38+500414.8_persector_persectorffi.json
+  start: chi2 per-sector 46722.2, common 47738.4 (353 bins)
+  eval 25: best chi2 44551.4
+  eval 50: best chi2 33838.8
+  eval 75: best chi2 19386.2
+  eval 100: best chi2 17780.1
+  done: chi2 per-sector 14430.1 (red 43.46), common 14900.9 (red 43.32); depth scales S16 0.974, S56 1.015, S57 1.013, S76 0.997, S77 1.003, S83 0.987, S84 1.011
+  params {'incl': np.float64(70.77122), 'dt0': np.float64(-0.00574), 'rsum': np.float64(0.20786), 'k': np.float64(1.88807), 'teffratio': np.float64(0.47016), 'ecosw': np.float64(0.1322), 'esinw': np.float64(0.62724)}; mean b 0.083
