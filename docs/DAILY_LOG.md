@@ -1546,3 +1546,35 @@ One posterior σ is 7.15 in these units, so at ntri 1500 the noise dominates. `_
 - The linear surface runs far outside the box, so it is not usable; k sits at 0.92 of the box half-width, so the range needs widening. The S16/S17 timing was not redone.
 
 J0459, J2209 and J1419 were scanned only, not refit.
+
+## 2026-12-27 (daily cloud run, 08:51–13:21 UTC)
+
+**Environment.** Archive hosts still blocked (proxy 403; CDS XMatch no response); no new J2312 PC results; no new commits on other branches; no reply from Kyle.
+
+**Method.** New `src/checks/adaptive_surface.py` runs rounds of real PHOEBE models, each round drawn around the optimum predicted from the earlier ones. The first version overshot for J0459, J2209 and J2218 (rounds at χ² ~5,600–12,400); a trust radius added at 10:19 UTC fixed that.
+
+**J0739: converged.** 200 models at ntri 1500; the predicted optimum moved by < 0.17° in incl over the last 8 rounds. Posterior on the quadratic surface (scale 1.25, 32 × 8,000 steps, ~92 τ after burn-in, ≤ 4% of samples near an edge):
+
+| Parameter | 11-24 emcee (superseded) | **12-27 final** |
+|---|---|---|
+| incl (deg) | 86.61 +0.06/−0.07 | **84.29 +0.16/−0.15** |
+| k | 0.481 +0.005/−0.003 | **0.463 ± 0.003** |
+| q | 0.302 +0.009/−0.007 | **0.259 ± 0.004** |
+| r_sum | 0.4995 +0.0004/−0.0006 | **0.5042 ± 0.0007** |
+| T₂/T₁ | 0.455 ± 0.004 | **0.458 ± 0.001** |
+
+- **Verified at ntri 5000:** quadratic optimum χ² 1526.7, linear optimum 1528.9, old `_gteff2` 1818.6. χ²_red 1.62 → 1.26.
+- SED: R₁ 2.64, R₂ 1.22 R☉ (assumed main-sequence M₁ 5.3 M☉), JHKW1 χ² 1.4, W4 5.39× (17.3σ), d_phot/d_Gaia 1.23. T₁ 13,856 K, l3 = 0 and LD are fixed assumptions.
+
+**Interim: the other fits also improve, but none has converged.** "Old" is the adopted fit evaluated at the same mesh; "best" is the lowest-χ² real model, which includes some mesh noise.
+
+| Star | ntri | models | χ² old → best | χ²_red (best) | Old → best parameters | W4 with the best model |
+|---|---|---|---|---|---|---|
+| J0459 | 1500 | 98 | 3892.1 → 3081.8 | 3.78 | incl 66.51 → 65.20, k 0.746 → 0.765, q 0.897 → 0.751, T₂/T₁ 0.476 → 0.528 | 3.30× (8.9σ), was 3.29× |
+| J2209 | 1500 | 87 | 5438.6 → 4295.5 | 3.47 | incl 75.6 → 80.1, k 0.837 → 0.781, T₂/T₁ 0.915 → 0.922 | 2.67× (7.3σ), was 2.65× |
+| J2218 | 3000 | 136 | 4100.9 → 3842.9 | 2.58 | incl 77.87 → 78.44, k 0.370 → 0.388, q 0.396 → 0.448 | 30.9× (13.8σ), unchanged |
+| J1419 | 5000 | 11 | 1430.6 → 1430.6 | 2.40 | no improvement; the random box was too wide (others 2498 and up) | not redone |
+
+- J0459 and J2209 were still falling at the window end; their surfaces put the optimum outside the sampled range.
+- J2218: the incl–k–q valley is not bounded on the high-q side (surface sampler q 0.483 +0.011/−0.016 with 14% of samples at the edge), so the 12-26 interim errors were too small too. The timing was not redone, and the ntri 5000 check of J2218 was stopped at the window end.
+- **Verified:** the W4 excess of every refit star changes by < 1% with the new radii.

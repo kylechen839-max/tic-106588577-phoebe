@@ -8,6 +8,8 @@ SCALE = float(os.environ.get("SCALE", 7.2))
 zs = [dict(np.load(f)) for f in sys.argv[2:]]
 z = zs[0]; free = [str(p) for p in z["free"]]
 V, F = (np.concatenate([q[k] for q in zs]) for k in ("v", "model"))
+keep = np.concatenate([q["chi2"] for q in zs]) < float(os.environ.get("MAXCHI2", "inf"))   # as in response_surface.py
+V, F = V[keep], F[keep]
 c, h = 0.5 * (V.max(0) + V.min(0)), 0.5 * np.ptp(V, axis=0)
 u = (V - c) / h
 # stay where models exist: Mahalanobis distance within the largest sampled one

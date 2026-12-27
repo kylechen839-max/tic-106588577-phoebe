@@ -9,6 +9,7 @@ the finite number of noisy models matters).
 usage: response_surface.py OUT.json design1.npz [design2.npz ...]
 """
 import json
+import os
 import sys
 
 import numpy as np
@@ -46,6 +47,8 @@ def main():
     z = zs[0]
     free = [str(p) for p in z["free"]]
     V, F, C = (np.concatenate([q[k] for q in zs]) for k in ("v", "model", "chi2"))
+    keep = C < float(os.environ.get("MAXCHI2", "inf"))   # leave out models far from the optimum
+    V, F, C = V[keep], F[keep], C[keep]
     v0, h = 0.5 * (V.max(0) + V.min(0)), 0.5 * np.ptp(V, axis=0)   # centre and half-range of all models
     u = (V - v0) / h
     n, p, nb = len(u), len(h), F.shape[1]

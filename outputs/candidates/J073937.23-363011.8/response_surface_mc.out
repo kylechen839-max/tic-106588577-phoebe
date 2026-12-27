@@ -1,0 +1,14 @@
+linear: acceptance 0.52, tau 73 steps, min chi2 1518.9
+  incl      84.36021 +0.16265 -0.16110  sampled 83.70942..86.71465, near edge 0.00
+  dt0       -0.00315 +0.00003 -0.00003  sampled -0.00335..-0.00296, near edge 0.00
+  rsum      0.50415 +0.00053 -0.00054  sampled 0.49942..0.50661, near edge 0.00
+  k         0.46414 +0.00240 -0.00233  sampled 0.45652..0.48896, near edge 0.00
+  teffratio 0.45809 +0.00059 -0.00058  sampled 0.45341..0.46137, near edge 0.00
+  q         0.25987 +0.00374 -0.00380  sampled 0.24738..0.30562, near edge 0.00
+quadratic: acceptance 0.51, tau 76 steps, min chi2 1522.3
+  incl      84.29218 +0.15535 -0.14817  sampled 83.70942..86.71465, near edge 0.00
+  dt0       -0.00316 +0.00004 -0.00004  sampled -0.00335..-0.00296, near edge 0.00
+  rsum      0.50419 +0.00069 -0.00070  sampled 0.49942..0.50661, near edge 0.00
+  k         0.46321 +0.00309 -0.00300  sampled 0.45652..0.48896, near edge 0.04
+  teffratio 0.45798 +0.00073 -0.00075  sampled 0.45341..0.46137, near edge 0.00
+  q         0.25866 +0.00411 -0.00386  sampled 0.24738..0.30562, near edge 0.01

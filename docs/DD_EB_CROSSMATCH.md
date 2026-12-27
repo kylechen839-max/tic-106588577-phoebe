@@ -1442,3 +1442,13 @@ The 12-24 and earlier J2312 emcee errors (ntri 1500) are invalid: mesh noise of 
 | J2218 | 99 models, ntri 1500 (`_response_surface_n1500`) | 4055.5 → 3947.5 (ntri 5000) | incl 77.96 ± 0.51, k 0.377 ± 0.009, q 0.406 ± 0.038, albedo 0.402 ± 0.009 | 30.9× (13.8σ) | interim |
 | J0459, J2209 | scans only | – | χ² jitter 45 and 12 (χ²_red 4.5, 4.4) | – | emcee errors invalid; refit pending |
 | J1419 | scans only | – | χ² varies 1413–1519 over ntri 1500–5000 | – | refit at ntri 5000 pending |
+
+### Adaptive refits (12-27; replace the J0739 and J2218 rows of 12-26)
+
+| Star | Models | χ² (same mesh: old → new) | Result | W4 excess | Status |
+|---|---|---|---|---|---|
+| J0739 | 200, ntri 1500 | 1818.6 → 1526.7 (ntri 5000) | incl 84.29 +0.16/−0.15, k 0.463 ± 0.003, q 0.259 ± 0.004, r_sum 0.5042 ± 0.0007, T₂/T₁ 0.458 ± 0.001 | 5.39× (17.3σ) | **final** (T₁, l3, LD fixed) |
+| J2218 | 136, ntri 3000 | 4100.9 → 3842.9 | best model incl 78.44, k 0.388, q 0.448 | 30.9× (13.8σ) | interim; high-q side not bounded |
+| J0459 | 98, ntri 1500 | 3892.1 → 3081.8 | best model incl 65.20, k 0.765, q 0.751, T₂/T₁ 0.528 | 3.30× (8.9σ) | interim; still improving |
+| J2209 | 87, ntri 1500 | 5438.6 → 4295.5 | best model incl 80.14, k 0.781 (q fixed 0.9465) | 2.67× (7.3σ) | interim; still improving |
+| J1419 | 11, ntri 5000 | 1430.6 (no gain) | – | not redone | barely started |
