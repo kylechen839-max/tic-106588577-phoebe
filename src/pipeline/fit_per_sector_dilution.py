@@ -316,7 +316,11 @@ def main():
             pts = v0 + h * np.random.default_rng(int(seed)).uniform(-1, 1, (int(nd), len(h)))
         V, F, C = [], [], []
         for i, v in enumerate(pts):
-            pred = model_pred(v)
+            try:
+                pred = model_pred(v)
+            except Exception as e:   # e.g. a star overflowing its Roche lobe
+                log(f"  design {i + 1}/{nd}: failed ({type(e).__name__}) at {np.round(v, 5).tolist()}")
+                continue
             V.append(v); F.append(np.concatenate([pred(s) for s in bins])); C.append(affine_chi2(pred, bins)[0])
             np.savez(cdir / f"{name}_persector_design{args.tag}.npz", free=free, v0=v0, halfwidth=h, v=V, model=F, chi2=C,
                      sector=np.concatenate([np.full(len(bins[s][0]), s) for s in bins]),
