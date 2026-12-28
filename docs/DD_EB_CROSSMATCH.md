@@ -1452,3 +1452,12 @@ The 12-24 and earlier J2312 emcee errors (ntri 1500) are invalid: mesh noise of 
 | J0459 | 98, ntri 1500 | 3892.1 → 3081.8 | best model incl 65.20, k 0.765, q 0.751, T₂/T₁ 0.528 | 3.30× (8.9σ) | interim; still improving |
 | J2209 | 87, ntri 1500 | 5438.6 → 4295.5 | best model incl 80.14, k 0.781 (q fixed 0.9465) | 2.67× (7.3σ) | interim; still improving |
 | J1419 | 11, ntri 5000 | 1430.6 (no gain) | – | not redone | barely started |
+
+### Adaptive refits, continued (12-28; replace the 12-27 rows of these four stars)
+
+| Star | Models | χ² (same mesh: old → best) | Interim result | W4 excess | Status |
+|---|---|---|---|---|---|
+| J0459 | 231, ntri 1500 | 3892.1 → 2758.8 | incl 63.4 ± 0.2, k 0.776 ± 0.022, q 0.540 ± 0.047, T₂/T₁ 0.582 ± 0.006 | 3.32× (8.9σ) | interim; low-q side to check |
+| J2209 | 201, ntri 1500 | 5438.6 → 3225.0 | best model incl 85.6, k 0.796, r_sum 0.660 (q fixed 0.9465) | 2.68× (7.3σ) | interim; still improving, near Roche limit |
+| J2218 | 313, ntri 3000 | 4100.9 → 3828.6 | incl 79.6 ± 0.7, k 0.418 ± 0.022, q 0.57 ± 0.09 | 30.8× (13.8σ) | interim; q 0.44–0.58 equally good |
+| J1419 | 59, ntri 5000 | 1430.6 → 1410.2 | incl 89.77 ± 0.32, k 0.512 ± 0.003 | 2.88× (8.5σ) | adopted fit holds; errors larger |

@@ -1578,3 +1578,34 @@ J0459, J2209 and J1419 were scanned only, not refit.
 - J0459 and J2209 were still falling at the window end; their surfaces put the optimum outside the sampled range.
 - J2218: the incl–k–q valley is not bounded on the high-q side (surface sampler q 0.483 +0.011/−0.016 with 14% of samples at the edge), so the 12-26 interim errors were too small too. The timing was not redone, and the ntri 5000 check of J2218 was stopped at the window end.
 - **Verified:** the W4 excess of every refit star changes by < 1% with the new radii.
+
+## 2026-12-28 (daily cloud run, 08:51–13:20 UTC)
+
+**Environment.** Archive hosts still blocked (proxy 403; CDS XMatch no response); no new J2312 PC results; no new commits on other branches; no reply from Kyle.
+
+**Method.** `adaptive_surface.py` stalled on J0459 and J2209 for the first 55 min: one lucky low point shrank the step size, and steps started from a lagging average. It now steps from the mean of the 8 best models and compares round medians.
+
+"Old" is the previously adopted fit. Models are all from 12-27 and 12-28 at that mesh.
+
+| Star | ntri | Models | χ² old → best real model | χ²_red (best) | W4 with the new radii |
+|---|---|---|---|---|---|
+| J0459 | 1500 | 231 | 3892.1 → 2758.8 | 3.38 | 3.32× (8.9σ), was 3.29× |
+| J2209 | 1500 | 201 | 5438.6 → 3225.0 | 2.61 | 2.68× (7.3σ), was 2.65× |
+| J2218 | 3000 | 313 | 4100.9 → 3828.6 | 2.57 | 30.8× (13.8σ), was 30.9× |
+| J1419 | 5000 | 59 | 1430.6 → 1410.2 | 2.37 | 2.88× (8.5σ), unchanged |
+
+**Interim parameters** (posterior on the quadratic surface, or the larger jackknife error where noted; none is final):
+
+| Parameter | J0459 | J2218 | J1419 (linear surface) |
+|---|---|---|---|
+| incl (deg) | 63.41 ± 0.17 | 79.6 ± 0.7 (jackknife) | 89.77 +0.32/−0.31 |
+| k | 0.776 ± 0.022 (jackknife) | 0.418 ± 0.022 (jackknife) | 0.512 ± 0.003 |
+| q | 0.540 ± 0.047 (jackknife) | 0.57 ± 0.09 (jackknife) | 0.8 (fixed) |
+| r_sum | 0.5496 ± 0.0018 | 0.447 ± 0.001 | 0.1424 ± 0.0002 |
+| T₂/T₁ | 0.582 ± 0.006 (jackknife) | 0.713 ± 0.001 (jackknife) | 1.003 ± 0.0003 |
+
+- **J2218: q is only weakly constrained.** Along the valley, the best real models per q bin are 3843 (0.44–0.46), 3869 (0.51–0.54), 3845 (0.54–0.57) and 3871 (0.57–0.60); above 0.60 the first three were 4330 and higher. The 11-22 value q 0.398 +0.007/−0.009 is not supported. Verified at ntri 5000: surface optimum (q 0.614, outside the well-sampled part) 3881.9, old fit 4055.5.
+- **J0459:** T₂/T₁ moves from 0.476 to 0.58 and q from 0.90 to 0.54. The ntri 5000 check did not finish (> 520 s per model), so the gain is verified only at ntri 1500. The linear surface still pulls to lower q.
+- **J2209:** best model incl 85.6, k 0.796, r_sum 0.660, T₂/T₁ 0.934 (old 75.6, 0.839, 0.638, 0.915). It still improves toward larger radii; 8 models failed to compute (inferred: Roche overflow). q is fixed at 0.9465. The ntri 5000 check did not finish either.
+- **J1419:** the adopted fit holds. At ntri 5000 the predicted optimum gives 1434.5, no better than the adopted 1430.6; the error on incl grows from ±0.03 to ±0.3.
+- **Verified:** all four stars still pass the SED checks, and no W4 excess moves by more than 2%.

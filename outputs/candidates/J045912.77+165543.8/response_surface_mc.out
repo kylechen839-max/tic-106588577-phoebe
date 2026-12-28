@@ -1,0 +1,28 @@
+/home/claude/tic-106588577-phoebe/.venv-phoebe/lib/python3.11/site-packages/emcee/moves/red_blue.py:99: RuntimeWarning: invalid value encountered in scalar subtract
+  lnpdiff = f + nlp - state.log_prob[j]
+The chain is shorter than 50 times the integrated autocorrelation time for 8 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 100;
+tau: [118.69235041 108.91402161 112.95025565 125.29942607 113.85418295
+ 113.37527878 113.63892321 153.57801709]
+linear: acceptance 0.38, tau 154 steps, min chi2 2735.8
+  incl      63.02682 +0.12212 -0.09191  sampled 62.84135..65.32000, near edge 0.27
+  dt0       0.00080 +0.00009 -0.00009  sampled 0.00043..0.00104, near edge 0.01
+  rsum      0.55404 +0.00146 -0.00156  sampled 0.52891..0.55715, near edge 0.12
+  k         0.76612 +0.00758 -0.01064  sampled 0.74029..0.78981, near edge 0.02
+  teffratio 0.59260 +0.00275 -0.00533  sampled 0.51516..0.59631, near edge 0.53
+  ecosw     -0.00054 +0.00024 -0.00027  sampled -0.00168..-0.00007, near edge 0.04
+  esinw     -0.00016 +0.00052 -0.00069  sampled -0.01029..0.00178, near edge 0.00
+  q         0.46607 +0.01547 -0.00734  sampled 0.45600..0.78667, near edge 0.68
+The chain is shorter than 50 times the integrated autocorrelation time for 6 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 100;
+tau: [111.18911379  94.12791607 108.43176903 103.06259418 101.56873268
+  90.60594864 103.92782987 114.30989111]
+quadratic: acceptance 0.42, tau 114 steps, min chi2 2751.9
+  incl      63.41220 +0.15477 -0.14670  sampled 62.84135..65.32000, near edge 0.00
+  dt0       0.00087 +0.00010 -0.00015  sampled 0.00043..0.00104, near edge 0.06
+  rsum      0.54956 +0.00184 -0.00180  sampled 0.52891..0.55715, near edge 0.00
+  k         0.77580 +0.00860 -0.01268  sampled 0.74029..0.78981, near edge 0.06
+  teffratio 0.58232 +0.00459 -0.00537  sampled 0.51516..0.59631, near edge 0.01
+  ecosw     -0.00090 +0.00028 -0.00025  sampled -0.00168..-0.00007, near edge 0.00
+  esinw     -0.00186 +0.00077 -0.00079  sampled -0.01029..0.00178, near edge 0.00
+  q         0.53963 +0.02761 -0.02949  sampled 0.45600..0.78667, near edge 0.01
