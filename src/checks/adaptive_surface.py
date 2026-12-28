@@ -5,7 +5,7 @@ usage: adaptive_surface.py STAR NTRI DEADLINE_HHMM(UTC today) [BATCH] [MAX_MODEL
 Output: <des>_persector_design_adapt_n<ntri>_r<round>.npz (all rounds are reused on a restart), then run
 response_surface.py and response_surface_sample.py on them.
 Each round: weighted surface (linear, then quadratic once there are enough models) on the low-chi2 models, optimum
-bounded by a trust radius that halves when a round finds nothing near the best chi2; points = Gaussian around it with
+within a trust radius of the 8 best models that shrinks when a round's median chi2 is worse than the last one's; points = Gaussian around it with
 1.8 x the posterior covariance (chi2_red-scaled, widths capped by the trust radius).
 """
 import datetime as dt
@@ -58,7 +58,7 @@ def main():
     end = dt.datetime.now(dt.timezone.utc).replace(hour=int(hhmm[:2]), minute=int(hhmm[2:]), second=0)
     pat = str(d / f"{des}_persector_design_adapt_n{ntri}_r*.npz")
     rnd = len(glob.glob(pat))
-    trust = 0.5
+    trust, last_med = 1.0, np.inf
     while (left := (end - dt.datetime.now(dt.timezone.utc)).total_seconds()) > 120:
         z, V, F, C = load(pat)
         n = 0 if V is None else len(V)
@@ -79,11 +79,12 @@ def main():
             u = (V[g] - mid) / box
             quad = np.sum(w > 0.1) > 1.4 * (nf + 1) * (nf + 2) / 2
             B = np.linalg.lstsq(features(u, quad) * w[:, None], F[g] * w[:, None], rcond=None)[0]
-            res = least_squares(lambda x: affine_resid((features(x[None], quad) @ B)[0], z), np.zeros(nf),
-                                bounds=(-trust, trust))
+            a = (V[g[:8]].mean(0) - mid) / box   # step from the mean of the 8 best models, not from the lagging average
+            res = least_squares(lambda x: affine_resid((features(x[None], quad) @ B)[0], z), a,
+                                bounds=(a - trust, a + trust))
             x = xc = res.x
             dof = F.shape[1] - nf - 2 * len(np.unique(z["sector"]))
-            cov = np.linalg.inv(res.jac.T @ res.jac / max(1, 2 * res.cost / dof) + np.eye(nf) / trust**2)
+            cov = np.linalg.inv(res.jac.T @ res.jac / max(1, 2 * res.cost / dof) + np.eye(nf) / min(trust, 0.6)**2)
             pts = mid + box * rng.multivariate_normal(xc, 1.8**2 * cov, batch)
             pts[0] = mid + box * xc
             print(f"round {rnd}: {n} models, best {C.min():.1f}, trust {trust:.2f}, {'quadratic' if quad else 'linear'} optimum "
@@ -102,7 +103,9 @@ def main():
             sys.exit(f"round {rnd} produced no models:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
         rnd += 1
         c = np.load(pat.replace("r*", f"r{rnd - 1:02d}"))["chi2"]
-        trust = float(np.clip(trust * (0.5 if n and c.min() > C.min() + 20 else 1.3), 0.1, 1.0))
+        med = float(np.median(c))   # compare round medians: a single lucky low point must not stop the search
+        trust = float(np.clip(trust * (1.4 if med < last_med else 0.6), 0.3, 2.0))
+        last_med = med
     z, V, F, C = load(pat)
     i = int(np.argmin(C))
     print(f"{star}: {len(V)} models, best real chi2 {C[i]:.1f} at " + ", ".join(f"{p} {a:.5g}" for p, a in zip(free, V[i])))
