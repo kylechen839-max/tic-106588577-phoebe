@@ -33,6 +33,9 @@ STARS = {
               "--sector-dt 16=11.7 --sector-dt 17=10.9"),
     "J2209": ("J220912.52+582025.0", "raw_noS17", "persectorffi6_ld07_ecc_final",
               "--teff 3350 --q 0.9465 --ld 0.7 --distortion roche --eccentric"),
+    # as J2209 with the mass ratio free (12-29); starts from the best q-fixed model, whose rounds are reused as r00
+    "J2209q": ("J220912.52+582025.0", "raw_noS17", "surface_interim",
+               "--teff 3350 --q 0.9465 --ld 0.7 --distortion roche --eccentric --fit-q"),
     "J0459": ("J045912.77+165543.8", "raw", "persectorffi3_ecc", "--teff 13966 --distortion roche --fit-q --eccentric"),
     "J1419": ("J141909.42-565518.1", "raw_localbase3", "persectorffi_lb3_pc_ld025",
               "--teff 10875 --q 0.8 --ld 0.25 --distortion sphere --eccentric --period 16.6338312"),
@@ -56,7 +59,8 @@ def main():
     free, center = start["params"], np.array(start["v"])
     box = np.array([BOX[p] for p in free]) * SCALE.get(star, 1)
     end = dt.datetime.now(dt.timezone.utc).replace(hour=int(hhmm[:2]), minute=int(hhmm[2:]), second=0)
-    pat = str(d / f"{des}_persector_design_adapt_n{ntri}_r*.npz")
+    tag = "adaptq" if star.endswith("q") else "adapt"
+    pat = str(d / f"{des}_persector_design_{tag}_n{ntri}_r*.npz")
     rnd = len(glob.glob(pat))
     trust, last_med = 1.0, np.inf
     while (left := (end - dt.datetime.now(dt.timezone.utc)).total_seconds()) > 120:
@@ -89,12 +93,12 @@ def main():
             pts[0] = mid + box * xc
             print(f"round {rnd}: {n} models, best {C.min():.1f}, trust {trust:.2f}, {'quadratic' if quad else 'linear'} optimum "
                   + ", ".join(f"{p} {a:.5g}" for p, a in zip(free, mid + box * x)), flush=True)
-        pf = d / f"{des}_design_points_adapt_n{ntri}_r{rnd:02d}.npy"
+        pf = d / f"{des}_design_points_{tag}_n{ntri}_r{rnd:02d}.npy"
         np.save(pf, pts)
         cmd = [str(ROOT / ".venv-phoebe/bin/python"), str(ROOT / "src/pipeline/fit_per_sector_dilution.py"),
                "--designation", des, "--raw", str(d / "ffi" / f"{des}_{raw}.txt"),
                "--start-from", str(d / f"{des}_persector_{fit}.json"), "--ntri", ntri, *opts.split(),
-               "--design-points", f"{pf}:0:1", "--tag", f"_adapt_n{ntri}_r{rnd:02d}"]
+               "--design-points", f"{pf}:0:1", "--tag", f"_{tag}_n{ntri}_r{rnd:02d}"]
         try:
             r = subprocess.run(cmd, timeout=left, capture_output=True, text=True)
         except subprocess.TimeoutExpired:
