@@ -42,6 +42,15 @@ STARS = {
 }
 
 
+def lobe_fill(free, v, q0):
+    """larger of R1, R2 over its Roche-lobe radius at periastron (Eggleton 1983); PHOEBE fails above ~1.01"""
+    d = dict(zip(free, v))
+    q, e = d.get("q", q0), np.hypot(d.get("ecosw", 0), d.get("esinw", 0))
+    rl = lambda x: 0.49 * x ** (2 / 3) / (0.6 * x ** (2 / 3) + np.log(1 + x ** (1 / 3))) * (1 - e)
+    r1 = d["rsum"] / (1 + d["k"])
+    return max(r1 / rl(1 / q), r1 * d["k"] / rl(q))
+
+
 def load(pattern):
     zs = [dict(np.load(f)) for f in sorted(glob.glob(pattern))]
     if not zs:
@@ -57,6 +66,8 @@ def main():
     d = ROOT / "outputs" / "candidates" / des
     start = json.load(open(d / f"{des}_persector_{fit}.json"))
     free, center = start["params"], np.array(start["v"])
+    roche = "--distortion roche" in opts
+    q0 = float(opts.split("--q ")[1].split()[0]) if "--q " in opts else 0.8
     box = np.array([BOX[p] for p in free]) * SCALE.get(star, 1)
     end = dt.datetime.now(dt.timezone.utc).replace(hour=int(hhmm[:2]), minute=int(hhmm[2:]), second=0)
     tag = "adaptq" if star.endswith("q") else "adapt"
@@ -84,14 +95,18 @@ def main():
             quad = np.sum(w > 0.1) > 1.4 * (nf + 1) * (nf + 2) / 2
             B = np.linalg.lstsq(features(u, quad) * w[:, None], F[g] * w[:, None], rcond=None)[0]
             a = (V[g[:8]].mean(0) - mid) / box   # step from the mean of the 8 best models, not from the lagging average
-            res = least_squares(lambda x: affine_resid((features(x[None], quad) @ B)[0], z), a,
+            fill = lambda x: lobe_fill(free, mid + box * x, q0) if roche else 0.0
+            res = least_squares(lambda x: np.append(affine_resid((features(x[None], quad) @ B)[0], z),
+                                                    2e4 * max(0.0, fill(x) - 1.005)), a,
                                 bounds=(a - trust, a + trust))
             x = xc = res.x
             dof = F.shape[1] - nf - 2 * len(np.unique(z["sector"]))
-            cov = np.linalg.inv(res.jac.T @ res.jac / max(1, 2 * res.cost / dof) + np.eye(nf) / min(trust, 0.6)**2)
-            pts = mid + box * rng.multivariate_normal(xc, 1.8**2 * cov, batch)
-            pts[0] = mid + box * xc
-            print(f"round {rnd}: {n} models, best {C.min():.1f}, trust {trust:.2f}, {'quadratic' if quad else 'linear'} optimum "
+            jac = res.jac[:-1]
+            cov = np.linalg.inv(jac.T @ jac / max(1, 2 * res.cost / dof) + np.eye(nf) / min(trust, 0.6)**2)
+            cand = rng.multivariate_normal(xc, 1.8**2 * cov, 400)
+            cand = [x for x in cand if fill(x) < 1.007][:batch - 1]
+            pts = mid + box * np.array([xc, *cand])
+            print(f"round {rnd}: {n} models, lobe fill {fill(x):.3f}, best {C.min():.1f}, trust {trust:.2f}, {'quadratic' if quad else 'linear'} optimum "
                   + ", ".join(f"{p} {a:.5g}" for p, a in zip(free, mid + box * x)), flush=True)
         pf = d / f"{des}_design_points_{tag}_n{ntri}_r{rnd:02d}.npy"
         np.save(pf, pts)

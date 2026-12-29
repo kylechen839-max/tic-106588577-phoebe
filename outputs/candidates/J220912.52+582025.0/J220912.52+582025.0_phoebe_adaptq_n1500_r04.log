@@ -1,0 +1,12 @@
+=== J220912.52+582025.0 per-sector dilution fit: sectors [16, 24, 56, 57, 76, 77, 83, 84], 1258 sector-bins, 1878 model phases, Teff1=3350, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {16: 30.0, 24: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16, 24], ld linear 0.7 (primary None, secondary None), sector dt (min) [], start /home/claude/tic-106588577-phoebe/outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_persector_surface_interim.json
+  design 1/7: failed (ValueError) at [87.46668, 3e-05, 0.66595, 0.84239, 0.93453, 0.00139, -0.04081, 1.08758]
+  design 2/7: failed (ValueError) at [87.13145, 0.00017, 0.66423, 0.84312, 0.93339, 0.0013, -0.04091, 1.10166]
+  design 3/7: failed (ValueError) at [87.83039, 6e-05, 0.66818, 0.84525, 0.93639, 0.00133, -0.04138, 1.07943]
+  design 4/7: failed (ValueError) at [87.70346, 0.00034, 0.66756, 0.84895, 0.93526, 0.00112, -0.04105, 1.09109]
+  design 5/7: failed (ValueError) at [87.73145, -7e-05, 0.66725, 0.85155, 0.93429, 0.00147, -0.04063, 1.1016]
+  design 6/7: failed (ValueError) at [87.24157, -0.00021, 0.66627, 0.83584, 0.93446, 0.00169, -0.04069, 1.07047]
+  design 7/7: failed (ValueError) at [87.40986, -0.00026, 0.66526, 0.84208, 0.93399, 0.00155, -0.0394, 1.08786]
+=== J220912.52+582025.0 per-sector dilution fit: sectors [16, 24, 56, 57, 76, 77, 83, 84], 1258 sector-bins, 1878 model phases, Teff1=3350, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {16: 30.0, 24: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16, 24], ld linear 0.7 (primary None, secondary None), sector dt (min) [], start /home/claude/tic-106588577-phoebe/outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_persector_surface_interim.json
+  design 1/7: chi2 2438.9
+  design 2/7: chi2 2476.9
+  design 3/7: chi2 2442.0
