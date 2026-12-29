@@ -1461,3 +1461,15 @@ The 12-24 and earlier J2312 emcee errors (ntri 1500) are invalid: mesh noise of 
 | J2209 | 201, ntri 1500 | 5438.6 → 3225.0 | best model incl 85.6, k 0.796, r_sum 0.660 (q fixed 0.9465) | 2.68× (7.3σ) | interim; still improving, near Roche limit |
 | J2218 | 313, ntri 3000 | 4100.9 → 3828.6 | incl 79.6 ± 0.7, k 0.418 ± 0.022, q 0.57 ± 0.09 | 30.8× (13.8σ) | interim; q 0.44–0.58 equally good |
 | J1419 | 59, ntri 5000 | 1430.6 → 1410.2 | incl 89.77 ± 0.32, k 0.512 ± 0.003 | 2.88× (8.5σ) | adopted fit holds; errors larger |
+
+### Adaptive refits, 12-29 (replace the 12-28 rows)
+
+| Star | Models | χ² (same mesh: old → best) | Result | W4 excess | Status |
+|---|---|---|---|---|---|
+| J2218 | 305, ntri 3000 | 4055.5 → 3842.1 (ntri 5000) | incl 79.82 ± 0.31, k 0.420 ± 0.008, q 0.591 ± 0.037, T₂/T₁ 0.713 ± 0.001 | 30.8× (13.8σ) | final for LD 0.35/0.50; u₁/u₂ 0.45/0.45 fits better (surface χ² 3494 vs. 3955, both ntri 1500) |
+| J0459 | 361, ntri 1500 | 3892.1 → 2758.8 | incl 63.39 ± 0.17, k 0.767 ± 0.014, q 0.526 ± 0.036, T₂/T₁ 0.582 ± 0.005 | 3.32× (8.9σ) | converged; ntri 5000 check pending |
+| J1419 | 101, ntri 5000 | 1430.6 → 1410.2 | incl 89.62 ± 0.41, k 0.513 ± 0.003 | 2.88× (8.5σ) | adopted fit holds |
+| J2209 | 287, ntri 1500, q free | 5438.6 → 1724.4 | surface: incl 87.2, k 0.926, q 1.38, r_sum 0.665 | 2.65× (7.3σ) | not final; primary at the Roche limit |
+| J2312 | no new models | | sector systematic ~1.3° in incl, ~0.04 in k (S57 left out) | unchanged | final (12-26) |
+
+J2218's light-curve q (0.59) disagrees with the Gaia K₁ (q ≈ 0.40 for an assumed M₁ of 2.31 M☉). See `docs/DAILY_LOG.md`, 12-29.

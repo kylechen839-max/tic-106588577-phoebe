@@ -1,26 +1,10 @@
 /home/claude/tic-106588577-phoebe/.venv-phoebe/lib/python3.11/site-packages/emcee/moves/red_blue.py:99: RuntimeWarning: invalid value encountered in scalar subtract
   lnpdiff = f + nlp - state.log_prob[j]
-The chain is shorter than 50 times the integrated autocorrelation time for 7 parameter(s). Use this estimate with caution and run a longer chain!
-N/50 = 100;
-tau: [128.10194998 110.54857801 100.79067013 112.17901788 120.99989203
- 105.18737508 105.40596639]
-linear: acceptance 0.40, tau 128 steps, min chi2 1420.3
-  incl      89.76919 +0.32315 -0.31030  sampled 89.14966..90.30360, near edge 0.05
-  dt0       -0.00861 +0.00019 -0.00017  sampled -0.00891..-0.00822, near edge 0.04
-  rsum      0.14242 +0.00023 -0.00024  sampled 0.14140..0.14308, near edge 0.00
-  k         0.51206 +0.00331 -0.00306  sampled 0.50660..0.52475, near edge 0.05
-  teffratio 1.00303 +0.00028 -0.00027  sampled 1.00251..1.00432, near edge 0.04
-  ecosw     0.13459 +0.00004 -0.00004  sampled 0.13448..0.13472, near edge 0.01
-  esinw     0.03700 +0.00103 -0.00109  sampled 0.03439..0.03940, near edge 0.02
-The chain is shorter than 50 times the integrated autocorrelation time for 7 parameter(s). Use this estimate with caution and run a longer chain!
-N/50 = 100;
-tau: [395.43163758 387.11305294 329.83667929 366.15737353 184.29195733
- 410.65267394 414.76521657]
-quadratic: acceptance 0.27, tau 415 steps, min chi2 1384.8
-  incl      89.68233 +0.36932 -0.16790  sampled 89.14966..90.30360, near edge 0.02
-  dt0       -0.00872 +0.00024 -0.00013  sampled -0.00891..-0.00822, near edge 0.08
-  rsum      0.14227 +0.00030 -0.00025  sampled 0.14140..0.14308, near edge 0.00
-  k         0.51206 +0.00399 -0.00332  sampled 0.50660..0.52475, near edge 0.05
-  teffratio 1.00317 +0.00021 -0.00021  sampled 1.00251..1.00432, near edge 0.00
-  ecosw     0.13460 +0.00007 -0.00005  sampled 0.13448..0.13472, near edge 0.03
-  esinw     0.03599 +0.00250 -0.00109  sampled 0.03439..0.03940, near edge 0.12
+linear: acceptance 0.42, tau 114 steps, min chi2 1412.8
+  incl      89.61804 +0.40981 -0.32619  sampled 89.14966..90.30360, near edge 0.09
+  dt0       -0.00877 +0.00021 -0.00014  sampled -0.00898..-0.00822, near edge 0.10
+  rsum      0.14256 +0.00023 -0.00024  sampled 0.14140..0.14341, near edge 0.00
+  k         0.51316 +0.00310 -0.00293  sampled 0.50655..0.52475, near edge 0.01
+  teffratio 1.00304 +0.00029 -0.00026  sampled 1.00234..1.00438, near edge 0.00
+  ecosw     0.13462 +0.00005 -0.00005  sampled 0.13447..0.13479, near edge 0.00
+  esinw     0.03706 +0.00109 -0.00105  sampled 0.03439..0.03997, near edge 0.01

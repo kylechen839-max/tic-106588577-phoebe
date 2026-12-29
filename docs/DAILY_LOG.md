@@ -1610,3 +1610,42 @@ J0459, J2209 and J1419 were scanned only, not refit.
 - **J1419:** the adopted fit holds. At ntri 5000 the predicted optimum gives 1434.5, no better than the adopted 1430.6; the error on incl grows from ±0.03 to ±0.3.
 - **Verified:** all four stars still pass the SED checks, and no W4 excess moves by more than 2%.
 - **J2218 vs. radial velocity:** the Gaia DR3 SB1 orbit has K₁ 74 km/s (value from the 11-16 notes, not re-queried). For an assumed main-sequence M₁ 2.31 M☉ that needs q ≈ 0.40 (computed K₁: q 0.396 → 73.6, 0.45 → 81.7, 0.57 → 98.6 km/s). The best real models at q 0.38–0.42 have χ² 3910 against 3829–3845 at higher q, so the light curve and the RV orbit are in tension unless M₁ is lower than assumed (inferred). Fixing q from K₁ is the better choice for a quotable J2218 fit.
+
+## 2026-12-29 (daily cloud run, 08:51–13:20 UTC)
+
+**Environment.** All 8 archive hosts still blocked; no new PC results; no new commits on other branches; no reply from Kyle.
+
+**Correction to 12-28.** That entry says J2218 fits about equally well for q 0.44–0.58. That was too loose. Models placed along the valley show a clear minimum near q 0.59 (table below).
+
+| Star | Mesh | Models | χ² old → best real model | Result | State |
+|---|---|---|---|---|---|
+| J2218 | 3000 | 305 | 4055.5 → 3842.1 (both at ntri 5000) | incl 79.82 ± 0.31, k 0.420 ± 0.008, q 0.591 ± 0.037, r_sum 0.4446 ± 0.0014, T₂/T₁ 0.7129 ± 0.0006, alb₂ 0.43 ± 0.01 | final for the adopted limb darkening |
+| J0459 | 1500 | 361 (184 used) | 3892.1 → 2758.8 | incl 63.39 ± 0.17, k 0.767 +0.014/−0.012, q 0.526 +0.036/−0.033, r_sum 0.550 ± 0.002, T₂/T₁ 0.582 ± 0.005 | converged; ntri 5000 check pending |
+| J1419 | 5000 | 101 (74 used) | 1430.6 → 1410.2 | incl 89.62 +0.41/−0.33, k 0.513 ± 0.003, r_sum 0.1426 ± 0.0002 | adopted fit holds |
+| J2209 | 1500 | 287 (q free) | 5438.6 → 1724.4 | surface: incl 87.2, k 0.926, q 1.38, r_sum 0.665, T₂/T₁ 0.932 | not final; at the Roche limit |
+
+**J2218**
+- χ² by q at ntri 5000 (real models): 0.40 3941.3, 0.44 3904.6, 0.50 3877.5, 0.56 3864.4, 0.60 3868.7, 0.66 3871.0; final optimum 3842.1. The profile is flat from 0.56 to 0.66.
+- Timing with the new model: S16 +12.60, S17 +11.70, S56 −0.90, S57 −1.60, S76 −0.60, S77 +0.20, S83 +1.30, S84 +1.40 min. The 2019 offset is unchanged.
+- SED: R₁ 2.86, R₂ 1.20 R☉, W4 30.8× (13.8σ), d ratio 1.01.
+- S84 carries about half of the χ²; without it χ²_red is 1.56 and q 0.583.
+- **Limb darkening changes the fit** (60 models each at ntri 1500, surface minimum χ²; the adopted 0.35/0.50 gives 3955 from 99 models at the same mesh): u₁/u₂ 0.25/0.40 → 3996, q 0.73–0.79; 0.45/0.60 → 3549, q 0.56 ± 0.08; 0.45/0.45 → 3494, q 0.57 ± 0.05. The 0.55/0.70 run has too few good models for a quadratic surface (best real model 4757.9, against 3893–3894 for the 0.45 runs and 4278.6 for the adopted values). Several optima lie outside the sampled box, so treat these χ² values as approximate. The adopted 0.35/0.50 is not the best choice, and the quoted errors do not include this.
+- **Tension with radial velocity:** Gaia K₁ 74 km/s (11-16 notes, not re-queried) needs q ≈ 0.40 for an assumed M₁ of 2.31 M☉; q 0.59 predicts about 100 km/s. None of the limb-darkening choices brings q down to 0.40. A blended RV or a lower M₁ could explain it (inferred).
+
+**J2209**
+- Freeing q took χ² from 3225 to 1724 (1258 bins). The hotter star fills its Roche lobe to the largest value PHOEBE accepts for a detached model, so it is probably semi-detached or in contact (inferred).
+- The surface optimum is outside the sampled inclination range and e sin ω −0.031 is suspicious for such a close pair, so the values are not final.
+- SED with the best model: W4 2.65× (7.3σ), unchanged; JHKW1 χ² 6.0.
+
+**J0459**
+- χ² rises on both sides of q 0.52 (surface: 0.36 2848, 0.48 2759, 0.54 2755, 0.60 2768, 0.72 2861). SED: W4 3.32× (8.9σ), d ratio 1.09.
+- Leaving out one sector gives q 0.50–0.58; without S71 χ²_red falls from 3.38 to 1.55.
+
+**Leave-one-sector-out** (`surface_leave_one_out.py`)
+- J0739: incl 84.0–84.5, k 0.459–0.467, q 0.248–0.265.
+- J1419: incl 89.2–89.4, k 0.507–0.511.
+- J2312: without S57 incl 80.40, k 0.560, q 0.358, against 81.66, 0.524, 0.413. This exceeds the quoted errors, so add a sector systematic of about 1.3° in incl and 0.04 in k.
+
+**Tools.** New `src/checks/surface_profile.py` and `surface_leave_one_out.py`. `adaptive_surface.py` now rejects models over the detached Roche limit (max R/R_L at periastron ≈ 1.010, measured on J2209).
+
+**Next.** J2209 semi-detached and contact models; J2218 with limb darkening free; J0459 at ntri 5000.
