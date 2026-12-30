@@ -4,3 +4,9 @@
   eval 50: best chi2 3123.1
   eval 75: best chi2 2696.7
   eval 100: best chi2 2101.1
+  eval 125: best chi2 2011.0
+  eval 150: best chi2 1985.8
+  eval 175: best chi2 1972.7
+  eval 200: best chi2 1969.3
+  done: chi2 per-sector 1969.3 (red 1.60), common 6144.5 (red 4.92); depth scales S16 0.988, S24 0.934, S56 1.062, S57 1.014, S76 1.048, S77 0.971, S83 0.975, S84 1.008
+  params {'incl': np.float64(86.6937), 'dt0': np.float64(0.00109), 'rsum': np.float64(0.66805), 'k': np.float64(0.92554), 'teffratio': np.float64(0.84266), 'q': np.float64(1.29663), 'u1': np.float64(0.22554), 'u2': np.float64(0.67712)}; mean b 0.101

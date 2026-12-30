@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from scipy.optimize import least_squares
 
-from response_surface import affine_resid, features
+from response_surface import affine_resid, features, scale_penalty
 
 zs = [dict(np.load(f)) for f in sys.argv[2:]]
 z = zs[0]
@@ -22,7 +22,10 @@ out = {}
 for s in [None, *np.unique(z["sector"])]:
     m = z["sector"] != s if s is not None else np.ones(len(z["sector"]), bool)
     zz = {k: z[k][m] for k in ("sector", "flux", "err")}
-    r = least_squares(lambda x: affine_resid((features(x[None], True) @ B)[0][m], zz), np.zeros(len(free)), bounds=(-1.3, 1.3))
+    def fun(x):   # with the depth-scale limit when BMAX is set (response_surface.py)
+        mod = (features(x[None], True) @ B)[0][m]
+        return np.append(affine_resid(mod, zz), scale_penalty(mod, zz))
+    r = least_squares(fun, np.zeros(len(free)), bounds=(-1.3, 1.3))
     v = c + h * r.x
     dof = m.sum() - len(free) - 2 * len(np.unique(zz["sector"]))
     lab = "all" if s is None else f"without S{int(s)}"

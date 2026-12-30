@@ -1473,3 +1473,16 @@ The 12-24 and earlier J2312 emcee errors (ntri 1500) are invalid: mesh noise of 
 | J2312 | no new models | | sector systematic ~1.3° in incl, ~0.04 in k (S57 left out) | unchanged | final (12-26) |
 
 J2218's light-curve q (0.59) disagrees with the Gaia K₁ (q ≈ 0.40 for an assumed M₁ of 2.31 M☉). See `docs/DAILY_LOG.md`, 12-29.
+
+### Physical-depth check and refits, 12-30 (replace the 12-26 J2312 and 12-29 J2218 rows)
+
+| Star | Pair / star light | Result | W4 excess | Status |
+|---|---|---|---|---|
+| J2312 | 1.43 (12-26 fit), 1.13 (new) | incl 83.54 ± 0.22, k 0.545 ± 0.010, q 0.645 ± 0.028 (0.62–0.89 with free LD), T₂/T₁ 0.937 | 3.55× (12.6σ) | 12-26 values rejected as unphysical |
+| J2218 | 0.80 | q ≈ 0.41 preferred (Gaia K₁, 14% third light): incl 78.2, k 0.380; light curve alone 0.56 ± 0.04 | 30.9× (13.8σ) | errors with the K₁ prior pending |
+| J0739 | 1.06 | 12-27 values; LD systematic 1° in incl, 0.014 in k, 0.03 in q | 5.39× (17.3σ) | final |
+| J1419 | 1.03 | adopted fit | 2.88× (8.5σ) | final |
+| J0459 | 0.72 | 12-29 values, verified at ntri 5000 (3851.4 → 2796.8) | 3.32× (8.9σ) | third light unexplained |
+| J2209 | 0.27 | geometry not usable | 2.65× (7.3σ) | excess can't be assigned to the pair yet |
+
+Eclipse centroids are within ~6″ of all targets (one J0459 sector 9 ± 5″). See `docs/DAILY_LOG.md`, 12-30.

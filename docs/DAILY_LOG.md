@@ -1649,3 +1649,56 @@ J0459, J2209 and J1419 were scanned only, not refit.
 **Tools.** New `src/checks/surface_profile.py` and `surface_leave_one_out.py`. `adaptive_surface.py` now rejects models over the detached Roche limit (max R/R_L at periastron ≈ 1.010, measured on J2209).
 
 **Next.** J2209 semi-detached and contact models; J2218 with limb darkening free; J0459 at ntri 5000.
+
+## 2026-12-30 (daily cloud run, 08:51–12:45 UTC)
+
+**Environment.** All 8 archive hosts still blocked; no new PC results; no new commits on other branches; no reply from Kyle.
+
+**Correction: the 12-26 "final" J2312 fit is wrong.** Each sector's eclipse depth was free to be scaled, in either direction. Scaling down is third light; scaling up is impossible. The 12-26 optimum needs the binary to give 1.36× the light in the light curve. Pixels confirm it: the flux lost in eclipse implies 1.43× the star's catalog light. The surface was refit with the scale limited to 1.00 ± 0.03 (161 models near the new optimum, ntri 5000).
+
+| J2312 | 12-26 (rejected) | 12-30 | free limb darkening (98 models, ntri 3000) |
+|---|---|---|---|
+| incl (deg) | 81.66 ± 0.6 | **83.54 ± 0.22** | 83.8–84.4 |
+| k | 0.524 ± 0.020 | **0.545 ± 0.010** | 0.55–0.56 |
+| q | 0.413 ± 0.053 | **0.645 ± 0.028** | 0.83–0.89 |
+| r_sum | 0.2944 ± 0.005 | **0.2821 ± 0.0016** | 0.275–0.279 |
+| T₂/T₁ | 0.937 | **0.937 ± 0.001** | 0.935 |
+| depth scale | 1.36 | 1.07 | 1.00–1.04 |
+| χ² (real model, ntri 5000) | 4572.0 | 4703.8 | 4682.8 (ntri 3000) |
+
+- χ² is worse by 132 (χ²_red 7.5, so 18 after scaling); that is the price of a possible model. The depth scale is still 1.07, about 2σ high, so a small bias toward low inclination may remain. Against catalog light the ratio is 1.13.
+- Leaving out one sector now moves incl only between 83.4 and 83.8 (12-29: 1.3° without S57).
+- Free limb darkening pushes u₁ to 0 or below, which is unphysical; it is a systematic on q (up to +0.2), not a better fit.
+- SED: R₁ 4.44, R₂ 2.41 R☉, JHKW1 χ² 1.7, d ratio 0.96, W4 3.55× (12.6σ), unchanged.
+
+**Are the eclipses on target, and how bright is the eclipsing pair?** New `src/checks/eclipse_absolute_flux.py`: flux lost in eclipse (difference image) / model depth, against catalog Tmag. Centroids with `dip_centroid.py`. Zero point 20.44 (assumed, 0.05 mag). Table: `outputs/candidates/eclipse_source/eclipse_source_check.csv`; figure beside it.
+
+| Star | Centroid offset | Pair / catalog light | Reading |
+|---|---|---|---|
+| J0739 | 2–4″ | 1.06 | whole star |
+| J1419 | 1–6″ | 1.03 | whole star |
+| J2312 | 3–6″ | 1.43 with the 12-26 model, 1.13 with 12-30 | whole star |
+| J2218 | 2–4″ | 0.80 | some third light |
+| J0459 | 1–9″ | 0.72 | third light, or the model is too deep |
+| J2209 | 1–4″ (S17 dropped) | 0.27 | most light is not the pair |
+
+Verified: the eclipses are within about half a TESS pixel of all six targets. A blend closer than a few arcsec cannot be excluded this way.
+
+**J2209.** Pair Tmag 13.57 ± 0.03 against 12.13 for the star.
+- The best depth scale is 0.10 for every model tried, at T₁ 3350, 6000 and 9000 K (χ² 1779, 2112, 1969; circular, free limb darkening, ntri 600).
+- So the 3350 K photosphere belongs mostly to something else, plausibly a giant (TIC label, RUWE 43; inferred). The W4 excess cannot be assigned to the eclipsing pair yet.
+- Circular Roche-filling models are worse: hotter star filling its lobe 4522.8, cooler star about 6,000. The contact model failed at its start point and was not pursued, because r_sum 0.66 is below contact.
+- A circular detached orbit with free limb darkening (1778.8, u₂ 0.95) fits as well as e sin ω −0.03 (1724.4), so the 12-29 eccentricity is not established. Neither is natural.
+
+**J2218.** Freeing limb darkening removes the firm q of 12-29 (0.591 ± 0.037).
+- Free-LD linear surface: q 0.56 ± 0.04, u₁ 0.41, u₂ 0.34; the quadratic surface is flat from 0.44 to 0.56 (χ² 3643–3619) and gives 3663 at 0.40.
+- With q held near the Gaia value (0.40 ± 0.01): incl 78.2, k 0.380, r_sum 0.453, depth scale 0.86. Real models at ntri 5000: 3890.8, against 3838.2 at q 0.56 (Δχ²/χ²_red ≈ 21).
+- The 14% third light agrees with the TIC contamination ratio (0.155) and with the 10–20% inferred for the light-travel-time companion. Together with K₁ this makes q ≈ 0.41 the preferred solution (inferred; M₁ 2.31 M☉ assumed). W4 30.9× (13.8σ), unchanged.
+
+**J0459.** Verified at ntri 5000: 3851.4 → 2796.8. Free limb darkening gives χ² 2496 but u₂ = 0, so it is not adopted.
+
+**J0739.** Free limb darkening (902 models): incl 83.34 ± 0.17, k 0.449 ± 0.003, q 0.229 ± 0.005, u₁ 0.34, u₂ 0.11 ± 0.04, χ² 1479.8 against 1506.3. The shifts from 12-27 (1.0°, 0.014, 0.030) are 3–6 times the errors quoted then.
+
+**Tools.** `fit_per_sector_dilution.py`: `--phase-grid`, `--fit-ld`, `--geometry sd1|sd2|contact`. `adaptive_surface.py`: `PAR`, `BMAX`, `PRIOR`, bounded limb darkening. `response_surface*.py`, `surface_leave_one_out.py`: `BMAX`, `BSIG`.
+
+**Next.** J2209 two-component SED; J2218 errors with the velocity prior; J0459 without third light.
