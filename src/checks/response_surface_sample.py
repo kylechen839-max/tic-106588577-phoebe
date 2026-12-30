@@ -2,7 +2,7 @@
 usage: [SCALE=chi2_red, default 7.2 for J2312] [STEPS=4000] response_surface_sample.py OUT.json design1.npz ..."""
 import json, os, sys
 import emcee, numpy as np
-from response_surface import features, affine_resid
+from response_surface import features, affine_resid, scale_penalty
 
 SCALE = float(os.environ.get("SCALE", 7.2))
 zs = [dict(np.load(f)) for f in sys.argv[2:]]
@@ -18,7 +18,9 @@ lim = np.max(np.einsum("ij,jk,ik->i", u - mu, Ci, u - mu))
 out = {}
 for lab, quad in (("linear", False), ("quadratic", True)):
     B = np.linalg.lstsq(features(u, quad), F, rcond=None)[0]
-    chi2 = lambda x: float(np.sum(affine_resid((features(x[None], quad) @ B)[0], z) ** 2))
+    def chi2(x):   # includes the depth-scale limit when BMAX is set
+        mod = (features(x[None], quad) @ B)[0]
+        return float(np.sum(affine_resid(mod, z) ** 2)) + scale_penalty(mod, z) ** 2
     def lnp(x):
         return -0.5 * chi2(x) / SCALE if np.all(abs(x) < 1) and (x - mu) @ Ci @ (x - mu) < lim else -np.inf
     best = np.argsort([chi2(x) for x in u])[:32]

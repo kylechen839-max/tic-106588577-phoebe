@@ -35,9 +35,32 @@ def affine_resid(mod, z):
     return r
 
 
+def depth_scale(mod, z):
+    """binary light / total light the data need for this model (model normalised to 1 out of eclipse), mean over sectors.
+    Above 1 the model's eclipses are shallower than the star's real ones, which no third light can explain."""
+    out = []
+    for s in np.unique(z["sector"]):
+        m = z["sector"] == s
+        a, b = np.linalg.lstsq(np.c_[np.ones(m.sum()), mod[m]] / z["err"][m, None], z["flux"][m] / z["err"][m], rcond=None)[0]
+        out.append(b / (a + b))
+    return float(np.mean(out))
+
+
+def scale_penalty(mod, z, bmax=None, bsig=None):
+    """extra residual for a depth scale above BMAX (env BMAX, BSIG in units of the scaled chi2, SCALE = chi2_red)"""
+    bmax = float(os.environ.get("BMAX", "inf")) if bmax is None else bmax
+    if not np.isfinite(bmax):
+        return 0.0
+    bsig = float(os.environ.get("BSIG", 0.03)) / np.sqrt(float(os.environ.get("SCALE", 1))) if bsig is None else bsig
+    return max(0.0, depth_scale(mod, z) - bmax) / bsig
+
+
 def solve(u, F, z, quad):
     B = np.linalg.lstsq(features(u, quad), F, rcond=None)[0]
-    res = least_squares(lambda x: affine_resid((features(x[None], quad) @ B)[0], z), np.zeros(u.shape[1]))
+    def fun(x):
+        mod = (features(x[None], quad) @ B)[0]
+        return np.append(affine_resid(mod, z), scale_penalty(mod, z))
+    res = least_squares(fun, np.zeros(u.shape[1]))
     return res.x, res.jac, 2 * res.cost, B
 
 
@@ -74,7 +97,9 @@ def main():
         for i, q in enumerate(free):
             print(f"  {q:9s} {val[i]:.5f} +- {err[i]:.5f} (jackknife {ejk[i]:.5f}), {x[i]:+.2f} half-ranges from center"
                   + ("  OUTSIDE BOX" if abs(x[i]) > 1 else ""))
-        result[lab] = {"v": val.tolist(), "err": err.tolist(), "err_jackknife": ejk.tolist(), "u": x.tolist(),
+        b = depth_scale((features(x[None], quad) @ B)[0], z)
+        print(f"  depth scale (binary / total light) {b:.3f}")
+        result[lab] = {"depth_scale": b, "v": val.tolist(), "err": err.tolist(), "err_jackknife": ejk.tolist(), "u": x.tolist(),
                        "chi2": c, "chi2_red": c / dof, "corr": (cov / np.outer(d, d)).tolist(),
                        "median_bin_noise_over_err": float(np.median(noise)),
                        "chi2_actual_minus_surrogate_rms": float(np.std(C - cs))}

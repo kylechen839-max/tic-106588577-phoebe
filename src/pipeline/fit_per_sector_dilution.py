@@ -25,6 +25,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from scipy.interpolate import CubicSpline
 from scipy.optimize import minimize
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,8 +33,56 @@ sys.path.insert(0, str(ROOT / "src" / "pipeline"))
 import run_phoebe_candidate as rpc  # noqa: E402
 
 FREE = ["incl", "dt0", "rsum", "k", "teffratio"]
-STEP = {"incl": 0.3, "dt0": 0.0005, "rsum": 0.004, "k": 0.03, "teffratio": 0.03, "ecosw": 0.001, "esinw": 0.01, "q": 0.08, "alb1": 0.2, "alb2": 0.2}
+STEP = {"incl": 0.3, "dt0": 0.0005, "rsum": 0.004, "k": 0.03, "teffratio": 0.03, "ecosw": 0.001, "esinw": 0.01, "q": 0.08, "alb1": 0.2, "alb2": 0.2, "u1": 0.1, "u2": 0.1, "fillout": 0.1}
 SMEAR = (-1 / 3, 0.0, 1 / 3)  # exposure average: 3 sub-exposures at the centres of its thirds
+
+
+class GeometryModel(rpc.Model):
+    """Adds free linear limb darkening (u1, u2) to rpc.Model, and circular Roche-filling geometries:
+    sd1 / sd2: primary / secondary radius = its Roche limit for the current q (k sets the other radius, rsum is unused);
+    contact: common envelope with a free fillout factor (rsum and k are unused, both follow from q and fillout)."""
+
+    def setup(self, geometry, free, args):
+        self.geometry, self.free = geometry, list(free)
+        if geometry == "contact":
+            b0, b = self.b, rpc.phoebe.default_binary(contact_binary=True)
+            b.add_dataset("lc", times=b0.get_value("times@lc01@dataset"), fluxes=b0.get_value("fluxes@lc01@dataset"),
+                          sigmas=b0.get_value("sigmas@lc01@dataset"), dataset="lc01", passband="TESS:T")
+            b.set_value_all("atm", "blackbody")
+            b.set_value_all("ld_mode_bol", "manual"); b.set_value_all("ld_func_bol", "linear")
+            b.set_value_all("ld_coeffs_bol", [0.5])
+            b.set_value_all("ld_mode", "manual"); b.set_value_all("ld_func", "linear")
+            for q in ("period@binary", "t0_supconj@binary", "sma@binary", "teff@primary"):
+                b.set_value(q, b0.get_value(q))
+            for q in ("gravb_bol", "irrad_frac_refl_bol"):
+                for c in ("primary", "secondary"):
+                    b.set_value(f"{q}@{c}", b0.get_value(f"{q}@{c}"))
+            b.set_value_all("ntriangles", args.ntri)
+            b.flip_constraint("pot", solve_for="requiv@primary")
+            b.flip_constraint("fillout_factor", solve_for="pot")
+            self.b = b
+
+    def set(self, v):
+        d = dict(zip(self.free, v))
+        b = self.b
+        for key, comp in (("u1", "primary"), ("u2", "secondary")):
+            if key in d:
+                if not 0.0 <= d[key] <= 1.0:
+                    raise ValueError(f"{key} out of [0, 1]")
+                b.set_value("ld_coeffs", component=comp, dataset="lc01", value=[d[key]])
+        if self.geometry == "detached":
+            return super().set(v)
+        b.set_value("q@binary", d["q"])
+        b.set_value("incl@binary", d["incl"])
+        b.set_value("t0_supconj@binary", self.t0 + d["dt0"])
+        b.set_value("teff@secondary", self.teff1 * d["teffratio"])
+        if self.geometry == "contact":
+            b.set_value("fillout_factor", d["fillout"])
+            return
+        lobe, other, f = (("primary", "secondary", d["k"]) if self.geometry == "sd1" else ("secondary", "primary", 1 / d["k"]))
+        r = 0.9995 * b.get_value(f"requiv_max@{lobe}@component")
+        b.set_value(f"requiv@{lobe}@component", r)
+        b.set_value(f"requiv@{other}@component", r * f)
 
 
 def robust_sigma(x):
@@ -152,6 +201,14 @@ def main():
                     help="star shapes (default: roche for P < 3 d, else sphere; spheres have no ellipsoidal variation)")
     ap.add_argument("--eccentric", action="store_true", help="also fit ecosw, esinw (start values from --start-from)")
     ap.add_argument("--fit-q", action="store_true", help="also fit the mass ratio (starts at --q unless --start-from has q)")
+    ap.add_argument("--phase-grid", type=int, default=0, metavar="N",
+                    help="compute the model at N even phases and interpolate (cubic) to the bins, instead of at every bin; "
+                         "several times faster, check chi2 against the exact run once per star")
+    ap.add_argument("--geometry", choices=["detached", "sd1", "sd2", "contact"], default="detached",
+                    help="circular Roche-filling models: sd1/sd2 = primary/secondary fills its lobe, contact = common "
+                         "envelope (rsum, and for contact also k, are then not free; q always is)")
+    ap.add_argument("--fit-ld", action="store_true",
+                    help="also fit linear limb darkening u1, u2 (start from --start-from, else --ld1/--ld2)")
     ap.add_argument("--no-smear", action="store_true",
                     help="do not average the model over the exposure for sectors with cadence > 5 min")
     ap.add_argument("--fit-alb", choices=["secondary", "both"], default=None,
@@ -200,6 +257,10 @@ def main():
         if args.no_irrad:
             raise SystemExit("--fit-alb needs irradiation on")
         free += (["alb1"] if args.fit_alb == "both" else []) + ["alb2"]
+    if args.geometry != "detached":
+        free = ["incl", "dt0", "teffratio", "q"] + (["fillout"] if args.geometry == "contact" else ["k"])
+    if args.fit_ld:
+        free += ["u1", "u2"]
     rpc.PARAMS[:] = list(free)
     m1, _ = rpc.ms_mass_radius(args.teff)
     distortion = args.distortion or ("roche" if period < 3 else "sphere")
@@ -214,6 +275,10 @@ def main():
     d.setdefault("q", args.q)
     d.setdefault("alb1", args.alb_start)
     d.setdefault("alb2", args.alb_start)
+    d.setdefault("fillout", 0.1)
+    if args.fit_ld:
+        d.setdefault("u1", float(args.ld1 or args.ld or 0.5))
+        d.setdefault("u2", float(args.ld2 or args.ld or 0.5))
     v0 = np.array([d[n] for n in free], float)
 
     # phase bins: midpoints between the candidate's adaptive _binned.txt phases
@@ -235,9 +300,12 @@ def main():
     uph, inv = np.unique(np.round(allph, 8), return_inverse=True)
     starts = np.cumsum([0] + [w.size for w in want.values()])
     where = {s: inv[starts[i]:starts[i + 1]].reshape(want[s].shape) for i, s in enumerate(bins)}
+    if args.phase_grid:   # (N + 6 points: three wrapped ones at each end for the interpolation)
+        bin_phases, uph = uph, np.arange(-3, args.phase_grid + 3) / args.phase_grid - 0.5
     gt = t0 + uph * period
-    m = rpc.Model(gt, np.ones_like(gt), np.full_like(gt, 1e-3), period, t0, args.teff, m1, args.q, distortion,
+    m = GeometryModel(gt, np.ones_like(gt), np.full_like(gt, 1e-3), period, t0, args.teff, m1, args.q, distortion,
                   args.ntri, l3=args.l3, irrad=not args.no_irrad)
+    m.setup(args.geometry, free, args)
     m.b.set_value("pblum_mode@lc01", "component-coupled")
     if args.ld is not None:
         m.b.set_value_all("ld_func@lc01", args.ld_func)
@@ -246,9 +314,11 @@ def main():
         if val is not None:
             m.b.set_value("ld_func", component=comp, dataset="lc01", value=args.ld_func)
             m.b.set_value("ld_coeffs", component=comp, dataset="lc01", value=[float(x) for x in str(val).split(",")])
-    oot_idx = np.abs(rpc.phase_values(gt, t0, period)) > 0.15   # for normalising to 1 out of eclipse
+    oot_idx = np.abs(rpc.phase_values(t0 + bin_phases * period if args.phase_grid else gt, t0, period)) > 0.15   # for normalising to 1 out of eclipse
 
     def interp_model(pred_grid):
+        if args.phase_grid:
+            pred_grid = CubicSpline(uph, pred_grid)((bin_phases + 0.5) % 1 - 0.5)
         pg = pred_grid / np.median(pred_grid[oot_idx]) if oot_idx.any() else pred_grid
         return lambda s: pg[where[s]].mean(axis=1)
     nbin = sum(len(j) for j, *_ in bins.values())
@@ -262,7 +332,7 @@ def main():
 
     log(f"=== {name} per-sector dilution fit: sectors {sorted(bins)}, {nbin} sector-bins, "
         f"{len(uph)} model phases, Teff1={args.teff:.0f}, l3={args.l3}, scale prior {args.scale_prior}, "
-        f"{distortion}, free {free}, cadence (min) {({s: round(c * 1440, 1) for s, c in cadence.items()})}, "
+        f"{distortion}, {args.geometry}, free {free}, cadence (min) {({s: round(c * 1440, 1) for s, c in cadence.items()})}, "
         f"smeared {[s for s in bins if len(offs[s]) > 1]}, ld {args.ld_func} {args.ld} (primary {args.ld1}, secondary {args.ld2}), sector dt (min) {args.sector_dt}, start {args.start_from}")
     best = {"chi2": np.inf, "v": v0}
     n = {"evals": 0}

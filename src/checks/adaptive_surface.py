@@ -11,6 +11,7 @@ within a trust radius of the 8 best models that shrinks when a round's median ch
 import datetime as dt
 import glob
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -19,11 +20,15 @@ import numpy as np
 
 from scipy.optimize import least_squares
 
-from response_surface import affine_resid, features
+from response_surface import affine_resid, depth_scale, features, scale_penalty
 
 ROOT = Path(__file__).resolve().parents[2]
 BOX = {"incl": 0.8, "dt0": 0.0004, "rsum": 0.004, "k": 0.012, "teffratio": 0.008, "ecosw": 0.0005, "esinw": 0.006,
-       "q": 0.03, "alb2": 0.08}
+       "q": 0.03, "alb2": 0.08, "u1": 0.08, "u2": 0.12, "fillout": 0.06}
+# largest allowed depth scale and its unscaled sigma (0.03 / sqrt(chi2_red)): the binary can't outshine the target (12-30)
+BMAX = {"J2312b": (1.0, 0.011), "J2312ld": (1.0, 0.011)}
+# Gaussian priors in units of the raw chi2 (sigma / sqrt(chi2_red)): J2218 at the mass ratio of the Gaia K1 (q 0.40 for 2.31 Msun)
+PRIOR = {"J2218rv": {"q": (0.40, 0.006)}}
 SCALE = {"J1419": 0.3}   # narrower eclipses: the full box reaches chi2 1430 -> 2500-3700 (12-27)
 # designation, raw suffix, adopted fit, chi2_red, fitter options (as in tierA_mesh_noise.sh)
 STARS = {
@@ -36,6 +41,29 @@ STARS = {
     # as J2209 with the mass ratio free (12-29); starts from the best q-fixed model, whose rounds are reused as r00
     "J2209q": ("J220912.52+582025.0", "raw_noS17", "surface_interim",
                "--teff 3350 --q 0.9465 --ld 0.7 --distortion roche --eccentric --fit-q"),
+    # circular Roche-filling models of J2209 (12-30): hotter / cooler star fills its lobe, or a common envelope
+    "J2209sd1": ("J220912.52+582025.0", "raw_noS17", "start_sd1", "--teff 3350 --ld 0.7 --geometry sd1 --phase-grid 300"),
+    "J2209sd2": ("J220912.52+582025.0", "raw_noS17", "start_sd2", "--teff 3350 --ld 0.7 --geometry sd2 --phase-grid 300"),
+    "J2209ct": ("J220912.52+582025.0", "raw_noS17", "start_contact",
+                "--teff 3350 --ld 0.7 --geometry contact --phase-grid 300"),
+    # limb darkening of both stars free (12-30)
+    "J2218ld": ("J221843.61+544715.0", "raw", "start_ldfree",
+                "--teff 9500 --distortion roche --fit-q --fit-alb secondary --no-smear --fit-ld --phase-grid 400 "
+                "--sector-dt 16=11.7 --sector-dt 17=10.9"),
+    "J2218rv": ("J221843.61+544715.0", "raw", "start_rv",
+                "--teff 9500 --distortion roche --fit-q --fit-alb secondary --no-smear --fit-ld --phase-grid 400 "
+                "--sector-dt 16=11.7 --sector-dt 17=10.9"),
+    "J0459ld": ("J045912.77+165543.8", "raw", "start_ldfree",
+                "--teff 13966 --distortion roche --fit-q --eccentric --fit-ld --phase-grid 300"),
+    "J0739ld": ("J073937.23-363011.8", "raw", "start_ldfree",
+                "--teff 13856 --distortion roche --fit-q --fit-ld --phase-grid 300"),
+    # J2312 with the depth scale limited to 1 (12-30): the 12-26 optimum needs 1.36 times the star's light
+    "J2312b": ("J231201.40+532028.6", "raw", "s16fit",
+               "--teff 9932 --q 0.6 --distortion roche --eccentric --fit-q --no-smear --period 6.8494934 "
+               "--ld-func quadratic --ld 0.10,0.30 --sector-dt 16=-4.0 --phase-grid 400"),
+    "J2312ld": ("J231201.40+532028.6", "raw", "start_ldfree",
+                "--teff 9932 --q 0.6 --distortion roche --eccentric --fit-q --no-smear --period 6.8494934 "
+                "--fit-ld --sector-dt 16=-4.0 --phase-grid 600"),
     "J0459": ("J045912.77+165543.8", "raw", "persectorffi3_ecc", "--teff 13966 --distortion roche --fit-q --eccentric"),
     "J1419": ("J141909.42-565518.1", "raw_localbase3", "persectorffi_lb3_pc_ld025",
               "--teff 10875 --q 0.8 --ld 0.25 --distortion sphere --eccentric --period 16.6338312"),
@@ -66,13 +94,14 @@ def main():
     d = ROOT / "outputs" / "candidates" / des
     start = json.load(open(d / f"{des}_persector_{fit}.json"))
     free, center = start["params"], np.array(start["v"])
-    roche = "--distortion roche" in opts
+    roche = "--distortion roche" in opts and "rsum" in free
     q0 = float(opts.split("--q ")[1].split()[0]) if "--q " in opts else 0.8
     box = np.array([BOX[p] for p in free]) * SCALE.get(star, 1)
     end = dt.datetime.now(dt.timezone.utc).replace(hour=int(hhmm[:2]), minute=int(hhmm[2:]), second=0)
-    tag = "adaptq" if star.endswith("q") else "adapt"
+    tag = "adapt" + star[5:]   # J2209q -> adaptq
     pat = str(d / f"{des}_persector_design_{tag}_n{ntri}_r*.npz")
-    rnd = len(glob.glob(pat))
+    par = int(os.environ.get("PAR", 1))   # processes per round
+    rnd = max([int(f.split("_r")[-1][:2]) for f in glob.glob(pat)], default=-1) + 1
     trust, last_med = 1.0, np.inf
     while (left := (end - dt.datetime.now(dt.timezone.utc)).total_seconds()) > 120:
         z, V, F, C = load(pat)
@@ -87,6 +116,8 @@ def main():
         else:
             # weighted surface around the low-chi2 models, optimum bounded by a trust radius (in box units)
             nf = len(free)
+            bm, bs = BMAX.get(star, (np.inf, 1))
+            C = C + np.array([scale_penalty(f, z, bm, bs) ** 2 for f in F])   # rank models with the limit included
             g = np.argsort(C)[:min(90, max(2 * nf + 6, 2 * n // 3))]
             w = np.exp(-(C[g] - C[g[0]]) / (2 * max(np.median(C[g[:nf + 4]]) - C[g[0]], 20)))
             w = np.maximum(w, 0.05)
@@ -96,32 +127,41 @@ def main():
             B = np.linalg.lstsq(features(u, quad) * w[:, None], F[g] * w[:, None], rcond=None)[0]
             a = (V[g[:8]].mean(0) - mid) / box   # step from the mean of the 8 best models, not from the lagging average
             fill = lambda x: lobe_fill(free, mid + box * x, q0) if roche else 0.0
-            res = least_squares(lambda x: np.append(affine_resid((features(x[None], quad) @ B)[0], z),
-                                                    2e4 * max(0.0, fill(x) - 1.005)), a,
-                                bounds=(a - trust, a + trust))
+            def fun(x):
+                mod = (features(x[None], quad) @ B)[0]
+                pri = [(mid[i] + box[i] * x[i] - PRIOR[star][p][0]) / PRIOR[star][p][1]
+                       for i, p in enumerate(free) if p in PRIOR.get(star, {})]
+                return np.r_[affine_resid(mod, z), pri, scale_penalty(mod, z, bm, bs), 2e4 * max(0.0, fill(x) - 1.005)]
+            # limb darkening and albedo stay within [0, 1]
+            unit = np.array([p in ("u1", "u2", "alb1", "alb2") for p in free])
+            low = np.where(unit, (0.0 - mid) / box, -np.inf)
+            high = np.where(unit, (1.0 - mid) / box, np.inf)
+            a = np.clip(a, low + 1e-3, high - 1e-3)
+            res = least_squares(fun, a, bounds=(np.maximum(a - trust, low), np.minimum(a + trust, high)))
             x = xc = res.x
             dof = F.shape[1] - nf - 2 * len(np.unique(z["sector"]))
             jac = res.jac[:-1]
             cov = np.linalg.inv(jac.T @ jac / max(1, 2 * res.cost / dof) + np.eye(nf) / min(trust, 0.6)**2)
             cand = rng.multivariate_normal(xc, 1.8**2 * cov, 400)
-            cand = [x for x in cand if fill(x) < 1.007][:batch - 1]
+            cand = [x for x in cand if fill(x) < 1.007 and np.all(x >= low) and np.all(x <= high)][:batch - 1]
             pts = mid + box * np.array([xc, *cand])
-            print(f"round {rnd}: {n} models, lobe fill {fill(x):.3f}, best {C.min():.1f}, trust {trust:.2f}, {'quadratic' if quad else 'linear'} optimum "
+            print(f"round {rnd}: {n} models, lobe fill {fill(x):.3f}, depth scale {depth_scale((features(x[None], quad) @ B)[0], z):.3f}, best {C.min():.1f}, trust {trust:.2f}, {'quadratic' if quad else 'linear'} optimum "
                   + ", ".join(f"{p} {a:.5g}" for p, a in zip(free, mid + box * x)), flush=True)
         pf = d / f"{des}_design_points_{tag}_n{ntri}_r{rnd:02d}.npy"
         np.save(pf, pts)
-        cmd = [str(ROOT / ".venv-phoebe/bin/python"), str(ROOT / "src/pipeline/fit_per_sector_dilution.py"),
-               "--designation", des, "--raw", str(d / "ffi" / f"{des}_{raw}.txt"),
-               "--start-from", str(d / f"{des}_persector_{fit}.json"), "--ntri", ntri, *opts.split(),
-               "--design-points", f"{pf}:0:1", "--tag", f"_{tag}_n{ntri}_r{rnd:02d}"]
-        try:
-            r = subprocess.run(cmd, timeout=left, capture_output=True, text=True)
-        except subprocess.TimeoutExpired:
-            break
-        if not glob.glob(pat.replace("r*", f"r{rnd:02d}")):
-            sys.exit(f"round {rnd} produced no models:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
+        base = [str(ROOT / ".venv-phoebe/bin/python"), str(ROOT / "src/pipeline/fit_per_sector_dilution.py"),
+                "--designation", des, "--raw", str(d / "ffi" / f"{des}_{raw}.txt"),
+                "--start-from", str(d / f"{des}_persector_{fit}.json"), "--ntri", ntri, *opts.split()]
+        ps = [subprocess.Popen(["timeout", str(int(left)), *base, "--design-points", f"{pf}:{i}:{par}",
+                                "--tag", f"_{tag}_n{ntri}_r{rnd:02d}" + (f"_{i}" if par > 1 else "")],
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for i in range(par)]
+        outs = [q.communicate()[0] for q in ps]
+        done = glob.glob(pat.replace("r*", f"r{rnd:02d}*"))
+        if not done:
+            sys.exit(f"round {rnd} produced no models:\n{outs[0][-3000:]}")
         rnd += 1
-        c = np.load(pat.replace("r*", f"r{rnd - 1:02d}"))["chi2"]
+        zr, _, Fr, Cr = load(pat.replace("r*", f"r{rnd - 1:02d}*"))
+        c = Cr + np.array([scale_penalty(f, zr, *BMAX.get(star, (np.inf, 1))) ** 2 for f in Fr])
         med = float(np.median(c))   # compare round medians: a single lucky low point must not stop the search
         trust = float(np.clip(trust * (1.4 if med < last_med else 0.6), 0.3, 2.0))
         last_med = med

@@ -1,0 +1,23 @@
+=== J221843.61+544715.0 per-sector dilution fit: sectors [16, 17, 56, 57, 76, 77, 83, 84], 1514 sector-bins, 406 model phases, Teff1=9500, l3=0.0, scale prior None, roche, detached, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'q', 'alb2', 'u1', 'u2'], cadence (min) {16: 30.0, 17: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [], ld linear None (primary None, secondary None), sector dt (min) ['16=11.7', '17=10.9'], start /home/claude/tic-106588577-phoebe/outputs/candidates/J221843.61+544715.0/J221843.61+544715.0_persector_start_ldfree.json
+  design 1/22: chi2 3891.5
+  design 2/22: chi2 6760.5
+  design 3/22: chi2 7855.0
+  design 4/22: chi2 6602.1
+  design 5/22: chi2 7468.5
+  design 6/22: chi2 6318.0
+  design 7/22: chi2 7454.3
+  design 8/22: chi2 6359.4
+  design 9/22: chi2 7885.2
+  design 10/22: chi2 5355.3
+  design 11/22: chi2 7505.0
+  design 12/22: chi2 5615.7
+  design 13/22: chi2 7221.7
+  design 14/22: chi2 7046.8
+  design 15/22: chi2 4761.7
+  design 16/22: chi2 4776.6
+  design 17/22: chi2 8507.1
+  design 18/22: chi2 4239.4
+  design 19/22: chi2 6344.3
+  design 20/22: chi2 5217.7
+  design 21/22: chi2 4872.0
+  design 22/22: chi2 7900.5

@@ -1,0 +1,11 @@
+=== J045912.77+165543.8 per-sector dilution fit: sectors [43, 44, 71, 1751], 832 sector-bins, 306 model phases, Teff1=13966, l3=0.0, scale prior None, roche, detached, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q', 'u1', 'u2'], cadence (min) {43: 10.0, 44: 10.0, 71: 3.3, 1751: 3.3}, smeared [43, 44], ld linear None (primary None, secondary None), sector dt (min) [], start /home/claude/tic-106588577-phoebe/outputs/candidates/J045912.77+165543.8/J045912.77+165543.8_persector_start_ldfree.json
+  design 1/10: chi2 2540.8
+  design 2/10: chi2 2605.0
+  design 3/10: chi2 2604.1
+  design 4/10: chi2 2583.1
+  design 5/10: chi2 2665.4
+  design 6/10: chi2 2690.8
+  design 7/10: chi2 2658.6
+  design 8/10: chi2 2607.3
+  design 9/10: chi2 2535.4
+  design 10/10: chi2 2796.2
