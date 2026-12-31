@@ -1702,3 +1702,51 @@ Verified: the eclipses are within about half a TESS pixel of all six targets. A 
 **Tools.** `fit_per_sector_dilution.py`: `--phase-grid`, `--fit-ld`, `--geometry sd1|sd2|contact`. `adaptive_surface.py`: `PAR`, `BMAX`, `PRIOR`, bounded limb darkening. `response_surface*.py`, `surface_leave_one_out.py`: `BMAX`, `BSIG`.
 
 **Next.** J2209 two-component SED; J2218 errors with the velocity prior; J0459 without third light.
+
+## 2026-12-31 (daily cloud run, 08:51–12:45 UTC)
+
+**Environment.** All 8 archive hosts still blocked; no new PC results; no new commits on other branches; no reply from Kyle.
+
+**J0459: a better solution without third light.** The 12-29 fit left 28% of the star's light unexplained. Holding the depth scale at the whole star's light (0.89 ± 0.03, from the 12-30 pixel check) led the search through a ridge to a deeper minimum, which the free search had missed.
+
+| J0459 | 12-29 (local minimum) | 12-31, whole star, ntri 5000 (adopted) | depth scale free, ntri 1500 | whole star, free LD, ntri 1500 |
+|---|---|---|---|---|
+| χ² (best real model) | 2758.8 (ntri 1500), 2796.8 (ntri 5000) | **2468.5** | 2458.8 | 2421.5 |
+| depth scale | 0.66 | 0.95 | 0.90 | 0.89 |
+| incl (deg) | 63.39 ± 0.17 | **62.93 ± 0.20** | 63.12 ± 0.11 | 63.34 +0.17/−0.31 |
+| k | 0.767 ± 0.014 | **0.453 ± 0.014** | 0.488 ± 0.006 | 0.492 +0.009/−0.015 |
+| q | 0.526 ± 0.036 | **0.177 ± 0.010** | 0.207 ± 0.006 | 0.209 +0.010/−0.020 |
+| r_sum | 0.550 ± 0.002 | **0.556 ± 0.003** | 0.553 ± 0.002 | 0.551 ± 0.003 |
+| T₂/T₁ | 0.582 ± 0.005 | **0.504 ± 0.010** | 0.517 ± 0.004 | 0.508 ± 0.008 |
+| u₁, u₂ | default | default | default | 0.42 ± 0.02, 0.18 ± 0.12 |
+
+- Verified: the depth scale stays near the whole-star value once it is freed, and free limb darkening no longer needs u₂ = 0 (12-30: 0.00).
+- The posterior with the depth free at ntri 5000 (k 0.441, q 0.162) has about 20% of its samples near the edge of the sampled range, so the systematic is k 0.44–0.49 and q 0.16–0.21.
+- SED (assumed main-sequence M₁ 5.39 M☉): R₁ 3.05, R₂ 1.34 R☉, T₂ 7,040 K, JHKW1 χ² 27.2 (19.9 with the 12-29 fit; no reddening in this check), d ratio 1.14, W4 3.42× (9.0σ), was 3.32× (8.9σ).
+- χ²_red is about 3.0. Not done: free albedo, and a fit without S71.
+
+**J2218: errors at the Gaia mass ratio.** 172 models at ntri 5000, free limb darkening, q prior 0.40 ± 0.01 (K₁ 74 km/s, M₁ 2.31 M☉ assumed). Best χ² 3834.8 (12-30: 3890.8), so the cost against q 0.56 at the same mesh is gone (3838.2).
+- incl 78.36 ± 0.13, k 0.380 ± 0.003, r_sum 0.4512 ± 0.0010, T₂/T₁ 0.7133 ± 0.0008, alb₂ 0.451 ± 0.012, u₁ 0.42 ± 0.01, u₂ 0.32 ± 0.07, third light 14%. q 0.415 ± 0.010 mostly restates the prior.
+- Linear and quadratic surfaces, and χ² cuts of 4100 and 4400, agree within 1σ. SED: R₁ 2.88, R₂ 1.09 R☉, d ratio 1.01, W4 30.9× (13.8σ).
+
+**J2209: not a 3350 K star.** New `src/checks/j2209_two_component_sed.py` (reddened blackbodies, shared A_V, pair fixed at 27% of the TESS light):
+
+| Model | χ² | A_V | Second source | W4 excess over both |
+|---|---|---|---|---|
+| one source | 12.4 | 4.9 | 6643 K | 3.62× (8.4σ) |
+| pair 3350 K | 55.6 | 2.4 | 4249 K | 2.80× (7.5σ) |
+| pair 5000 K | 14.6 | 4.6 | 6831 K | 3.47× (8.3σ) |
+| pair 8000 K | 12.3 | 5.0 | 6643 K | 3.67× (8.5σ) |
+| pair 25000 K | 14.4 | 5.6 | 7223 K | 3.77× (8.6σ) |
+
+- The light is better described as ~6,600–7,000 K behind A_V ≈ 5. The cool giant suggested on 12-30, the 3350 K T₁, and the masses, radii and distance built on it do not hold.
+- The W4 excess survives every split at ≥ 7σ. Which of the two sources owns it is unknown.
+- Assumed: BP and RP are reconstructed from G and BP−RP with G−RP 1.18 ± 0.1. Needs real photometry or a spectrum.
+
+**Same reddened fit for all 12 tier-A stars.** `src/checks/tierA_reddened_sed.py` → `outputs/crossmatch/tierA_reddened_sed.csv`. J2209 is the only star whose adopted T₁ is badly rejected (χ² 76.5 against 11.9). For J2239, J0245, J1604 and J2312, hotter and redder solutions fit better by 10–18 in χ², but T and A_V trade off, so this is a warning, not a new T₁. W4 excess stays ≥ 6.5σ for all 12.
+
+**J2239: demotion advice withdrawn.** The 4.8σ of 12-13 used a photosphere that is itself too bright (W2 0.89×, W3 0.85× of it). From colors alone the excess is 2.2× (6.0σ from W1−W4, 6.1σ from W2−W4), and 2.4× (6.5σ) with the reddened fit. It stays in tier A on the 5σ rule. Its light-curve fit (χ²_red 7.29) and distance check (0.46) still fail, and W4 has no compact peak.
+
+**Tools.** `response_surface_sample.py`: `PRIOR=name:mean:sigma`, `BFIX=value:sigma`. `adaptive_surface.py`: `BFIX`.
+
+**Next.** J2209 light curve with T₁ 6,000–7,000 K; J0459 with free albedo and without S71; check J0739 and J1419 for a similar second minimum.

@@ -1486,3 +1486,14 @@ J2218's light-curve q (0.59) disagrees with the Gaia K₁ (q ≈ 0.40 for an ass
 | J2209 | 0.27 | geometry not usable | 2.65× (7.3σ) | excess can't be assigned to the pair yet |
 
 Eclipse centroids are within ~6″ of all targets (one J0459 sector 9 ± 5″). See `docs/DAILY_LOG.md`, 12-30.
+
+### Refits and SED checks, 12-31 (replace the 12-30 rows of these stars)
+
+| Star | Result | W4 excess | Status |
+|---|---|---|---|
+| J0459 | incl 62.93 ± 0.20, k 0.453 ± 0.014 (0.44–0.49), q 0.177 ± 0.010 (0.16–0.21), T₂/T₁ 0.504 ± 0.010; no third light needed | 3.42× (9.0σ) | χ² 2796.8 → 2468.5 (ntri 5000); the 12-29 fit was a local minimum |
+| J2218 | incl 78.36 ± 0.13, k 0.380 ± 0.003, q 0.415 ± 0.010 (Gaia K₁ prior), T₂/T₁ 0.7133 ± 0.0008, 14% third light | 30.9× (13.8σ) | light curve done |
+| J2209 | light is ~6,600–7,000 K behind A_V ≈ 5, not 3350 K; masses, radii and distance from 3350 K are invalid | 2.6–3.8× (≥ 7σ) for every split | owner of the excess unknown |
+| J2239 | 12-13 "4.8σ" used a photosphere that is too bright | 2.2× (6.0σ) from W1−W4 | stays in tier A; light-curve and distance checks still fail |
+
+Reddened SED fits of all 12 tier-A stars: `outputs/crossmatch/tierA_reddened_sed.csv`. See `docs/DAILY_LOG.md`, 12-31.

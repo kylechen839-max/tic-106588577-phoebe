@@ -31,7 +31,7 @@ BMAX = {"J2312b": (1.0, 0.011), "J2312ld": (1.0, 0.011)}
 PRIOR = {"J2218rv": {"q": (0.40, 0.006)}}
 # depth scale held at a value (sigma as in BMAX): J0459 without third light. The pair gives 0.72 of the star's light on the
 # pixels where the light curve's mean depth scale is 0.64 (S1751 is diluted by its aperture), so "whole star" is 0.64 / 0.72.
-BFIX = {"J0459b": (0.89, 0.016)}
+BFIX = {s: (0.89, 0.016) for s in ("J0459b", "J0459c", "J0459cld")}
 SCALE = {"J1419": 0.3}   # narrower eclipses: the full box reaches chi2 1430 -> 2500-3700 (12-27)
 # designation, raw suffix, adopted fit, chi2_red, fitter options (as in tierA_mesh_noise.sh)
 STARS = {
@@ -55,6 +55,14 @@ STARS = {
                 "--sector-dt 16=11.7 --sector-dt 17=10.9"),
     "J0459b": ("J045912.77+165543.8", "raw", "surface_1229",
                "--teff 13966 --distortion roche --fit-q --eccentric --phase-grid 300"),
+    # started from the J0459b optimum: held at the whole star's light (c, for ntri 5000; cld with limb darkening free),
+    # and with the depth scale free again (cfree)
+    "J0459c": ("J045912.77+165543.8", "raw", "surface_1231",
+               "--teff 13966 --distortion roche --fit-q --eccentric --phase-grid 300"),
+    "J0459cfree": ("J045912.77+165543.8", "raw", "surface_1231",
+                   "--teff 13966 --distortion roche --fit-q --eccentric --phase-grid 300"),
+    "J0459cld": ("J045912.77+165543.8", "raw", "start_1231ld",
+                 "--teff 13966 --distortion roche --fit-q --eccentric --fit-ld --phase-grid 300"),
     "J2218rv": ("J221843.61+544715.0", "raw", "surface_rv",
                 "--teff 9500 --distortion roche --fit-q --fit-alb secondary --no-smear --fit-ld --phase-grid 400 "
                 "--sector-dt 16=11.7 --sector-dt 17=10.9"),
