@@ -1703,7 +1703,7 @@ Verified: the eclipses are within about half a TESS pixel of all six targets. A 
 
 **Next.** J2209 two-component SED; J2218 errors with the velocity prior; J0459 without third light.
 
-## 2026-12-31 (daily cloud run, 08:51–12:45 UTC)
+## 2026-12-31 (daily cloud run, 08:51–12:55 UTC)
 
 **Environment.** All 8 archive hosts still blocked; no new PC results; no new commits on other branches; no reply from Kyle.
 
@@ -1725,7 +1725,7 @@ Verified: the eclipses are within about half a TESS pixel of all six targets. A 
 - SED (assumed main-sequence M₁ 5.39 M☉): R₁ 3.05, R₂ 1.34 R☉, T₂ 7,040 K, JHKW1 χ² 27.2 (19.9 with the 12-29 fit; no reddening in this check), d ratio 1.14, W4 3.42× (9.0σ), was 3.32× (8.9σ).
 - χ²_red is about 3.0. Not done: free albedo, and a fit without S71.
 
-**J2218: errors at the Gaia mass ratio.** 172 models at ntri 5000, free limb darkening, q prior 0.40 ± 0.01 (K₁ 74 km/s, M₁ 2.31 M☉ assumed). Best χ² 3834.8 (12-30: 3890.8), so the cost against q 0.56 at the same mesh is gone (3838.2).
+**J2218: errors at the Gaia mass ratio.** 172 models at ntri 5000, free limb darkening, q prior 0.40 ± 0.01 (K₁ 74 km/s, M₁ 2.31 M☉ assumed). Best χ² 3834.8 (12-30: 3890.8), level with the q 0.56 model of 12-30 at the same mesh (3838.2); that one was not searched further at ntri 5000, so this does not show that the light curve prefers 0.41.
 - incl 78.36 ± 0.13, k 0.380 ± 0.003, r_sum 0.4512 ± 0.0010, T₂/T₁ 0.7133 ± 0.0008, alb₂ 0.451 ± 0.012, u₁ 0.42 ± 0.01, u₂ 0.32 ± 0.07, third light 14%. q 0.415 ± 0.010 mostly restates the prior.
 - Linear and quadratic surfaces, and χ² cuts of 4100 and 4400, agree within 1σ. SED: R₁ 2.88, R₂ 1.09 R☉, d ratio 1.01, W4 30.9× (13.8σ).
 
