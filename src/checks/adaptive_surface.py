@@ -29,6 +29,9 @@ BOX = {"incl": 0.8, "dt0": 0.0004, "rsum": 0.004, "k": 0.012, "teffratio": 0.008
 BMAX = {"J2312b": (1.0, 0.011), "J2312ld": (1.0, 0.011)}
 # Gaussian priors in units of the raw chi2 (sigma / sqrt(chi2_red)): J2218 at the mass ratio of the Gaia K1 (q 0.40 for 2.31 Msun)
 PRIOR = {"J2218rv": {"q": (0.40, 0.006)}}
+# depth scale held at a value (sigma as in BMAX): J0459 without third light. The pair gives 0.72 of the star's light on the
+# pixels where the light curve's mean depth scale is 0.64 (S1751 is diluted by its aperture), so "whole star" is 0.64 / 0.72.
+BFIX = {"J0459b": (0.89, 0.016)}
 SCALE = {"J1419": 0.3}   # narrower eclipses: the full box reaches chi2 1430 -> 2500-3700 (12-27)
 # designation, raw suffix, adopted fit, chi2_red, fitter options (as in tierA_mesh_noise.sh)
 STARS = {
@@ -50,7 +53,9 @@ STARS = {
     "J2218ld": ("J221843.61+544715.0", "raw", "start_ldfree",
                 "--teff 9500 --distortion roche --fit-q --fit-alb secondary --no-smear --fit-ld --phase-grid 400 "
                 "--sector-dt 16=11.7 --sector-dt 17=10.9"),
-    "J2218rv": ("J221843.61+544715.0", "raw", "start_rv",
+    "J0459b": ("J045912.77+165543.8", "raw", "surface_1229",
+               "--teff 13966 --distortion roche --fit-q --eccentric --phase-grid 300"),
+    "J2218rv": ("J221843.61+544715.0", "raw", "surface_rv",
                 "--teff 9500 --distortion roche --fit-q --fit-alb secondary --no-smear --fit-ld --phase-grid 400 "
                 "--sector-dt 16=11.7 --sector-dt 17=10.9"),
     "J0459ld": ("J045912.77+165543.8", "raw", "start_ldfree",
@@ -117,7 +122,8 @@ def main():
             # weighted surface around the low-chi2 models, optimum bounded by a trust radius (in box units)
             nf = len(free)
             bm, bs = BMAX.get(star, (np.inf, 1))
-            C = C + np.array([scale_penalty(f, z, bm, bs) ** 2 for f in F])   # rank models with the limit included
+            fix = (lambda f: (depth_scale(f, z) - BFIX[star][0]) / BFIX[star][1]) if star in BFIX else (lambda f: 0.0)
+            C = C + np.array([scale_penalty(f, z, bm, bs) ** 2 + fix(f) ** 2 for f in F])   # rank models with the limit included
             g = np.argsort(C)[:min(90, max(2 * nf + 6, 2 * n // 3))]
             w = np.exp(-(C[g] - C[g[0]]) / (2 * max(np.median(C[g[:nf + 4]]) - C[g[0]], 20)))
             w = np.maximum(w, 0.05)
@@ -131,7 +137,7 @@ def main():
                 mod = (features(x[None], quad) @ B)[0]
                 pri = [(mid[i] + box[i] * x[i] - PRIOR[star][p][0]) / PRIOR[star][p][1]
                        for i, p in enumerate(free) if p in PRIOR.get(star, {})]
-                return np.r_[affine_resid(mod, z), pri, scale_penalty(mod, z, bm, bs), 2e4 * max(0.0, fill(x) - 1.005)]
+                return np.r_[affine_resid(mod, z), pri, fix(mod), scale_penalty(mod, z, bm, bs), 2e4 * max(0.0, fill(x) - 1.005)]
             # limb darkening and albedo stay within [0, 1]
             unit = np.array([p in ("u1", "u2", "alb1", "alb2") for p in free])
             low = np.where(unit, (0.0 - mid) / box, -np.inf)
@@ -162,6 +168,8 @@ def main():
         rnd += 1
         zr, _, Fr, Cr = load(pat.replace("r*", f"r{rnd - 1:02d}*"))
         c = Cr + np.array([scale_penalty(f, zr, *BMAX.get(star, (np.inf, 1))) ** 2 for f in Fr])
+        if star in BFIX:
+            c = c + np.array([((depth_scale(f, zr) - BFIX[star][0]) / BFIX[star][1]) ** 2 for f in Fr])
         med = float(np.median(c))   # compare round medians: a single lucky low point must not stop the search
         trust = float(np.clip(trust * (1.4 if med < last_med else 0.6), 0.3, 2.0))
         last_med = med
