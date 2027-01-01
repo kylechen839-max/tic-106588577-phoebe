@@ -28,10 +28,12 @@ BOX = {"incl": 0.8, "dt0": 0.0004, "rsum": 0.004, "k": 0.012, "teffratio": 0.008
 # largest allowed depth scale and its unscaled sigma (0.03 / sqrt(chi2_red)): the binary can't outshine the target (12-30)
 BMAX = {"J2312b": (1.0, 0.011), "J2312ld": (1.0, 0.011)}
 # Gaussian priors in units of the raw chi2 (sigma / sqrt(chi2_red)): J2218 at the mass ratio of the Gaia K1 (q 0.40 for 2.31 Msun)
-PRIOR = {"J2218rv": {"q": (0.40, 0.006)}}
+# J0739lo / hi: radius ratio held away from the optimum, to look for a second minimum as in J0459 (2027-01-01)
+PRIOR = {"J2218rv": {"q": (0.40, 0.006)}, "J0739lo": {"k": (0.38, 0.003)}, "J0739hi": {"k": (0.56, 0.003)}}
 # depth scale held at a value (sigma as in BMAX): J0459 without third light. The pair gives 0.72 of the star's light on the
 # pixels where the light curve's mean depth scale is 0.64 (S1751 is diluted by its aperture), so "whole star" is 0.64 / 0.72.
-BFIX = {s: (0.89, 0.016) for s in ("J0459b", "J0459c", "J0459cld")}
+BFIX = {s: (0.89, 0.016) for s in ("J0459b", "J0459c", "J0459cld", "J0459albw")}
+BFIX["J0459no71w"] = (0.87, 0.026)   # the same light without sector 71 (chi2_red 1.2)
 SCALE = {"J1419": 0.3}   # narrower eclipses: the full box reaches chi2 1430 -> 2500-3700 (12-27)
 # designation, raw suffix, adopted fit, chi2_red, fitter options (as in tierA_mesh_noise.sh)
 STARS = {
@@ -63,6 +65,25 @@ STARS = {
                    "--teff 13966 --distortion roche --fit-q --eccentric --phase-grid 300"),
     "J0459cld": ("J045912.77+165543.8", "raw", "start_1231ld",
                  "--teff 13966 --distortion roche --fit-q --eccentric --fit-ld --phase-grid 300"),
+    # albedo of the secondary free; sector 71 left out (2027-01-01)
+    "J0459alb": ("J045912.77+165543.8", "raw", "start_alb",
+                 "--teff 13966 --distortion roche --fit-q --eccentric --fit-alb secondary --phase-grid 300"),
+    "J0459no71": ("J045912.77+165543.8", "raw_noS71", "surface_1231n5000",
+                  "--teff 13966 --distortion roche --fit-q --eccentric --phase-grid 300"),
+    # the two above, held at the whole star's light: freed, both ask for depth scales above it (1.09 and 1.16)
+    "J0459albw": ("J045912.77+165543.8", "raw", "start_alb",
+                  "--teff 13966 --distortion roche --fit-q --eccentric --fit-alb secondary --phase-grid 300"),
+    "J0459no71w": ("J045912.77+165543.8", "raw_noS71", "surface_1231n5000",
+                   "--teff 13966 --distortion roche --fit-q --eccentric --phase-grid 300"),
+    "J2209hotecc": ("J220912.52+582025.0", "raw_noS17", "start_hotecc",
+                    "--teff 6800 --distortion roche --eccentric --fit-q --fit-ld --phase-grid 300"),
+    # T1 from the reddened SED (12-31), circular, limb darkening free
+    "J2209hot": ("J220912.52+582025.0", "raw_noS17", "start_hot",
+                 "--teff 6800 --distortion roche --fit-q --fit-ld --phase-grid 300"),
+    "J0739lo": ("J073937.23-363011.8", "raw", "start_lok",
+                "--teff 13856 --distortion roche --fit-q --phase-grid 300"),
+    "J0739hi": ("J073937.23-363011.8", "raw", "start_hik",
+                "--teff 13856 --distortion roche --fit-q --phase-grid 300"),
     "J2218rv": ("J221843.61+544715.0", "raw", "surface_rv",
                 "--teff 9500 --distortion roche --fit-q --fit-alb secondary --no-smear --fit-ld --phase-grid 400 "
                 "--sector-dt 16=11.7 --sector-dt 17=10.9"),
@@ -132,6 +153,7 @@ def main():
             bm, bs = BMAX.get(star, (np.inf, 1))
             fix = (lambda f: (depth_scale(f, z) - BFIX[star][0]) / BFIX[star][1]) if star in BFIX else (lambda f: 0.0)
             C = C + np.array([scale_penalty(f, z, bm, bs) ** 2 + fix(f) ** 2 for f in F])   # rank models with the limit included
+            C = C + sum(((V[:, free.index(p)] - m) / sg) ** 2 for p, (m, sg) in PRIOR.get(star, {}).items())
             g = np.argsort(C)[:min(90, max(2 * nf + 6, 2 * n // 3))]
             w = np.exp(-(C[g] - C[g[0]]) / (2 * max(np.median(C[g[:nf + 4]]) - C[g[0]], 20)))
             w = np.maximum(w, 0.05)
