@@ -1497,3 +1497,11 @@ Eclipse centroids are within ~6″ of all targets (one J0459 sector 9 ± 5″). 
 | J2239 | 12-13 "4.8σ" used a photosphere that is too bright | 2.2× (6.0σ) from W1−W4 | stays in tier A; light-curve and distance checks still fail |
 
 Reddened SED fits of all 12 tier-A stars: `outputs/crossmatch/tierA_reddened_sed.csv`. See `docs/DAILY_LOG.md`, 12-31.
+
+### Robustness checks (01-01; no adopted value changes)
+
+| Star | Test | Result | Status |
+|---|---|---|---|
+| J0459 | secondary albedo free; sector 71 left out (ntri 1500, whole star's light) | k 0.444 ± 0.011 and 0.43–0.45, q 0.179 ± 0.012 and 0.155–0.158; adopted 0.453 ± 0.014 and 0.177 ± 0.010 | light curve done; most misfit is in S71 (χ²_red 1.25 without it) |
+| J0739 | radius ratio pulled to 0.38 and 0.56 | both slide back toward 0.463; χ² 1604 and 1686 against 1506 | no second minimum found |
+| J2209 | T₁ 6800 K, detached | stops at the Roche limit; best χ² 2258 (1724 at 3350 K) | needs a near-contact model |

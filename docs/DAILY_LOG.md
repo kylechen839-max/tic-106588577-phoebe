@@ -1750,3 +1750,45 @@ Verified: the eclipses are within about half a TESS pixel of all six targets. A 
 **Tools.** `response_surface_sample.py`: `PRIOR=name:mean:sigma`, `BFIX=value:sigma`. `adaptive_surface.py`: `BFIX`.
 
 **Next.** J2209 light curve with T₁ 6,000–7,000 K; J0459 with free albedo and without S71; check J0739 and J1419 for a similar second minimum.
+
+## 2027-01-01 (daily cloud run, 08:51–13:00 UTC)
+
+**Environment.** All 8 archive hosts still blocked; no new PC results; no new commits on other branches; no reply from Kyle. `.venv-phoebe` was missing and was rebuilt.
+
+All fits below use ntri 1500, so their χ² compare only with other ntri 1500 runs on the same data.
+
+**J0459: the 12-31 solution holds.**
+
+| J0459 | Depth scale | χ² (best real model) | incl (deg) | k | q | T₂/T₁ |
+|---|---|---|---|---|---|---|
+| adopted 12-31 (ntri 5000) | 0.95 | 2468.5 | 62.93 ± 0.20 | 0.453 ± 0.014 | 0.177 ± 0.010 | 0.504 ± 0.010 |
+| 12-31, depth free, default albedo | 0.90 | 2458.8 | 63.12 ± 0.11 | 0.488 ± 0.006 | 0.207 ± 0.006 | 0.517 ± 0.004 |
+| albedo free, whole star's light | 0.97 | 2464.8 | 63.17 +0.17/−0.21 | 0.444 ± 0.011 | 0.179 +0.011/−0.013 | 0.487 ± 0.008 |
+| albedo free, depth free | 1.09 | 2408.4 | 62.57 | 0.403 | 0.133 | 0.490 |
+| no S71, whole star's light | 0.96 | 771.8 (624 bins) | 62.90 +0.11/−0.14 | 0.429 +0.011/−0.004 | 0.155 ± 0.005 | 0.500 +0.011/−0.004 |
+| no S71, depth free | 1.16 | 753.7 (624 bins) | 62.24 | 0.389 | 0.112 | 0.507 |
+
+- Rows without errors are single best models. "Whole star's light" holds the depth scale at 0.89 ± 0.03 (0.87 ± 0.03 without S71).
+- Verified: the albedo runs to its limit of 1 and gains nothing once the depth is held. The two depth-free fits are rejected because they need 1.2–1.3 times the star's light.
+- Without S71, a linear surface gives k 0.446 ± 0.012 and q 0.158 ± 0.007. The quadratic one has 27% of its k samples near the edge of the sampled range, so its k error is too small.
+- χ²_red is about 1.25 without S71 and about 3.0 with it, so S71 carries most of the misfit. Its points are the most numerous and the most precise; the cause is not known.
+- The sampling chains are shorter than 50 autocorrelation times, so the errors are approximate.
+
+**J0739: no second minimum found.** The radius ratio was pulled to 0.38 and to 0.56 with a prior (583 and 596 models), as a test for the kind of local minimum J0459 had.
+- From the low side it moved back to k 0.44 (best χ² 1603.8), from the high side to 0.49 (1685.6). The adopted fit has 1506.3 at k 0.463.
+
+**J2209: a 6,800 K star does not rescue the detached model.**
+
+| J2209 | χ² | incl | k | q | u₁, u₂ |
+|---|---|---|---|---|---|
+| 3350 K, eccentric, linear limb darkening 0.7 (12-29) | 1724.4 | 86.4 | 0.932 | 1.38 | fixed |
+| 6800 K, eccentric, free limb darkening | 2258.2 | 85.9 | 0.926 | 1.39 | 0.43, 0.74 |
+| 6800 K, circular, free limb darkening | 4935.8 | 86.1 | 0.909 | 1.38 | 0.21, 0.17 |
+
+- Both 6,800 K fits stopped early: every new model overflowed its Roche lobe, so neither is converged (65 and 34 models).
+- u₁ + u₂ = 1.17 is above 1, which is unphysical.
+- Inferred: the pair is nearly in contact, and the detached model is the wrong shape at either temperature. T₁ still rests on the reddened SED.
+
+**Tools.** `adaptive_surface.py`: priors now count when models are ranked; new entries for the runs above.
+
+**Next.** J1419 second-minimum test (k away from 0.512); J2209 near-contact model; what is wrong with S71 in J0459.
