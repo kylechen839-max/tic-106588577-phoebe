@@ -35,7 +35,7 @@ PRIOR = {"J2218rv": {"q": (0.40, 0.006)}, "J0739lo": {"k": (0.38, 0.003)}, "J073
 # pixels where the light curve's mean depth scale is 0.64 (S1751 is diluted by its aperture), so "whole star" is 0.64 / 0.72.
 BFIX = {s: (0.89, 0.016) for s in ("J0459b", "J0459c", "J0459cld", "J0459albw")}
 BFIX["J0459no71w"] = (0.87, 0.026)   # the same light without sector 71 (chi2_red 1.2)
-SCALE = {"J1419": 0.3, "J1419k65": 0.4, "J1419k90": 0.4, **{"J2209" + t: 1.5 for t in ("sd1a", "sd2a", "sd1cool", "sd1hot", "sd1ld")}}   # narrower eclipses: the full box reaches chi2 1430 -> 2500-3700 (12-27)
+SCALE = {"J1419": 0.3, "J1419k65": 0.4, "J1419k90": 0.4, **{"J2209" + t: 1.5 for t in ("sd1a", "sd2a", "sd1cool", "sd1hot", "sd1ld", "sd1m", "sd1t50")}}   # narrower eclipses: the full box reaches chi2 1430 -> 2500-3700 (12-27)
 # designation, raw suffix, adopted fit, chi2_red, fitter options (as in tierA_mesh_noise.sh)
 STARS = {
     "J0739": ("J073937.23-363011.8", "raw", "persectorffi_gteff2", "--teff 13856 --distortion roche --fit-q"),
@@ -93,6 +93,15 @@ STARS = {
                     "--teff 10000 --geometry sd1 --fit-alb both --fit-ld --phase-grid 300"),
     "J2209sd1ld": ("J220912.52+582025.0", "raw_noS17", "start_sd1bnold",
                    "--teff 6800 --ld 0.4 --geometry sd1 --fit-alb both --phase-grid 300"),
+    # sd1 from the mass ratio (~2.4) that 3350 K and 10000 K found, at 6800 K and 5000 K, and both ends on a finer mesh
+    "J2209sd1m": ("J220912.52+582025.0", "raw_noS17", "start_sd1m",
+                "--teff 6800 --geometry sd1 --fit-alb both --fit-ld --phase-grid 300"),
+    "J2209sd1t50": ("J220912.52+582025.0", "raw_noS17", "start_sd1m",
+                "--teff 5000 --geometry sd1 --fit-alb both --fit-ld --phase-grid 300"),
+    "J2209sd1c5": ("J220912.52+582025.0", "raw_noS17", "start_sd1c",
+                "--teff 3350 --geometry sd1 --fit-alb both --fit-ld --phase-grid 300"),
+    "J2209sd1h5": ("J220912.52+582025.0", "raw_noS17", "start_sd1h",
+                "--teff 10000 --geometry sd1 --fit-alb both --fit-ld --phase-grid 300"),
     "J2209ecca": ("J220912.52+582025.0", "raw_noS17", "start_eccalb",
                   "--teff 6800 --distortion roche --eccentric --fit-q --fit-alb both --fit-ld --phase-grid 300"),
     # J1419 from larger, partially eclipsing companions: a second minimum? (2027-01-02)

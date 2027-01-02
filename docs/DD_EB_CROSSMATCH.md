@@ -1505,3 +1505,13 @@ Reddened SED fits of all 12 tier-A stars: `outputs/crossmatch/tierA_reddened_sed
 | J0459 | secondary albedo free; sector 71 left out (ntri 1500, whole star's light) | k 0.444 ± 0.011 and 0.43–0.45, q 0.179 ± 0.012 and 0.155–0.158; adopted 0.453 ± 0.014 and 0.177 ± 0.010 | light curve done; most misfit is in S71 (χ²_red 1.25 without it) |
 | J0739 | radius ratio pulled to 0.38 and 0.56 | both slide back toward 0.463; χ² 1604 and 1686 against 1506 | no second minimum found |
 | J2209 | T₁ 6800 K, detached | stops at the Roche limit; best χ² 2258 (1724 at 3350 K) | needs a near-contact model |
+
+### J2209 semi-detached model and remaining checks (01-02)
+
+| Star | Result | χ² | Status |
+|---|---|---|---|
+| J2209 | hotter star fills its Roche lobe: incl 85.1–86.1, k 1.04–1.19, q 1.8–2.5, T₂/T₁ 0.82–0.92 (ranges over T₁ 3350–10,000 K) | 1255.6–1430.3 for 1258 bins; detached 1724.4, cooler star filling 2191.4 | geometry type settled; masses, radii and distance wait for T₁ |
+| J0459 | sector 71 misfit is a smooth out-of-eclipse pattern of ~0.6 mmag | 1342 of 2468.5 | adopted values unchanged |
+| J1419 | no second solution found at larger k | 2067 near k 0.52 when stopped, ~185,700 near k 0.9; adopted 1519 | adopted values unchanged |
+
+Figure: `outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_lobe_filling.png`. W4 excess ratios did not change today.

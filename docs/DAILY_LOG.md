@@ -1792,3 +1792,49 @@ All fits below use ntri 1500, so their χ² compare only with other ntri 1500 ru
 **Tools.** `adaptive_surface.py`: priors now count when models are ranked; new entries for the runs above.
 
 **Next.** J1419 second-minimum test (k away from 0.512); J2209 near-contact model; what is wrong with S71 in J0459.
+
+## 2027-01-02 (daily cloud run, 08:51–13:00 UTC)
+
+**Environment.** All 8 archive hosts still blocked; no new PC results; no new commits on other branches; no reply from Kyle.
+
+**J2209: a semi-detached model fits to the noise.** The hotter star (star 1) fills its Roche lobe; circular orbit, both albedos and limb darkening free, depth scale free (0.09–0.10 throughout). 1258 bins.
+
+| Model | T₁ (K) | ntri | Models | Best χ² | incl | k | q | T₂/T₁ | alb₁, alb₂ | u₁, u₂ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **hotter star fills its lobe** | 3350 | 1500 | 433 | **1255.6** | 86.06 | 1.175 | 2.38 | 0.923 | 0.12, 0.27 | 0.11, 0.85 |
+| same | 3350 | 5000 | 101 | 1262.2 | 86.01 | 1.162 | 2.32 | 0.922 | 0.16, 0.31 | 0.14, 0.84 |
+| same | 5000 | 1500 | 422 | 1291.6 | 85.52 | 1.114 | 2.11 | 0.897 | 0.00, 0.24 | 0.12, 0.87 |
+| same | 6800 | 1500 | 378 | 1430.3 | 85.07 | 1.037 | 1.82 | 0.874 | 0.00, 0.27 | 0.08, 0.86 |
+| same, started at q 2.4 | 6800 | 1500 | 422 | 1431.1 | 85.24 | 1.073 | 1.92 | 0.873 | 0.00, 0.25 | 0.08, 0.92 |
+| same, limb darkening fixed at 0.4 | 6800 | 1500 | 443 | 1686.6 | 85.49 | 1.004 | 1.79 | 0.889 | 0.00, 0.65 | fixed |
+| same | 10,000 | 1500 | 442 | 1309.5 | 86.12 | 1.186 | 2.49 | 0.825 | 1.00, 0.76 | 0.12, 0.79 |
+| same | 10,000 | 5000 | 87 | 1315.8 | 86.01 | 1.189 | 2.51 | 0.825 | 1.00, 0.77 | 0.13, 0.77 |
+| cooler star fills its lobe | 6800 | 1500 | 450 | 2191.4 | 88.59 | 1.025 | 0.71 | 0.909 | 0.00, 0.88 | 0.97, 0.64 |
+| detached, eccentric, LD and albedo fixed (12-29) | 3350 | 1500 | 287 | 1724.4 | 86.4 | 0.932 | 1.38 | | fixed | fixed |
+| detached, eccentric, LD and albedo free | 6800 | 1500 | 42+ | 2587.6 | | | | | | |
+
+- Verified: the lobe-filling model beats the detached one by 469 in χ² at 3350 K with a circular orbit, though it also has free limb darkening and albedo. The same geometry type wins at all four temperatures, and the fine mesh agrees with the coarse one.
+- Statistical errors at fixed T₁ 3350 K (quadratic surface, error scale 1.05): incl 85.93 ± 0.20, k 1.165 ± 0.008, q 2.34 ± 0.05, T₂/T₁ 0.923 ± 0.001. The spread with T₁ is far larger, so quote ranges: incl 85.1–86.1, k 1.04–1.19, q 1.8–2.5. Chains are about 50 autocorrelation times or shorter, so these errors are approximate.
+- Radii: lobe filler 0.30–0.33 a, the other star 0.34–0.36 a, at 78–80% of its lobe.
+- χ² is lowest at 3350 K, but this does not measure T₁: 10,000 K is only 54 worse, 6800 K is 175 worse, and the 12-31 SED excludes 3350 K for the blended light as a whole. The pair's own T₁ needs a spectrum.
+- Odd: the lobe filler is the hotter and less massive star, u₁ is low and u₂ high, and at 10,000 K alb₁ sits at its limit of 1. Spots or a hot spot could be absorbed into these. Not tested.
+- The last detached run (free albedo, 6800 K) again stopped at the Roche limit and is not converged.
+
+**J0459 sector 71** (adopted model, ntri 5000, 208 bins per sector).
+
+| Sector | χ² | Timing offset (min) | Raw-residual χ² before → after removing a 1.0-d signal |
+|---|---|---|---|
+| S43 | 219 | −0.47 ± 0.14 | 331 → 317 |
+| S44 | 582 | −1.13 ± 0.22 | 719 → 315 |
+| S71 | 1342 | +0.93 ± 0.26 | 1482 → 1148 |
+| S1751 | 325 | +4.1 ± 1.8 | 369 → 506 |
+
+- The timing offsets lower the total only from 2468.5 to 2300.7. Most of the misfit is a smooth out-of-eclipse pattern of about 0.6 mmag.
+- Periods of 0.9 and 1.1 d do not work for S44 (691, 703), so its extra misfit is a 1-day signal (inferred: scattered light). S71 is only partly explained (controls 1547, 1399). The orbit is 1.0227 d, so the two are hard to separate within one sector.
+- The geometry is unaffected (01-01 test without S71).
+
+**J1419: no second solution found.** From k 0.65 the fit slid back to k 0.52 (χ² 2067 and falling when stopped; adopted 1519 at k 0.512). Held near k 0.9 it stays at about 185,700. Smaller k was not run: the depth scale is already 0.95–1.0, so a smaller star would leave too little light for the eclipse depth (inferred).
+
+**Tools.** `fit_per_sector_dilution.py`: `--fit-alb both` works with the lobe-filling geometries. New: `j2209_lobe_filling.py`, `j0459_s71_time_split.py`, `sector_shift_gain.py`.
+
+**Next.** The light curves of the tier-A per-sector set are done as far as the data allow. J2209 needs BP/RP and a spectrum; J2312 and J2218 need the blocked archives.
