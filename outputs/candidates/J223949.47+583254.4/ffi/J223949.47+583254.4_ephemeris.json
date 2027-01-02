@@ -1,0 +1,36 @@
+{
+  "designation": "J223949.47+583254.4",
+  "catalog_period": 3.0924377369364366,
+  "period": 3.09238052674553,
+  "t0": 1778.892371522929,
+  "odd_even_sigma": 0.7050291266568988,
+  "odd_depth": 0.3329374871776054,
+  "even_depth": 0.3345395419169888,
+  "phase05_dip_over_primary": 0.2162412157807997,
+  "sectors": [
+    16,
+    17,
+    24
+  ],
+  "authors": [
+    "FFI-S3"
+  ],
+  "n_points": 3468,
+  "n_bins": 154,
+  "oot_flux": 1.0091947025036714,
+  "primary_depth": 0.3680866958243326,
+  "secondary_depth": 0.07949585641463797,
+  "raw_rms": 0.031178158260900837,
+  "eclipses": {
+    "phase1": 0.0011903567864177678,
+    "phase2": 0.5029413378397036,
+    "depth1": 0.33657323223920854,
+    "depth2": 0.10599745499074742,
+    "halfwidth1": 0.08083140877598152,
+    "halfwidth2": 0.09006928406466513,
+    "secondary_detected": true,
+    "continuum_amplitude": 0.060839463270658145,
+    "profile_noise": 0.0009897503709822167
+  },
+  "ecosw_estimate": 0.004620242674469296
+}

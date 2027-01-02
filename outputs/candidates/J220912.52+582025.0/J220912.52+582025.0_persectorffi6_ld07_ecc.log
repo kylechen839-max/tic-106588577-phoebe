@@ -1,0 +1,7 @@
+Connection to online passbands at https://tables.phoebe-project.org could not be established.  Check your internet connection or try again later (can manually call phoebe.list_online_passbands(refresh=True) to retry).  If the problem persists and you're using a Mac, you may need to update openssl (see https://phoebe-project.org/help/faq). Original error from urlopen: URLError <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+=== J220912.52+582025.0 per-sector dilution fit: sectors [16, 24, 56, 57, 76, 77, 83, 84], 1258 sector-bins, 1878 model phases, Teff1=3350, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw'], cadence (min) {16: 30.0, 24: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16, 24], ld linear 0.7 (primary None, secondary None), sector dt (min) [], start outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_persector_persectorffi5_ld07_ecc_partial.json
+  start: chi2 per-sector 5407.6, common 9512.4 (1258 bins)
+  eval 25: best chi2 5399.1
+  eval 50: best chi2 5399.1
+  eval 75: best chi2 5396.0
+  eval 100: best chi2 5377.7

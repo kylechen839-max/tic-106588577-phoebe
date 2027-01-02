@@ -1,0 +1,12 @@
+Connection to online passbands at https://tables.phoebe-project.org could not be established.  Check your internet connection or try again later (can manually call phoebe.list_online_passbands(refresh=True) to retry).  If the problem persists and you're using a Mac, you may need to update openssl (see https://phoebe-project.org/help/faq). Original error from urlopen: URLError <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>
+J220912.52+582025.0: per-sector timing scan, model from outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_persector_persectorffi6_ld07_ecc_final.json
+  S16: chi2 367.7 -> 276.3 at dt -3.90 min (1sig -4.3..-3.4); primary 53.6 -> 39.3; secondary 66.7 -> 42.9; ingress/egress mean resid -1.30/+0.95 -> -0.27/-0.22
+  S24: chi2 322.5 -> 278.8 at dt -2.30 min (1sig -3.2..-2.1); primary 51.7 -> 44.7; secondary 44.1 -> 39.1; ingress/egress mean resid +0.14/+2.31 -> +0.88/+1.57
+  S56: chi2 520.5 -> 496.5 at dt -1.40 min (1sig -1.6..-1.2); primary 120.6 -> 118.0; secondary 100.5 -> 95.2; ingress/egress mean resid +0.78/+2.16 -> +1.54/+1.41
+  S57: chi2 1012.4 -> 1001.3 at dt -0.30 min (1sig -0.9..-0.1); primary 322.1 -> 322.7; secondary 219.1 -> 215.9; ingress/egress mean resid +1.78/+2.01 -> +2.09/+1.68
+  S76: chi2 1071.0 -> 1050.8 at dt +0.80 min (1sig +0.7..+1.0); primary 344.1 -> 337.4; secondary 198.9 -> 197.6; ingress/egress mean resid +2.66/+0.78 -> +1.94/+1.48
+  S77: chi2 618.9 -> 596.0 at dt +0.70 min (1sig +0.6..+1.5); primary 164.1 -> 160.0; secondary 86.3 -> 79.2; ingress/egress mean resid +2.25/+0.73 -> +1.80/+1.20
+  S83: chi2 740.5 -> 733.4 at dt +0.80 min (1sig +0.2..+1.0); primary 212.6 -> 210.8; secondary 137.6 -> 138.5; ingress/egress mean resid +2.44/+1.20 -> +1.87/+1.81
+  S84: chi2 693.9 -> 687.2 at dt +0.80 min (1sig +0.2..+1.1); primary 186.6 -> 184.9; secondary 112.7 -> 115.8; ingress/egress mean resid +2.51/+0.63 -> +1.98/+1.21
+  linear fit to shifts: dT0 +0.60 min, dP +2.812e-06 +/- 2.2e-07 d (chi2 14.5 for 8 sectors)
+  wrote /home/claude/tic-106588577-phoebe/outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_timing_persectorffi6_ld07_ecc_final.json

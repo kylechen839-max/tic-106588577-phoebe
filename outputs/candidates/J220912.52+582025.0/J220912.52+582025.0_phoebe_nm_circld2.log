@@ -1,0 +1,13 @@
+=== J220912.52+582025.0 per-sector dilution fit: sectors [16, 24, 56, 57, 76, 77, 83, 84], 1258 sector-bins, 206 model phases, Teff1=3350, l3=0.0, scale prior None, roche, detached, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'q', 'u1', 'u2'], cadence (min) {16: 30.0, 24: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16, 24], ld linear 0.7 (primary None, secondary None), sector dt (min) [], start /tmp/detld.json
+  start: chi2 per-sector 1979.2, common 6145.5 (1258 bins)
+  eval 25: best chi2 1979.2
+  eval 50: best chi2 1867.7
+  eval 75: best chi2 1786.2
+  eval 100: best chi2 1786.2
+  eval 125: best chi2 1785.0
+  eval 150: best chi2 1785.0
+  eval 175: best chi2 1784.8
+  eval 200: best chi2 1784.8
+  eval 225: best chi2 1784.8
+  done: chi2 per-sector 1778.8 (red 1.44), common 5943.1 (red 4.76); depth scales S16 0.989, S24 0.934, S56 1.062, S57 1.014, S76 1.048, S77 0.971, S83 0.975, S84 1.008
+  params {'incl': np.float64(86.4865), 'dt0': np.float64(0.0005), 'rsum': np.float64(0.67011), 'k': np.float64(0.94337), 'teffratio': np.float64(0.92206), 'q': np.float64(1.49668), 'u1': np.float64(0.16725), 'u2': np.float64(0.94986)}; mean b 0.099

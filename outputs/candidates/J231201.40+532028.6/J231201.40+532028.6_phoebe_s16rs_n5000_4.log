@@ -1,0 +1,16 @@
+=== J231201.40+532028.6 per-sector dilution fit: sectors [16, 17, 57], 649 sector-bins, 649 model phases, Teff1=9932, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {16: 30.0, 17: 30.0, 57: 3.3}, smeared [], ld quadratic 0.10,0.30 (primary None, secondary None), sector dt (min) ['16=-4.0'], start outputs/candidates/J231201.40+532028.6/J231201.40+532028.6_persector_s16fit.json
+  design 1/1000: chi2 4938.5
+  design 2/1000: chi2 5079.5
+  design 3/1000: chi2 4964.9
+  design 4/1000: chi2 4810.6
+  design 5/1000: chi2 4963.5
+  design 6/1000: chi2 4832.5
+  design 7/1000: chi2 4812.1
+  design 8/1000: chi2 4811.9
+  design 9/1000: chi2 4849.6
+  design 10/1000: chi2 4782.4
+  design 11/1000: chi2 5198.4
+  design 12/1000: chi2 4875.1
+  design 13/1000: chi2 4785.4
+  design 14/1000: chi2 4786.7
+  design 15/1000: chi2 5198.2

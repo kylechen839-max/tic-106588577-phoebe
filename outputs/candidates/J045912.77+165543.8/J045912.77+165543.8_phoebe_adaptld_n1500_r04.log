@@ -1,0 +1,23 @@
+=== J045912.77+165543.8 per-sector dilution fit: sectors [43, 44, 71, 1751], 832 sector-bins, 306 model phases, Teff1=13966, l3=0.0, scale prior None, roche, detached, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q', 'u1', 'u2'], cadence (min) {43: 10.0, 44: 10.0, 71: 3.3, 1751: 3.3}, smeared [43, 44], ld linear None (primary None, secondary None), sector dt (min) [], start /home/claude/tic-106588577-phoebe/outputs/candidates/J045912.77+165543.8/J045912.77+165543.8_persector_start_ldfree.json
+  design 1/11: failed (ValueError) at [63.12194, 0.00073, 0.55139, 0.76819, 0.5753, -0.00022, 0.00207, 0.46977, 0.42426, -0.12478]
+  design 2/11: failed (ValueError) at [63.12412, 0.00066, 0.55066, 0.76678, 0.57863, -0.00021, 0.00189, 0.47717, 0.37216, -0.09296]
+  design 3/11: failed (ValueError) at [63.20532, 0.00073, 0.55114, 0.76055, 0.57421, -4e-05, 0.00181, 0.47043, 0.43253, -0.01132]
+  design 4/11: failed (ValueError) at [63.04668, 0.00057, 0.55129, 0.76008, 0.56927, -0.00042, 0.002, 0.47117, 0.36291, -0.30468]
+  design 5/11: failed (ValueError) at [63.14143, 0.0008, 0.55085, 0.77936, 0.58143, -0.00045, 0.00264, 0.48278, 0.41369, -0.03911]
+  design 6/11: failed (ValueError) at [63.17831, 0.00096, 0.55138, 0.76495, 0.56552, -0.00077, 0.00177, 0.48633, 0.41362, -0.25661]
+  design 7/11: failed (ValueError) at [62.84907, 0.00093, 0.55212, 0.77372, 0.57672, -0.00061, 0.00266, 0.49301, 0.29991, -0.31959]
+  design 8/11: failed (ValueError) at [63.10664, 0.00076, 0.54898, 0.77874, 0.57759, -0.00057, 0.00265, 0.4918, 0.3896, -0.2298]
+  design 9/11: failed (ValueError) at [62.95992, 0.00095, 0.55367, 0.75635, 0.57703, -0.00035, 0.00236, 0.4466, 0.40515, -0.12767]
+  design 10/11: failed (ValueError) at [63.07932, 0.00055, 0.55237, 0.77629, 0.57383, -0.00032, 0.00227, 0.47425, 0.45287, -0.20651]
+  design 11/11: failed (ValueError) at [63.16837, 0.00067, 0.55055, 0.76699, 0.57363, -0.00017, 0.00157, 0.50425, 0.35327, -0.13534]
+=== J045912.77+165543.8 per-sector dilution fit: sectors [43, 44, 71, 1751], 832 sector-bins, 306 model phases, Teff1=13966, l3=0.0, scale prior None, roche, detached, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q', 'u1', 'u2'], cadence (min) {43: 10.0, 44: 10.0, 71: 3.3, 1751: 3.3}, smeared [43, 44], ld linear None (primary None, secondary None), sector dt (min) [], start /home/claude/tic-106588577-phoebe/outputs/candidates/J045912.77+165543.8/J045912.77+165543.8_persector_start_ldfree.json
+  design 1/10: chi2 2526.6
+  design 2/10: chi2 2594.3
+  design 3/10: chi2 2566.6
+  design 4/10: chi2 2600.3
+  design 5/10: chi2 2720.8
+  design 6/10: chi2 2678.4
+  design 7/10: chi2 2596.7
+  design 8/10: chi2 2585.5
+  design 9/10: chi2 2583.8
+  design 10/10: chi2 2662.6

@@ -1,0 +1,9 @@
+=== J033226.58+520357.1 per-sector dilution fit: sectors [18, 59, 86], 465 sector-bins, 775 model phases, Teff1=10465, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {18: 30.0, 59: 3.3, 86: 3.3}, smeared [18], ld linear None (primary None, secondary None), sector dt (min) [], start outputs/candidates/J033226.58+520357.1/J033226.58+520357.1_persector_kbigF_start.json
+=== J033226.58+520357.1 per-sector dilution fit: sectors [18, 59, 86], 465 sector-bins, 775 model phases, Teff1=10465, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {18: 30.0, 59: 3.3, 86: 3.3}, smeared [18], ld linear None (primary None, secondary None), sector dt (min) [], start outputs/candidates/J033226.58+520357.1/J033226.58+520357.1_persector_kbigF_start.json
+  start: chi2 per-sector 437113.9, common 437995.4 (465 bins)
+  eval 25: best chi2 123171.0
+  eval 50: best chi2 79100.6
+  eval 75: best chi2 61771.8
+  eval 100: best chi2 20673.9
+  done: chi2 per-sector 20673.9 (red 45.84), common 22493.5 (red 49.44); depth scales S18 1.003, S59 0.999, S86 0.998
+  params {'incl': np.float64(90.02052), 'dt0': np.float64(-0.00225), 'rsum': np.float64(0.42471), 'k': np.float64(6.00133), 'teffratio': np.float64(0.433), 'ecosw': np.float64(-0.00933), 'esinw': np.float64(-0.08971), 'q': np.float64(1.27733)}; mean b 0.214

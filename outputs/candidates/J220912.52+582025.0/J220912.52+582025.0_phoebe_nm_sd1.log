@@ -1,0 +1,10 @@
+=== J220912.52+582025.0 per-sector dilution fit: sectors [16, 24, 56, 57, 76, 77, 83, 84], 1258 sector-bins, 206 model phases, Teff1=3350, l3=0.0, scale prior None, roche, sd1, free ['incl', 'dt0', 'teffratio', 'q', 'k'], cadence (min) {16: 30.0, 24: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16, 24], ld linear 0.7 (primary None, secondary None), sector dt (min) [], start /tmp/sd1.json
+  start: chi2 per-sector 11686.5, common 15846.1 (1258 bins)
+  eval 25: best chi2 8195.4
+  eval 50: best chi2 5406.2
+  eval 75: best chi2 4612.2
+  eval 100: best chi2 4529.1
+  eval 125: best chi2 4528.3
+  eval 150: best chi2 4525.6
+  done: chi2 per-sector 4522.8 (red 3.66), common 8678.0 (red 6.94); depth scales S16 0.990, S24 0.935, S56 1.061, S57 1.013, S76 1.047, S77 0.971, S83 0.975, S84 1.008
+  params {'incl': np.float64(87.6472), 'dt0': np.float64(0.00011), 'teffratio': np.float64(0.92261), 'q': np.float64(2.15554), 'k': np.float64(1.09773)}; mean b 0.094

@@ -1,0 +1,2 @@
+=== J231201.40+532028.6 per-sector dilution fit: sectors [16, 17, 57], 649 sector-bins, 649 model phases, Teff1=9932, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {16: 30.0, 17: 30.0, 57: 3.3}, smeared [], ld quadratic 0.10,0.30 (primary None, secondary None), sector dt (min) ['16=-4.0'], start outputs/candidates/J231201.40+532028.6/J231201.40+532028.6_persector_s16fit.json
+  scan rsum +-0.0005 (21 points, ntri 5000): chi2 4712.9-4760.8, rms about parabola 7.64

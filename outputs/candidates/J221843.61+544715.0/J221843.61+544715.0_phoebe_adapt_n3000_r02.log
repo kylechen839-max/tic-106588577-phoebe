@@ -1,0 +1,15 @@
+=== J221843.61+544715.0 per-sector dilution fit: sectors [16, 17, 56, 57, 76, 77, 83, 84], 1514 sector-bins, 1514 model phases, Teff1=9500, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'q', 'alb2'], cadence (min) {16: 30.0, 17: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [], ld linear 0.35 (primary 0.35, secondary 0.5), sector dt (min) ['16=11.7', '17=10.9'], start /home/claude/tic-106588577-phoebe/outputs/candidates/J221843.61+544715.0/J221843.61+544715.0_persector_persectorffi_albs_final.json
+  design 1/14: chi2 6244.7
+  design 2/14: chi2 6702.0
+  design 3/14: chi2 6437.6
+  design 4/14: chi2 5406.1
+  design 5/14: chi2 6283.5
+  design 6/14: chi2 6562.8
+  design 7/14: chi2 6336.8
+  design 8/14: chi2 5742.7
+  design 9/14: chi2 6226.1
+  design 10/14: chi2 5856.0
+  design 11/14: chi2 6850.6
+  design 12/14: chi2 7004.9
+  design 13/14: chi2 6875.4
+  design 14/14: chi2 6717.8

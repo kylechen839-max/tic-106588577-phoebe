@@ -1,0 +1,22 @@
+/home/claude/tic-106588577-phoebe/.venv-phoebe/lib/python3.11/site-packages/emcee/moves/red_blue.py:99: RuntimeWarning: invalid value encountered in scalar subtract
+  lnpdiff = f + nlp - state.log_prob[j]
+linear: acceptance 0.42, tau 114 steps, min chi2 1412.8
+  incl      89.61804 +0.40981 -0.32619  sampled 89.14966..90.30360, near edge 0.09
+  dt0       -0.00877 +0.00021 -0.00014  sampled -0.00898..-0.00822, near edge 0.10
+  rsum      0.14256 +0.00023 -0.00024  sampled 0.14140..0.14341, near edge 0.00
+  k         0.51316 +0.00310 -0.00293  sampled 0.50655..0.52475, near edge 0.01
+  teffratio 1.00304 +0.00029 -0.00026  sampled 1.00234..1.00438, near edge 0.00
+  ecosw     0.13462 +0.00005 -0.00005  sampled 0.13447..0.13479, near edge 0.00
+  esinw     0.03706 +0.00109 -0.00105  sampled 0.03439..0.03997, near edge 0.01
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 160;
+tau: [291.77737455 190.72932804 177.83371424 171.74339613 225.70028866
+ 146.8742261  134.9708428 ]
+quadratic: acceptance 0.37, tau 292 steps, min chi2 1398.4
+  incl      89.46530 +0.26465 -0.12762  sampled 89.14966..90.30360, near edge 0.00
+  dt0       -0.00889 +0.00016 -0.00007  sampled -0.00898..-0.00822, near edge 0.25
+  rsum      0.14280 +0.00026 -0.00031  sampled 0.14140..0.14341, near edge 0.01
+  k         0.51210 +0.00333 -0.00287  sampled 0.50655..0.52475, near edge 0.03
+  teffratio 1.00277 +0.00038 -0.00027  sampled 1.00234..1.00438, near edge 0.10
+  ecosw     0.13464 +0.00005 -0.00006  sampled 0.13447..0.13479, near edge 0.01
+  esinw     0.03805 +0.00092 -0.00103  sampled 0.03439..0.03997, near edge 0.03

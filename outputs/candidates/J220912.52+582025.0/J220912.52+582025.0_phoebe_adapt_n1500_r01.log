@@ -1,0 +1,14 @@
+=== J220912.52+582025.0 per-sector dilution fit: sectors [16, 24, 56, 57, 76, 77, 83, 84], 1258 sector-bins, 1878 model phases, Teff1=3350, l3=0.0, scale prior None, roche, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw'], cadence (min) {16: 30.0, 24: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16, 24], ld linear 0.7 (primary None, secondary None), sector dt (min) [], start /home/claude/tic-106588577-phoebe/outputs/candidates/J220912.52+582025.0/J220912.52+582025.0_persector_persectorffi6_ld07_ecc_final.json
+  design 1/14: chi2 5787.4
+  design 2/14: chi2 6334.9
+  design 3/14: chi2 6013.2
+  design 4/14: chi2 5708.8
+  design 5/14: chi2 6044.5
+  design 6/14: chi2 6168.1
+  design 7/14: chi2 5618.6
+  design 8/14: chi2 5628.1
+  design 9/14: chi2 6755.9
+  design 10/14: chi2 6103.3
+  design 11/14: chi2 5531.0
+  design 12/14: chi2 5654.1
+  design 13/14: chi2 6527.6

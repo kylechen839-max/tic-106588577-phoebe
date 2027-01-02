@@ -1,0 +1,12 @@
+=== J223553.38+500414.8 per-sector dilution fit: sectors [16, 56, 57, 76, 77, 83, 84], 353 sector-bins, 449 model phases, Teff1=12746, l3=0.0, scale prior None, sphere, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q'], cadence (min) {16: 30.0, 56: 3.3, 57: 3.3, 76: 3.3, 77: 3.3, 83: 3.3, 84: 3.3}, smeared [16], ld linear None (primary None, secondary None), sector dt (min) [], start outputs/candidates/J223553.38+500414.8/J223553.38+500414.8_phoebe_result_v2.json
+  start: chi2 per-sector 20625.0, common 21077.9 (353 bins)
+  eval 25: best chi2 14493.7
+  eval 50: best chi2 14493.7
+  eval 75: best chi2 14493.7
+  eval 100: best chi2 14493.7
+  eval 125: best chi2 14493.7
+  eval 150: best chi2 14493.7
+  eval 175: best chi2 14493.7
+  eval 200: best chi2 14493.7
+  done: chi2 per-sector 14493.7 (red 43.79), common 15052.1 (red 43.88); depth scales S16 0.992, S56 1.004, S57 1.004, S76 0.980, S77 1.038, S83 0.950, S84 1.032
+  params {'incl': np.float64(74.87473), 'dt0': np.float64(0.00753), 'rsum': np.float64(0.22443), 'k': np.float64(0.17054), 'teffratio': np.float64(0.31134), 'ecosw': np.float64(0.15963), 'esinw': np.float64(0.36039), 'q': np.float64(0.83)}; mean b 1.089

@@ -1,0 +1,11 @@
+=== J231201.40+532028.6 per-sector dilution fit: sectors [16, 17, 57], 649 sector-bins, 606 model phases, Teff1=9932, l3=0.0, scale prior None, roche, detached, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw', 'q', 'u1', 'u2'], cadence (min) {16: 30.0, 17: 30.0, 57: 3.3}, smeared [], ld linear None (primary None, secondary None), sector dt (min) ['16=-4.0'], start /home/claude/tic-106588577-phoebe/outputs/candidates/J231201.40+532028.6/J231201.40+532028.6_persector_start_ldfree.json
+  design 1/10: chi2 4679.1
+  design 2/10: failed (ValueError) at [84.18372, -0.00755, 0.27372, 0.53169, 0.93257, -0.00247, 0.00341, 0.83319, -0.16069, 0.13036]
+  design 3/10: chi2 4890.0
+  design 4/10: chi2 4951.4
+  design 5/10: chi2 4786.2
+  design 6/10: failed (ValueError) at [83.66258, -0.00732, 0.28072, 0.55721, 0.93486, -0.00248, 0.00304, 0.81288, -0.01361, 0.21284]
+  design 7/10: chi2 4791.3
+  design 8/10: chi2 4718.8
+  design 9/10: chi2 4778.6
+  design 10/10: failed (ValueError) at [83.75006, -0.00735, 0.27645, 0.54279, 0.93534, -0.00224, 0.00543, 0.80909, -0.10234, 0.28213]

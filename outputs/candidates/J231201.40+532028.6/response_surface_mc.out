@@ -1,0 +1,19 @@
+linear: acceptance 0.43, tau 122 steps, min chi2 4562.6
+  incl      81.70310 +0.56938 -0.55156  sampled 80.20000..83.04873, near edge 0.00
+  dt0       -0.00705 +0.00041 -0.00039  sampled -0.00783..-0.00586, near edge 0.03
+  rsum      0.29419 +0.00436 -0.00447  sampled 0.28497..0.30562, near edge 0.02
+  k         0.52200 +0.01989 -0.01940  sampled 0.48259..0.57789, near edge 0.02
+  teffratio 0.93714 +0.00224 -0.00218  sampled 0.93308..0.94117, near edge 0.05
+  ecosw     -0.00235 +0.00014 -0.00015  sampled -0.00298..-0.00198, near edge 0.01
+  esinw     0.00352 +0.00242 -0.00243  sampled -0.00252..0.01196, near edge 0.00
+  q         0.41704 +0.05474 -0.05167  sampled 0.23607..0.63231, near edge 0.00
+quadratic: acceptance 0.40, tau 201 steps, min chi2 4569.9
+  incl      81.66090 +0.57955 -0.64114  sampled 80.20000..83.04873, near edge 0.00
+  dt0       -0.00701 +0.00040 -0.00039  sampled -0.00783..-0.00586, near edge 0.02
+  rsum      0.29436 +0.00520 -0.00450  sampled 0.28497..0.30562, near edge 0.02
+  k         0.52405 +0.02043 -0.01901  sampled 0.48259..0.57789, near edge 0.02
+  teffratio 0.93684 +0.00238 -0.00175  sampled 0.93308..0.94117, near edge 0.04
+  ecosw     -0.00234 +0.00015 -0.00015  sampled -0.00298..-0.00198, near edge 0.01
+  esinw     0.00383 +0.00253 -0.00266  sampled -0.00252..0.01196, near edge 0.01
+  q         0.41303 +0.05180 -0.05300  sampled 0.23607..0.63231, near edge 0.00
+mcdone

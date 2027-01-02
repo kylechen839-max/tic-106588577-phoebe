@@ -1,0 +1,19 @@
+=== J141909.42-565518.1 per-sector dilution fit: sectors [11, 38, 65, 99, 100, 101, 102], 617 sector-bins, 935 model phases, Teff1=10875, l3=0.0, scale prior None, sphere, free ['incl', 'dt0', 'rsum', 'k', 'teffratio', 'ecosw', 'esinw'], cadence (min) {11: 30.0, 38: 10.0, 65: 3.3, 99: 3.3, 100: 3.3, 101: 3.3, 102: 3.3}, smeared [11, 38], ld linear 0.25 (primary None, secondary None), sector dt (min) [], start /home/claude/tic-106588577-phoebe/outputs/candidates/J141909.42-565518.1/J141909.42-565518.1_persector_persectorffi_lb3_pc_ld025.json
+  design 1/18: chi2 1860.3
+  design 2/18: chi2 1981.1
+  design 3/18: chi2 1859.5
+  design 4/18: chi2 1573.9
+  design 5/18: chi2 1456.5
+  design 6/18: chi2 1588.4
+  design 7/18: chi2 1451.8
+  design 8/18: chi2 1837.4
+  design 9/18: chi2 2097.7
+  design 10/18: chi2 1859.6
+  design 11/18: chi2 1795.3
+  design 12/18: chi2 1527.5
+  design 13/18: chi2 1527.9
+  design 14/18: chi2 1711.2
+  design 15/18: chi2 1633.7
+  design 16/18: chi2 1555.4
+  design 17/18: chi2 1471.5
+  design 18/18: chi2 1735.6
