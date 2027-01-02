@@ -24,17 +24,18 @@ from response_surface import affine_resid, depth_scale, features, scale_penalty
 
 ROOT = Path(__file__).resolve().parents[2]
 BOX = {"incl": 0.8, "dt0": 0.0004, "rsum": 0.004, "k": 0.012, "teffratio": 0.008, "ecosw": 0.0005, "esinw": 0.006,
-       "q": 0.03, "alb2": 0.08, "u1": 0.08, "u2": 0.12, "fillout": 0.06}
+       "q": 0.03, "alb1": 0.08, "alb2": 0.08, "u1": 0.08, "u2": 0.12, "fillout": 0.06}
 # largest allowed depth scale and its unscaled sigma (0.03 / sqrt(chi2_red)): the binary can't outshine the target (12-30)
 BMAX = {"J2312b": (1.0, 0.011), "J2312ld": (1.0, 0.011)}
 # Gaussian priors in units of the raw chi2 (sigma / sqrt(chi2_red)): J2218 at the mass ratio of the Gaia K1 (q 0.40 for 2.31 Msun)
 # J0739lo / hi: radius ratio held away from the optimum, to look for a second minimum as in J0459 (2027-01-01)
-PRIOR = {"J2218rv": {"q": (0.40, 0.006)}, "J0739lo": {"k": (0.38, 0.003)}, "J0739hi": {"k": (0.56, 0.003)}}
+PRIOR = {"J2218rv": {"q": (0.40, 0.006)}, "J0739lo": {"k": (0.38, 0.003)}, "J0739hi": {"k": (0.56, 0.003)},
+         "J1419k65": {"k": (0.65, 0.006)}, "J1419k90": {"k": (0.90, 0.006)}}
 # depth scale held at a value (sigma as in BMAX): J0459 without third light. The pair gives 0.72 of the star's light on the
 # pixels where the light curve's mean depth scale is 0.64 (S1751 is diluted by its aperture), so "whole star" is 0.64 / 0.72.
 BFIX = {s: (0.89, 0.016) for s in ("J0459b", "J0459c", "J0459cld", "J0459albw")}
 BFIX["J0459no71w"] = (0.87, 0.026)   # the same light without sector 71 (chi2_red 1.2)
-SCALE = {"J1419": 0.3}   # narrower eclipses: the full box reaches chi2 1430 -> 2500-3700 (12-27)
+SCALE = {"J1419": 0.3, "J1419k65": 0.4, "J1419k90": 0.4, **{"J2209" + t: 1.5 for t in ("sd1a", "sd2a", "sd1cool", "sd1hot", "sd1ld")}}   # narrower eclipses: the full box reaches chi2 1430 -> 2500-3700 (12-27)
 # designation, raw suffix, adopted fit, chi2_red, fitter options (as in tierA_mesh_noise.sh)
 STARS = {
     "J0739": ("J073937.23-363011.8", "raw", "persectorffi_gteff2", "--teff 13856 --distortion roche --fit-q"),
@@ -80,6 +81,23 @@ STARS = {
     # T1 from the reddened SED (12-31), circular, limb darkening free
     "J2209hot": ("J220912.52+582025.0", "raw_noS17", "start_hot",
                  "--teff 6800 --distortion roche --fit-q --fit-ld --phase-grid 300"),
+    # reflection and limb darkening of both stars free (2027-01-02): hotter star filling its lobe, or detached and eccentric
+    "J2209sd1a": ("J220912.52+582025.0", "raw_noS17", "start_sd1alb",
+                  "--teff 6800 --geometry sd1 --fit-alb both --fit-ld --phase-grid 300"),
+    # the same with the cooler star filling its lobe, at other T1, and with limb darkening fixed at a 6800 K star's value
+    "J2209sd2a": ("J220912.52+582025.0", "raw_noS17", "start_sd2alb",
+                  "--teff 6800 --geometry sd2 --fit-alb both --fit-ld --phase-grid 300"),
+    "J2209sd1cool": ("J220912.52+582025.0", "raw_noS17", "start_sd1b",
+                     "--teff 3350 --geometry sd1 --fit-alb both --fit-ld --phase-grid 300"),
+    "J2209sd1hot": ("J220912.52+582025.0", "raw_noS17", "start_sd1b",
+                    "--teff 10000 --geometry sd1 --fit-alb both --fit-ld --phase-grid 300"),
+    "J2209sd1ld": ("J220912.52+582025.0", "raw_noS17", "start_sd1bnold",
+                   "--teff 6800 --ld 0.4 --geometry sd1 --fit-alb both --phase-grid 300"),
+    "J2209ecca": ("J220912.52+582025.0", "raw_noS17", "start_eccalb",
+                  "--teff 6800 --distortion roche --eccentric --fit-q --fit-alb both --fit-ld --phase-grid 300"),
+    # J1419 from larger, partially eclipsing companions: a second minimum? (2027-01-02)
+    **{s: ("J141909.42-565518.1", "raw_localbase3", f"start_{s[5:]}",
+           "--teff 10875 --q 0.8 --ld 0.25 --distortion sphere --eccentric --period 16.6338312") for s in ("J1419k65", "J1419k90")},
     "J0739lo": ("J073937.23-363011.8", "raw", "start_lok",
                 "--teff 13856 --distortion roche --fit-q --phase-grid 300"),
     "J0739hi": ("J073937.23-363011.8", "raw", "start_hik",

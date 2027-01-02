@@ -76,6 +76,11 @@ class GeometryModel(rpc.Model):
         b.set_value("incl@binary", d["incl"])
         b.set_value("t0_supconj@binary", self.t0 + d["dt0"])
         b.set_value("teff@secondary", self.teff1 * d["teffratio"])
+        for key, comp in (("alb1", "primary"), ("alb2", "secondary")):
+            if key in d:
+                if not 0.0 <= d[key] <= 1.0:
+                    raise ValueError(f"{key} out of [0, 1]")
+                b.set_value(f"irrad_frac_refl_bol@{comp}", d[key])
         if self.geometry == "contact":
             b.set_value("fillout_factor", d["fillout"])
             return
@@ -259,6 +264,8 @@ def main():
         free += (["alb1"] if args.fit_alb == "both" else []) + ["alb2"]
     if args.geometry != "detached":
         free = ["incl", "dt0", "teffratio", "q"] + (["fillout"] if args.geometry == "contact" else ["k"])
+        if args.fit_alb:
+            free += (["alb1"] if args.fit_alb == "both" else []) + ["alb2"]
     if args.fit_ld:
         free += ["u1", "u2"]
     rpc.PARAMS[:] = list(free)

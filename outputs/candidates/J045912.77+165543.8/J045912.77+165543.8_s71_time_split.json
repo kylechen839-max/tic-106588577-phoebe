@@ -1,0 +1,71 @@
+{
+ "period": 1.02268613608,
+ "43": {
+  "cycles": 24,
+  "points": 3331,
+  "rms_mean_residual_ppm": 301.71147628170206,
+  "cycle_scatter_ppm": 1065.6409914533601,
+  "expected_from_scatter_ppm": 217.5230565045252,
+  "as is": 331.20019401668094,
+  "linear baseline per cycle removed": 218.04831618670323,
+  "residual_variance_removed": {
+   "orbital period": 0.023393386292851592,
+   "1.000 d": 0.14065539093020119,
+   "best 0.990 d": 0.1802282014051385
+  },
+  "0.9 d signal removed": 366.138876908577,
+  "1.0 d signal removed": 316.8551568289196,
+  "1.1 d signal removed": 370.7799255934916
+ },
+ "44": {
+  "cycles": 23,
+  "points": 3261,
+  "rms_mean_residual_ppm": 493.7452324993247,
+  "cycle_scatter_ppm": 1020.7020118211158,
+  "expected_from_scatter_ppm": 212.83108192175737,
+  "as is": 719.418421105359,
+  "linear baseline per cycle removed": 510.41714577173144,
+  "residual_variance_removed": {
+   "orbital period": 0.09283375041642361,
+   "1.000 d": 0.26985571062247427,
+   "best 1.000 d": 0.26985571062247427
+  },
+  "0.9 d signal removed": 691.2234408285063,
+  "1.0 d signal removed": 314.9123648001507,
+  "1.1 d signal removed": 702.7720021119216
+ },
+ "71": {
+  "cycles": 25,
+  "points": 10299,
+  "rms_mean_residual_ppm": 619.3128604764712,
+  "cycle_scatter_ppm": 1761.414323303229,
+  "expected_from_scatter_ppm": 352.28286466064577,
+  "as is": 1481.6917822780158,
+  "linear baseline per cycle removed": 1586.8656620119734,
+  "residual_variance_removed": {
+   "orbital period": 0.08333508173163795,
+   "1.000 d": 0.13918909152549086,
+   "best 0.997 d": 0.1429091824731189
+  },
+  "0.9 d signal removed": 1546.8386607022028,
+  "1.0 d signal removed": 1147.6331467112414,
+  "1.1 d signal removed": 1399.1579550852748
+ },
+ "1751": {
+  "cycles": 5,
+  "points": 1627,
+  "rms_mean_residual_ppm": 2498.4929707947153,
+  "cycle_scatter_ppm": 8362.49435440882,
+  "expected_from_scatter_ppm": 3739.8211675832677,
+  "as is": 369.40391143478587,
+  "linear baseline per cycle removed": 177.02467543067877,
+  "residual_variance_removed": {
+   "orbital period": 0.03854170292073977,
+   "1.000 d": 0.1298157425818114,
+   "best 0.925 d": 0.25435035067746325
+  },
+  "0.9 d signal removed": 375.9608190116519,
+  "1.0 d signal removed": 505.66412289134485,
+  "1.1 d signal removed": 288.4144347365061
+ }
+}
